@@ -21,6 +21,7 @@
     "cap:assets": "npm run assets:cap && npx capacitor-assets generate --android --ios --assetPath resources",
     "cap:assets:android": "npm run assets:cap && npx capacitor-assets generate --android --assetPath resources",
     "cap:assets:ios": "npm run assets:cap && npx capacitor-assets generate --ios --assetPath resources",
+    "play:graphics": "node scripts/generate-play-store-graphics.mjs",
     "serve": "node server/index.js",
     "pwa:setup": "npm run icons",
     "verify:dns-email": "node scripts/verificar-dns-email.mjs",
