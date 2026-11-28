@@ -11,6 +11,8 @@ Detalhes de JDK, SDK, keystore e AAB: **[ANDROID-PLAY-STORE.md](./ANDROID-PLAY-S
 
 Checklist do que falta no PC de desenvolvimento: **[CHECKLIST-PLAY-PC.md](./CHECKLIST-PLAY-PC.md)**.
 
+**Guia atualizado (etapas + o que falta na Play):** **[play-console/PUBLICACAO-PLAY-PENDENCIAS.md](./play-console/PUBLICACAO-PLAY-PENDENCIAS.md)**.
+
 **URL de privacidade (lojas):** `https://setad.org.br/privacidade.html`
 
 **Produção validada em 08/10/2026:** `privacidade.html` publicada; `GET /api/health` retorna `ok: true`.
@@ -29,7 +31,10 @@ Checklist do que falta no PC de desenvolvimento: **[CHECKLIST-PLAY-PC.md](./CHEC
 | `local.properties.example` | Feito |
 | Gradle: `signing-release.gradle` + `keystore.properties.example` | Feito (falta criar keystore local) |
 | Conta Play / Apple + envio às lojas | Pendente |
-| Screenshots, feature graphic, contas demo | Pendente |
+| Feature graphic + ícone 512 (gerados) | Feito — `docs/play-console/graficos/` |
+| Textos ficha loja + Data safety (rascunho) | Feito — `docs/play-console/` |
+| Screenshots de telefone, contas demo, AAB | Pendente |
+| D-U-N-S organização | OK (responsável) |
 | Build iOS no Mac | Pendente |
 
 ---

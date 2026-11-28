@@ -1,6 +1,6 @@
 # Checklist Play Store — este PC (Rubens)
 
-Atualizado após `npm run cap:sync` em **07/11/2026**. Use junto com [ANDROID-PLAY-STORE.md](./ANDROID-PLAY-STORE.md).
+Atualizado em **28/11/2026**. Play: guia mestre em [play-console/PUBLICACAO-PLAY-PENDENCIAS.md](./play-console/PUBLICACAO-PLAY-PENDENCIAS.md). Use junto com [ANDROID-PLAY-STORE.md](./ANDROID-PLAY-STORE.md).
 
 ---
 
@@ -8,7 +8,10 @@ Atualizado após `npm run cap:sync` em **07/11/2026**. Use junto com [ANDROID-PL
 
 | Item | Estado |
 |------|--------|
-| `npm run cap:sync` | OK — `www/` gerado e copiado para `android/app/src/main/assets` |
+| `npm run cap:sync` | OK — `www/` com páginas institucionais + PWA v17 |
+| D-U-N-S (organização Play) | OK — confirmado pelo responsável |
+| Gráficos Play (feature + ícone 512) | `npm run play:graphics` → `docs/play-console/graficos/` |
+| Textos Data safety / ficha loja | `docs/play-console/` |
 | `js/app-config.js` | Produção: `https://setad.org.br/api` e site |
 | API produção | `GET https://setad.org.br/api/health` → `ok: true` |
 | Projeto Android Capacitor | `android/app/build.gradle` presente |
