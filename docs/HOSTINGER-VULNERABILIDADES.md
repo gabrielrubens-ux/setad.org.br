@@ -1,6 +1,15 @@
 # Vulnerabilidades npm na Hostinger
 
-O painel **Node.js → Vulnerabilities** escaneia o `package-lock.json` instalado no site. Os 17 avisos típicos deste projeto vinham de:
+O painel **Node.js → Vulnerabilities** escaneia o `package-lock.json` do deploy. Em **28/11/2026** a Hostinger apontou **3 avisos** (todos patcháveis):
+
+| Pacote | Versão antiga | Correção | IDs |
+|--------|---------------|----------|-----|
+| `@capacitor/android` | 7.6.9 | **7.6.11** | GHSA-2wpp-cw6c-mj9q, GHSA-jjx3-p5hf-mvvc |
+| `@capacitor/ios` | 7.6.9 | **7.6.11** | GHSA-jjx3-p5hf-mvvc |
+
+Risco no **servidor Node** (só API Express): **baixo** — Capacitor é `devDependency` e não roda em produção com `npm ci --omit=dev`. O scan ainda lê o lockfile; manter versões corrigidas elimina o alerta no hPanel.
+
+Histórico: avisos anteriores (ex.: 17 itens) vinham de:
 
 | Pacote | Origem | Risco no servidor SETAD |
 |--------|--------|-------------------------|
@@ -10,14 +19,15 @@ O painel **Node.js → Vulnerabilities** escaneia o `package-lock.json` instalad
 | `nodemailer` | SMTP (produção) | Manter ≥ **10.3.1** (addressparser / SMTP AUTH) |
 | `multer` | upload PDF (`contab-polos-pdf`) | Manter ≥ **2.3.0** (DoS em multipart; CVE 2025–2026) |
 
-A Hostinger **não** aplicou patch automático: todos os itens estavam com `is_patchable: false` (correção via PR só quando a plataforma marca como patchável).
+Os avisos Capacitor de nov/2026 vinham com `is_patchable: true` (patch via PR ou atualização manual no Git). Itens antigos `tar`/`sharp` costumavam vir com `is_patchable: false`.
 
 ## Correção no repositório (feito no `package.json`)
 
-1. **`nodemailer`** → `^10.3.1` (produção).
-2. **Express** (transitivo): `body-parser` ≥ 1.20.9, `qs` ≥ 6.16.1 — via `npm audit fix` no lockfile.
-3. **Capacitor + `sharp`** em `devDependencies`; **`@capacitor/assets`** ≥ **4.0.0** (remove cadeia antiga `@capacitor/cli` 5.x dentro do pacote de ícones).
-4. **`overrides`** forçam versões corrigidas nas dependências aninhadas:
+1. **`@capacitor/android`**, **`@capacitor/ios`**, **`@capacitor/core`**, **`@capacitor/cli`** → **7.6.11+** (nov/2026 — GHSA Capacitor WebView).
+2. **`nodemailer`** → `^10.3.1` (produção).
+3. **Express** (transitivo): `body-parser` ≥ 1.20.9, `qs` ≥ 6.16.1 — via `npm audit fix` no lockfile.
+4. **Capacitor + `sharp`** em `devDependencies`; **`@capacitor/assets`** ≥ **4.0.0** (remove cadeia antiga `@capacitor/cli` 5.x dentro do pacote de ícones).
+5. **`overrides`** forçam versões corrigidas nas dependências aninhadas:
    - `tar` → `^7.5.22`
    - `uuid` → `^11.1.1`
    - `glob` → `^14.0.3`, `minimatch` → `^11.0.3` (cadeia `@capacitor/cli` / rimraf)

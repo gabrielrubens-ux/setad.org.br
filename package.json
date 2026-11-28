@@ -39,12 +39,12 @@
     "pdf-parse": "^1.1.1"
   },
   "devDependencies": {
-    "@capacitor/android": "^7.2.0",
+    "@capacitor/android": "^7.6.11",
     "@capacitor/app": "^7.0.1",
     "@capacitor/assets": "^4.0.0",
-    "@capacitor/cli": "^7.2.0",
-    "@capacitor/core": "^7.2.0",
-    "@capacitor/ios": "^7.6.9",
+    "@capacitor/cli": "^7.6.11",
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/ios": "^7.6.11",
     "@capacitor/splash-screen": "^7.0.1",
     "@capacitor/status-bar": "^7.0.1",
     "sharp": "^0.35.5"
