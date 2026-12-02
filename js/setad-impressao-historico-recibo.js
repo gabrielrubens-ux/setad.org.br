@@ -212,6 +212,172 @@ var SETADHistoricoRecibo = {
     );
   },
 
+  montarHtmlBoletimAcademico: function (matricula) {
+    var self = this;
+    var periodo =
+      typeof obterPeriodoLetivoAtual === "function" ? obterPeriodoLetivoAtual() : "";
+    var media =
+      typeof obterMediaExibicaoAluno === "function"
+        ? obterMediaExibicaoAluno(matricula, periodo)
+        : null;
+    var formatarNota =
+      typeof formatarNotaValor === "function"
+        ? formatarNotaValor
+        : function (v) {
+            return v == null ? "—" : String(v);
+          };
+    return (
+      '<style>' +
+      this.cssExtra() +
+      "</style>" +
+      '<div class="setad-recibo">' +
+      "<h2>Boletim acadêmico — SETAD</h2>" +
+      '<p class="setad-recibo__id">Período ' +
+      this.esc(periodo) +
+      " · emitido " +
+      this.esc(this.dataHora(new Date().toISOString())) +
+      "</p>" +
+      this.montarMetaAlunoHtml(matricula) +
+      '<section class="setad-hist-sec"><h3>Notas do período</h3>' +
+      this.montarTabelaNotasHtml(matricula) +
+      "<p><strong>Média geral do período:</strong> " +
+      this.esc(formatarNota(media)) +
+      "</p></section></div>"
+    );
+  },
+
+  salvarBoletimNoCadastro: function (matricula, sessao) {
+    matricula = this.resolverMatricula(matricula);
+    if (
+      !matricula ||
+      typeof obterMatriculas !== "function" ||
+      typeof salvarMatriculas !== "function"
+    ) {
+      return { ok: false, erro: "Não foi possível salvar o boletim." };
+    }
+    var periodo =
+      typeof obterPeriodoLetivoAtual === "function" ? obterPeriodoLetivoAtual() : "";
+    var notas =
+      typeof obterNotasDaMatricula === "function" ? obterNotasDaMatricula(matricula) : [];
+    var media =
+      typeof obterMediaExibicaoAluno === "function"
+        ? obterMediaExibicaoAluno(matricula, periodo)
+        : null;
+    var registro = {
+      periodo: periodo,
+      geradoEm: new Date().toISOString(),
+      geradoPor: (sessao && sessao.email) || "",
+      media: media,
+      notas: notas.map(function (n) {
+        return {
+          periodo: n.periodo,
+          disciplina: n.disciplina,
+          avaliacao: n.avaliacao || n.tipo,
+          valor: n.valor,
+          observacoes: n.observacoes
+        };
+      })
+    };
+    var lista = obterMatriculas();
+    var idx = lista.findIndex(function (m) {
+      return m.id === matricula.id;
+    });
+    if (idx === -1) {
+      return { ok: false, erro: "Aluno não encontrado." };
+    }
+    var anteriores = Array.isArray(lista[idx].boletinsInstitucionais)
+      ? lista[idx].boletinsInstitucionais
+      : [];
+    lista[idx].boletinsInstitucionais = anteriores
+      .filter(function (b) {
+        return b && b.periodo !== periodo;
+      })
+      .concat([registro]);
+    lista[idx].boletimInstitucionalAtual = registro;
+    salvarMatriculas(lista);
+    try {
+      window.dispatchEvent(new CustomEvent("setad-dados-atualizados"));
+    } catch (eDispatch) {
+      /* ignorar */
+    }
+    return { ok: true, boletim: registro };
+  },
+
+  imprimirBoletimAcademico: function (matricula, opcoes) {
+    opcoes = opcoes || {};
+    matricula = this.resolverMatricula(matricula);
+    if (!matricula) {
+      return Promise.resolve({ ok: false, erro: "Aluno não encontrado." });
+    }
+    if (!window.SETADImpressao) {
+      return Promise.resolve({ ok: false, erro: "Módulo de impressão indisponível." });
+    }
+    this.prepararDadosHistorico();
+    var titulo = "Boletim — " + (matricula.nomeCompleto || "Aluno");
+    var corpo;
+    try {
+      corpo = this.montarHtmlBoletimAcademico(matricula);
+    } catch (err) {
+      return Promise.resolve({
+        ok: false,
+        erro:
+          "Erro ao montar o boletim: " +
+          (err && err.message ? err.message : "dados inválidos")
+      });
+    }
+    var completo =
+      typeof corpo === "string" && corpo.indexOf("<!DOCTYPE") !== -1
+        ? corpo
+        : SETADImpressao.montarDocumentoImpressao(corpo, titulo);
+    return SETADImpressao.imprimirHtml(corpo, { titulo: titulo }).then(function (res) {
+      if (res && res.ok) return res;
+      if (typeof SETADImpressao.imprimirHtmlEmIframe === "function") {
+        return SETADImpressao.imprimirHtmlEmIframe(completo, titulo);
+      }
+      return res || { ok: false, erro: "Falha na impressão." };
+    });
+  },
+
+  acionarBoletimAcademico: function (matriculaOuId, opcoes) {
+    opcoes = opcoes || {};
+    var self = this;
+    var btn = opcoes.botao || null;
+    var matricula = self.resolverMatricula(matriculaOuId);
+    if (!matricula) {
+      self.exibirResultadoImpressao(
+        { ok: false, erro: "Aluno não encontrado para o boletim." },
+        btn
+      );
+      return Promise.resolve({ ok: false });
+    }
+    var salvar = opcoes.salvarNoCadastro !== false;
+    if (salvar) {
+      var gravacao = self.salvarBoletimNoCadastro(matricula, opcoes.sessao);
+      if (!gravacao.ok) {
+        self.exibirResultadoImpressao(gravacao, btn);
+        return Promise.resolve(gravacao);
+      }
+      matricula = self.resolverMatricula(matricula.id) || matricula;
+    }
+    var textoOriginal = btn ? btn.textContent : "";
+    if (btn) {
+      btn.disabled = true;
+      btn.setAttribute("aria-busy", "true");
+      btn.textContent = "Gerando…";
+    }
+    return self
+      .imprimirBoletimAcademico(matricula, opcoes)
+      .then(function (res) {
+        if (btn) {
+          btn.disabled = false;
+          btn.removeAttribute("aria-busy");
+          btn.textContent = textoOriginal || "Boletim";
+        }
+        self.exibirResultadoImpressao(res, btn);
+        return res;
+      });
+  },
+
   resolverMatricula: function (matriculaOuId) {
     if (matriculaOuId && typeof matriculaOuId === "object" && matriculaOuId.id) {
       return matriculaOuId;

@@ -295,6 +295,19 @@ function renderizarQuadroNotasMediasFichaAluno(matricula, sessao, perm) {
     typeof obterPeriodoLetivoAtual === "function" ? obterPeriodoLetivoAtual() : "";
   var esc = typeof escaparHtml === "function" ? escaparHtml : function (s) { return s; };
   var podeEditar = perm.notasEditar !== false;
+  var boletimSalvo =
+    matricula.boletimInstitucionalAtual && matricula.boletimInstitucionalAtual.geradoEm
+      ? '<p class="presencial-bloco__hint">Último boletim salvo no cadastro: ' +
+        esc(
+          typeof formatarData === "function"
+            ? formatarData(matricula.boletimInstitucionalAtual.geradoEm)
+            : matricula.boletimInstitucionalAtual.geradoEm
+        ) +
+        (matricula.boletimInstitucionalAtual.periodo
+          ? " · período " + esc(matricula.boletimInstitucionalAtual.periodo)
+          : "") +
+        ".</p>"
+      : "";
 
   alvo.innerHTML =
     '<section class="ficha-aluno__quadro-notas presencial-bloco" aria-labelledby="fichaQuadroNotasTitulo">' +
@@ -313,6 +326,11 @@ function renderizarQuadroNotasMediasFichaAluno(matricula, sessao, perm) {
       ? '<span class="status-badge status-badge--pago ficha-aluno__quadro-notas-badge">Edição liberada</span>'
       : "") +
     "</header>" +
+  '<div class="ficha-aluno__quadro-notas-acoes">' +
+  '<button type="button" class="btn btn--secondary btn--sm" id="fichaBtnGerarBoletim">Gerar boletim e salvar no cadastro</button> ' +
+  '<button type="button" class="btn btn--link btn--sm" id="fichaBtnImprimirBoletim">Só imprimir boletim</button>' +
+  "</div>" +
+  boletimSalvo +
     (typeof montarResumoTurmaAtualFichaAluno === "function"
       ? '<div class="ficha-aluno__turma-notas-resumo">' +
         montarResumoTurmaAtualFichaAluno(matricula) +
@@ -320,6 +338,29 @@ function renderizarQuadroNotasMediasFichaAluno(matricula, sessao, perm) {
       : "") +
     '<div id="fichaAlunoAbaNotas" class="ficha-aluno__quadro-notas-corpo"></div>' +
     "</section>";
+
+  var btnBoletim = document.getElementById("fichaBtnGerarBoletim");
+  if (btnBoletim && typeof SETADHistoricoRecibo !== "undefined") {
+    btnBoletim.addEventListener("click", function () {
+      SETADHistoricoRecibo.acionarBoletimAcademico(matricula, {
+        sessao: sessao,
+        salvarNoCadastro: true,
+        botao: btnBoletim
+      }).then(function () {
+        renderizarQuadroNotasMediasFichaAluno(matricula, sessao, perm);
+      });
+    });
+  }
+  var btnBoletimPrint = document.getElementById("fichaBtnImprimirBoletim");
+  if (btnBoletimPrint && typeof SETADHistoricoRecibo !== "undefined") {
+    btnBoletimPrint.addEventListener("click", function () {
+      SETADHistoricoRecibo.acionarBoletimAcademico(matricula, {
+        sessao: sessao,
+        salvarNoCadastro: false,
+        botao: btnBoletimPrint
+      });
+    });
+  }
 
   if (typeof renderizarQuadroMateriaisNotasAluno === "function") {
     var alvoNotas = document.getElementById("fichaAlunoAbaNotas");
