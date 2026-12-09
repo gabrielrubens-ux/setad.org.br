@@ -1,5 +1,5 @@
 /* Service worker mínimo — cache de shell para instalação PWA */
-const CACHE = "orcaja-v4";
+const CACHE = "orcaja-v5";
 const PRECACHE = ["/", "/login", "/manifest.webmanifest", "/icons/icon-192.png"];
 
 self.addEventListener("install", (event) => {
