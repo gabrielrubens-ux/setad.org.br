@@ -26,7 +26,27 @@ model Prestador {
 
   sessoes      Sessao[]
   tiposServico TipoServico[]
+  clientes     Cliente[]
   orcamentos   Orcamento[]
+}
+
+model Cliente {
+  id            String   @id @default(cuid())
+  prestadorId   String
+  prestador     Prestador @relation(fields: [prestadorId], references: [id], onDelete: Cascade)
+  nome          String
+  /// Apenas dígitos (CPF 11 ou CNPJ 14)
+  documento     String
+  tipoDocumento String   // cpf | cnpj
+  email         String?
+  telefone      String?
+  criadoEm      DateTime @default(now())
+  atualizadoEm  DateTime @updatedAt
+
+  orcamentos Orcamento[]
+
+  @@unique([prestadorId, documento])
+  @@index([prestadorId, nome])
 }
 
 model Sessao {
@@ -58,6 +78,8 @@ model Orcamento {
   id              String   @id @default(cuid())
   prestadorId     String
   prestador       Prestador @relation(fields: [prestadorId], references: [id], onDelete: Cascade)
+  clienteId       String?
+  cliente         Cliente?  @relation(fields: [clienteId], references: [id], onDelete: SetNull)
   titulo          String
   clienteNome     String
   clienteEmail    String?

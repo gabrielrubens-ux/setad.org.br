@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { moeda } from "@/lib/format";
+import { validarCpfCnpj } from "@/lib/documento";
+import { ClienteBusca, type ClienteSugestao } from "@/components/ClienteBusca";
 
 export type ItemForm = {
   descricao: string;
@@ -116,6 +118,11 @@ export function OrcamentoForm({ inicial, servicos = [], salvando, onSubmit }: Pr
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setErro(null);
+    const { validarCpfCnpj } = await import("@/lib/documento");
+    if (!validarCpfCnpj(form.clienteDocumento).ok) {
+      setErro("Informe um CPF (11 dígitos) ou CNPJ (14 dígitos) válido.");
+      return;
+    }
     try {
       await onSubmit(form);
     } catch (err) {
@@ -136,15 +143,19 @@ export function OrcamentoForm({ inicial, servicos = [], salvando, onSubmit }: Pr
             onChange={(e) => setCampo("titulo", e.target.value)}
           />
         </label>
-        <label className="block text-sm">
-          Cliente
-          <input
-            required
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
-            value={form.clienteNome}
-            onChange={(e) => setCampo("clienteNome", e.target.value)}
-          />
-        </label>
+        <ClienteBusca
+          nome={form.clienteNome}
+          onNomeChange={(v) => setCampo("clienteNome", v)}
+          onSelecionar={(c: ClienteSugestao) => {
+            setForm((f) => ({
+              ...f,
+              clienteNome: c.nome,
+              clienteDocumento: c.documento,
+              clienteEmail: c.email || "",
+              clienteTelefone: c.telefone || "",
+            }));
+          }}
+        />
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block text-sm">
             E-mail
@@ -165,13 +176,20 @@ export function OrcamentoForm({ inicial, servicos = [], salvando, onSubmit }: Pr
           </label>
         </div>
         <div className="grid gap-3 sm:grid-cols-3">
-          <label className="block text-sm">
-            Documento
+          <label className="block text-sm sm:col-span-3">
+            CPF ou CNPJ do cliente <span className="text-rose-700">*</span>
             <input
+              required
+              inputMode="numeric"
+              autoComplete="off"
+              placeholder="000.000.000-00 ou 00.000.000/0000-00"
               className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
               value={form.clienteDocumento}
               onChange={(e) => setCampo("clienteDocumento", e.target.value)}
             />
+            <span className="mt-1 block text-xs text-slate-500">
+              Obrigatório. O cliente fica salvo na base por CPF/CNPJ.
+            </span>
           </label>
           <label className="block text-sm">
             Validade

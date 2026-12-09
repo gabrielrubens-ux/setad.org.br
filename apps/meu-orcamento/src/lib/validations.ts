@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { validarCpfCnpj } from "./documento";
 
 export const loginSchema = z.object({
   email: z.string().email("E-mail inválido").max(200),
@@ -35,12 +36,31 @@ export const secaoSchema = z.object({
   itens: z.array(itemSchema).default([]),
 });
 
+export const clienteSchema = z.object({
+  nome: z.string().min(2).max(200),
+  documento: z
+    .string()
+    .min(11, "Informe CPF ou CNPJ")
+    .max(18)
+    .refine((v) => validarCpfCnpj(v).ok, {
+      message: "CPF (11 dígitos) ou CNPJ (14 dígitos) inválido",
+    }),
+  email: z.string().email().max(200).optional().or(z.literal("")).nullable(),
+  telefone: z.string().max(40).optional().nullable(),
+});
+
 export const orcamentoSchema = z.object({
   titulo: z.string().min(2).max(200),
   clienteNome: z.string().min(2).max(200),
   clienteEmail: z.string().email().max(200).optional().or(z.literal("")).nullable(),
   clienteTelefone: z.string().max(40).optional().nullable(),
-  clienteDocumento: z.string().max(40).optional().nullable(),
+  clienteDocumento: z
+    .string()
+    .min(11, "Informe CPF ou CNPJ do cliente")
+    .max(18)
+    .refine((v) => validarCpfCnpj(v).ok, {
+      message: "CPF (11 dígitos) ou CNPJ (14 dígitos) inválido",
+    }),
   validadeEm: z.string().datetime().optional().nullable(),
   diasTrabalhados: z.number().int().nonnegative().max(3650).default(0),
   desconto: z.number().nonnegative().max(1_000_000_000).default(0),

@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { StatusBadge } from "@/components/StatusBadge";
 import { moeda, dataBr } from "@/lib/format";
+import { formatarDocumento, detectarTipoDocumento } from "@/lib/documento";
 
 type Orcamento = {
   id: string;
@@ -12,6 +13,7 @@ type Orcamento = {
   clienteNome: string;
   clienteEmail?: string | null;
   clienteTelefone?: string | null;
+  clienteDocumento?: string | null;
   status: string;
   total: number;
   desconto: number;
@@ -162,6 +164,16 @@ export default function DetalheOrcamentoPage() {
         <p>Desconto: {moeda(o.desconto)}</p>
         <p>Dias trabalhados: {o.diasTrabalhados}</p>
         <p>Validade: {dataBr(o.validadeEm)}</p>
+        {o.clienteDocumento && (
+          <p>
+            {(() => {
+              const t = detectarTipoDocumento(o.clienteDocumento);
+              return t
+                ? `${t.toUpperCase()}: ${formatarDocumento(o.clienteDocumento, t)}`
+                : `Documento: ${o.clienteDocumento}`;
+            })()}
+          </p>
+        )}
         {o.clienteEmail && <p>E-mail: {o.clienteEmail}</p>}
         {o.clienteTelefone && <p>Telefone: {o.clienteTelefone}</p>}
         {o.observacoes && <p className="mt-2 text-slate-600">{o.observacoes}</p>}

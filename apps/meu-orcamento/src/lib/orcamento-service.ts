@@ -1,6 +1,7 @@
 import { prisma } from "./db";
 import { calcularTotal } from "./validations";
 import { gerarTokenOpaco } from "./crypto";
+import { salvarClienteCadastro } from "./cliente-service";
 
 type PayloadOrcamento = {
   titulo: string;
@@ -31,14 +32,22 @@ export async function criarOrcamento(prestadorId: string, data: PayloadOrcamento
   const secoes = data.secoes || [];
   const total = calcularTotal(secoes, data.desconto || 0);
 
+  const cliente = await salvarClienteCadastro(prestadorId, {
+    nome: data.clienteNome,
+    documento: data.clienteDocumento || "",
+    email: data.clienteEmail,
+    telefone: data.clienteTelefone,
+  });
+
   return prisma.orcamento.create({
     data: {
       prestadorId,
+      clienteId: cliente.id,
       titulo: data.titulo,
-      clienteNome: data.clienteNome,
-      clienteEmail: data.clienteEmail || null,
-      clienteTelefone: data.clienteTelefone || null,
-      clienteDocumento: data.clienteDocumento || null,
+      clienteNome: cliente.nome,
+      clienteEmail: cliente.email,
+      clienteTelefone: cliente.telefone,
+      clienteDocumento: cliente.documento,
       validadeEm: data.validadeEm ? new Date(data.validadeEm) : null,
       diasTrabalhados: data.diasTrabalhados || 0,
       desconto: data.desconto || 0,
@@ -84,6 +93,13 @@ export async function atualizarOrcamento(
   const secoes = data.secoes || [];
   const total = calcularTotal(secoes, data.desconto || 0);
 
+  const cliente = await salvarClienteCadastro(prestadorId, {
+    nome: data.clienteNome,
+    documento: data.clienteDocumento || "",
+    email: data.clienteEmail,
+    telefone: data.clienteTelefone,
+  });
+
   await prisma.$transaction(async (tx) => {
     await tx.item.deleteMany({
       where: { secao: { orcamentoId: id } },
@@ -93,11 +109,12 @@ export async function atualizarOrcamento(
     await tx.orcamento.update({
       where: { id },
       data: {
+        clienteId: cliente.id,
         titulo: data.titulo,
-        clienteNome: data.clienteNome,
-        clienteEmail: data.clienteEmail || null,
-        clienteTelefone: data.clienteTelefone || null,
-        clienteDocumento: data.clienteDocumento || null,
+        clienteNome: cliente.nome,
+        clienteEmail: cliente.email,
+        clienteTelefone: cliente.telefone,
+        clienteDocumento: cliente.documento,
         validadeEm: data.validadeEm ? new Date(data.validadeEm) : null,
         diasTrabalhados: data.diasTrabalhados || 0,
         desconto: data.desconto || 0,

@@ -27,6 +27,7 @@ export function middleware(req: NextRequest) {
   const protegidas =
     path.startsWith("/orcamentos") ||
     path.startsWith("/servicos") ||
+    path.startsWith("/clientes") ||
     path.startsWith("/perfil");
   if (protegidas && !req.cookies.get("mo_sessao")) {
     const url = req.nextUrl.clone();
