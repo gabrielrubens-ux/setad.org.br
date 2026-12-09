@@ -26,7 +26,7 @@ Os avisos Capacitor de nov/2026 vinham com `is_patchable: true` (patch via PR ou
 ## Correção no repositório (feito no `package.json`)
 
 1. **`@capacitor/android`**, **`@capacitor/ios`**, **`@capacitor/core`**, **`@capacitor/cli`** → **7.6.11+** (nov/2026 — GHSA Capacitor WebView).
-2. **`nodemailer`** → `^10.3.1` (produção).
+2. **`nodemailer`** → `^10.6.6` (produção; GHSA-w5r8-mmxv-957g, GHSA-qmf5-h269-h7pm — dez/2026).
 3. **Express** (transitivo): `body-parser` ≥ 1.20.9, `qs` ≥ 6.16.1 — via `npm audit fix` no lockfile.
 4. **Capacitor + `sharp`** em `devDependencies`; **`@capacitor/assets`** ≥ **4.0.0** (remove cadeia antiga `@capacitor/cli` 5.x dentro do pacote de ícones).
 5. **`overrides`** forçam versões corrigidas nas dependências aninhadas:

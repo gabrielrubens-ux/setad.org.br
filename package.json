@@ -26,6 +26,7 @@
     "serve": "node server/index.js",
     "pwa:setup": "npm run icons",
     "verify:dns-email": "node scripts/verificar-dns-email.mjs",
+    "hostinger:vulns": "node scripts/hostinger-list-vulns.mjs",
     "vendor:sheetjs": "node -e \"const fs=require('fs');const p=require('path');const src=p.join('node_modules','xlsx','dist','xlsx.full.min.js');const dest=p.join('js','vendor','xlsx.full.min.js');fs.mkdirSync(p.dirname(dest),{recursive:true});fs.copyFileSync(src,dest);console.log('Atualizado',dest);\""
   },
   "dependencies": {
@@ -36,7 +37,7 @@
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
     "multer": "^2.5.0",
-    "nodemailer": "^10.3.1",
+    "nodemailer": "^10.6.6",
     "pdf-parse": "^1.1.1"
   },
   "devDependencies": {
