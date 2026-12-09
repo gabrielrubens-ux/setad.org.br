@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
+import { APP_NOME } from "@/lib/branding";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -13,14 +14,14 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Meu Orçamento",
-  description: "Crie orçamentos de serviços, envie link, receba assinatura e cobre.",
-  applicationName: "Meu Orçamento",
+  title: APP_NOME,
+  description: "Orçamentos profissionais: link, assinatura digital e cobrança.",
+  applicationName: APP_NOME,
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Meu Orçamento",
+    title: APP_NOME,
   },
   icons: {
     icon: "/icons/icon-192.png",

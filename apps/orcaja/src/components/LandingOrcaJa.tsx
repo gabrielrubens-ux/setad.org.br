@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MODELOS_ORCAMENTO } from "@/lib/modelos-orcamento";
+import { APP_NOME } from "@/lib/branding";
 
 const passos = [
   {
@@ -19,12 +20,12 @@ const passos = [
   },
 ];
 
-export function LandingFazerOrcamento() {
+export function LandingOrcaJa() {
   return (
     <div className="min-h-dvh">
       <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-5">
         <p className="font-[family-name:var(--font-fraunces)] text-xl font-semibold text-[var(--mo-teal)]">
-          Meu Orçamento
+          {APP_NOME}
         </p>
         <Link
           href="/login"
@@ -125,7 +126,7 @@ export function LandingFazerOrcamento() {
       </main>
 
       <footer className="border-t border-slate-200 py-6 text-center text-xs text-slate-500">
-        Meu Orçamento · projeto SETAD · inspirado no fluxo de orçamentos profissionais
+        {APP_NOME} · orçamentos profissionais para prestadores de serviço
       </footer>
     </div>
   );

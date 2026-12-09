@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useState } from "react";
+import { APP_NOME } from "@/lib/branding";
 
 function LoginForm() {
   const router = useRouter();
@@ -38,7 +39,7 @@ function LoginForm() {
       </Link>
       <div className="mb-8">
         <p className="font-[family-name:var(--font-fraunces)] text-4xl font-semibold text-[#0b3d3a]">
-          Meu Orçamento
+          {APP_NOME}
         </p>
         <p className="mt-2 text-slate-600">
           Entre para montar orçamentos, enviar link e acompanhar pagamentos.

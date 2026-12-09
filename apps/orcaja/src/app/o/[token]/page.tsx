@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { SignaturePad } from "@/components/SignaturePad";
 import { StatusBadge } from "@/components/StatusBadge";
 import { moeda, dataBr } from "@/lib/format";
+import { APP_NOME } from "@/lib/branding";
 
 type OrcamentoPublico = {
   id: string;
@@ -106,7 +107,7 @@ export default function PaginaPublica() {
     return (
       <main className="mx-auto max-w-lg px-4 py-16 text-center">
         <h1 className="font-[family-name:var(--font-fraunces)] text-2xl text-[#0b3d3a]">
-          Meu Orçamento
+          {APP_NOME}
         </h1>
         <p className="mt-4 text-slate-600">{erro}</p>
       </main>

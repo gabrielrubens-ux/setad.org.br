@@ -44,7 +44,7 @@ export async function criarCobrancaAsaas(
         billingType: "PIX",
         value: input.valor,
         dueDate: input.vencimento,
-        pixCopiaECola: `00020126580014BR.GOV.BCB.PIX0136${id}520400005303986540${input.valor.toFixed(2)}5802BR5925MEU ORCAMENTO MOCK6009SAO PAULO62070503***6304ABCD`,
+        pixCopiaECola: `00020126580014BR.GOV.BCB.PIX0136${id}520400005303986540${input.valor.toFixed(2)}5802BR5925ORCA JA MOCK6009SAO PAULO62070503***6304ABCD`,
         encodedImage: undefined,
         mock: true,
       };

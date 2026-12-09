@@ -1,5 +1,6 @@
 import PDFDocument from "pdfkit";
 import { STATUS_LABELS } from "./validations";
+import { APP_NOME } from "./branding";
 
 type OrcamentoPdf = {
   titulo: string;
@@ -49,7 +50,7 @@ export async function gerarPdfOrcamento(o: OrcamentoPdf): Promise<Buffer> {
     doc.on("end", () => resolve(Buffer.concat(chunks)));
     doc.on("error", reject);
 
-    doc.fontSize(18).text("Meu Orçamento", { align: "left" });
+    doc.fontSize(18).text(APP_NOME, { align: "left" });
     doc.moveDown(0.3);
     doc.fontSize(11).fillColor("#444").text(o.prestador.nome);
     if (o.prestador.documento) doc.text(`Documento: ${o.prestador.documento}`);

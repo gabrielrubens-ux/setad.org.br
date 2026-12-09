@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { APP_NOME } from "@/lib/branding";
 import { usePathname, useRouter } from "next/navigation";
 
 const links = [
@@ -24,7 +25,7 @@ export function AppNav() {
     <header className="sticky top-0 z-20 border-b border-teal-900/10 bg-[#0b3d3a]/95 text-teal-50 backdrop-blur">
       <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
         <Link href="/orcamentos" className="font-semibold tracking-tight">
-          Meu Orçamento
+          {APP_NOME}
         </Link>
         <nav className="flex items-center gap-1 text-sm">
           {links.map((l) => (

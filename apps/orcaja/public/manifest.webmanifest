@@ -1,7 +1,7 @@
 {
-  "name": "Meu Orçamento",
-  "short_name": "Orçamento",
-  "description": "Orçamentos de serviços com assinatura e cobrança",
+  "name": "OrçaJá",
+  "short_name": "OrçaJá",
+  "description": "Orçamentos profissionais com link, assinatura e cobrança",
   "start_url": "/orcamentos",
   "scope": "/",
   "display": "standalone",
