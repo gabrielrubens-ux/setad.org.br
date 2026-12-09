@@ -1,0 +1,28 @@
+---
+description: Lembrar sempre backup (keystore Android, dados e segredos fora do Git)
+alwaysApply: true
+---
+
+# Backup SETAD — lembrete obrigatório
+
+Em qualquer trabalho envolvendo **app Android**, **Play Store**, **keystore**, **deploy**, **Hostinger** ou **dados de produção**, o agente deve **lembrar explicitamente Rubens de fazer backup** antes de encerrar a resposta (1–3 bullets curtos, sem repetir senhas no chat).
+
+## O que precisa de backup
+
+### Android / Google Play (crítico)
+- Arquivo **`setad-upload.jks`** (ou o `.jks` de upload em uso).
+- Cópia segura das credenciais: **alias**, **caminho do arquivo**, senhas guardadas em **cofre de senhas** (não só em `keystore.properties` na máquina).
+- Sem backup do keystore e sem Play App Signing recuperável, **não dá para atualizar o app na loja**.
+
+### Servidor e dados
+- Banco SQLite / pasta de dados persistentes no Hostinger (conforme `docs/HOSTINGER-PERSISTENCIA-DADOS.md`).
+- Variáveis de ambiente e segredos (`SETAD_JWT_SECRET`, SMTP, etc.) — cópia offline criptografada.
+
+### Repositório
+- Código: Git remoto (`origin`) já é backup; confirmar push após mudanças importantes.
+- **Nunca** commitar `.jks`, `keystore.properties` ou `.env` com segredos.
+
+## Como lembrar na prática
+
+- Após criar ou rotacionar keystore, gerar AAB ou orientar upload na Play: incluir checklist **“Backup feito?”**.
+- Se o usuário pedir próximo passo de publicação, mencionar backup **mesmo que não tenha sido o foco da pergunta**.

@@ -1,6 +1,7 @@
 /* ============================================================
    missoes-bg.js — Fundo dividido por parceiro (extensível)
    Cada .missoes__card com data-missao-parceiro recebe um painel.
+   Só inicializa (imagens + proxy) quando a seção entra na viewport.
    ============================================================ */
 
 (function () {
@@ -9,6 +10,7 @@
   var INTERVALO_SLIDE_MS = 9000;
   var CACHE_PREFIX = "setad_missoes_bg_";
   var CACHE_MAX_IDADE_MS = 24 * 60 * 60 * 1000;
+  var PREVIEW_SLIDES = 2;
 
   /**
    * Novo parceiro: inclua aqui + card no HTML com o mesmo id em data-missao-parceiro.
@@ -88,7 +90,9 @@
   var estado = {
     timers: {},
     indices: {},
-    parceirosAtivos: []
+    parceirosAtivos: [],
+    conteudoAtivo: false,
+    buscaRemotaFeita: {}
   };
 
   function lerCache(id) {
@@ -113,6 +117,38 @@
     } catch (erro) {
       /* ignora */
     }
+  }
+
+  function ehUrlRemota(src) {
+    return /^https?:\/\//i.test(src);
+  }
+
+  function caminhoWebpLocal(src) {
+    if (ehUrlRemota(src) || /\.webp$/i.test(src)) return null;
+    return src.replace(/\.(jpe?g|png)$/i, ".webp");
+  }
+
+  function criarElementoImagem(src, indice) {
+    var img = document.createElement("img");
+    img.alt = "";
+    img.loading = indice < 1 ? "eager" : "lazy";
+    img.decoding = "async";
+    img.draggable = false;
+
+    var webp = caminhoWebpLocal(src);
+    if (webp) {
+      var picture = document.createElement("picture");
+      var source = document.createElement("source");
+      source.type = "image/webp";
+      source.srcset = webp;
+      picture.appendChild(source);
+      img.src = src;
+      picture.appendChild(img);
+      return picture;
+    }
+
+    img.src = src;
+    return img;
   }
 
   function buscarHtml(url) {
@@ -140,7 +176,11 @@
   }
 
   function carregarImagensParceiro(id, config) {
-    return buscarHtml(config.siteUrl)
+    if (estado.buscaRemotaFeita[id]) {
+      return Promise.resolve(estado.buscaRemotaFeita[id]);
+    }
+
+    var promessa = buscarHtml(config.siteUrl)
       .then(function (html) {
         var remotas = config.extrairImagens(html);
         var imagens = mesclarImagens(config.imagensLocal, remotas);
@@ -150,7 +190,18 @@
       .catch(function () {
         var cache = lerCache(id);
         return cache && cache.length ? cache : config.imagensLocal.slice();
+      })
+      .then(function (imagens) {
+        estado.buscaRemotaFeita[id] = imagens;
+        return imagens;
       });
+
+    return promessa;
+  }
+
+  function imagensIniciaisLeves(id, listaCompleta) {
+    if (!listaCompleta || !listaCompleta.length) return [];
+    return listaCompleta.slice(0, PREVIEW_SLIDES);
   }
 
   function renderizarSlides(slideshow, imagens, id) {
@@ -158,15 +209,7 @@
     imagens.forEach(function (src, indice) {
       var slide = document.createElement("div");
       slide.className = "missoes__slide" + (indice === 0 ? " is-active" : "");
-
-      var img = document.createElement("img");
-      img.src = src;
-      img.alt = "";
-      img.loading = indice < 1 ? "eager" : "lazy";
-      img.decoding = "async";
-      img.draggable = false;
-
-      slide.appendChild(img);
+      slide.appendChild(criarElementoImagem(src, indice));
       slideshow.appendChild(slide);
     });
     estado.indices[id] = 0;
@@ -223,6 +266,36 @@
     return ids;
   }
 
+  function agendarListaLocalCompleta(partes, id, listaCompleta) {
+    if (!listaCompleta || listaCompleta.length <= PREVIEW_SLIDES) return;
+
+    function expandir() {
+      renderizarSlides(partes.slideshow, listaCompleta, id);
+      iniciarSlideshow(partes.slideshow, id);
+    }
+
+    if (typeof requestIdleCallback === "function") {
+      requestIdleCallback(expandir, { timeout: 8000 });
+    } else {
+      window.setTimeout(expandir, 2000);
+    }
+  }
+
+  function agendarBuscaRemota(partes, id) {
+    function rodar() {
+      carregarImagensParceiro(id, PARCEIROS[id]).then(function (imagens) {
+        renderizarSlides(partes.slideshow, imagens, id);
+        iniciarSlideshow(partes.slideshow, id);
+      });
+    }
+
+    if (typeof requestIdleCallback === "function") {
+      requestIdleCallback(rodar, { timeout: 12000 });
+    } else {
+      window.setTimeout(rodar, 2000);
+    }
+  }
+
   function montarPaineis(section, container, ids) {
     container.innerHTML = "";
     estado.parceirosAtivos = ids;
@@ -234,15 +307,15 @@
       container.appendChild(partes.pane);
 
       var cache = lerCache(id);
-      var iniciais =
+      var listaCompleta =
         cache && cache.length ? cache : PARCEIROS[id].imagensLocal.slice();
+      var iniciais = imagensIniciaisLeves(id, listaCompleta);
+
       renderizarSlides(partes.slideshow, iniciais, id);
       iniciarSlideshow(partes.slideshow, id);
 
-      carregarImagensParceiro(id, PARCEIROS[id]).then(function (imagens) {
-        renderizarSlides(partes.slideshow, imagens, id);
-        iniciarSlideshow(partes.slideshow, id);
-      });
+      agendarListaLocalCompleta(partes, id, listaCompleta);
+      agendarBuscaRemota(partes, id);
     });
 
     container.style.setProperty("--missoes-pane-count", String(ids.length));
@@ -338,18 +411,58 @@
     });
   }
 
-  function inicializar() {
-    var section = document.getElementById("parceiros");
-    var container = document.getElementById("missoesBgPanes");
-    if (!section || !container) return;
+  function ativarConteudoPesado(section, container) {
+    if (estado.conteudoAtivo) return;
+    estado.conteudoAtivo = true;
 
     var ids = obterIdsDaPagina(section);
     if (!ids.length) return;
 
     montarPaineis(section, container, ids);
-    configurarFocoCards(section);
     configurarParallax(section, container);
     configurarTiltCards(section);
+  }
+
+  function aguardarSecaoVisivel(section, container, callback) {
+    if (estado.conteudoAtivo) return;
+
+    function disparar() {
+      callback();
+    }
+
+    if (!window.IntersectionObserver) {
+      if (typeof requestIdleCallback === "function") {
+        requestIdleCallback(disparar, { timeout: 8000 });
+      } else {
+        window.setTimeout(disparar, 4000);
+      }
+      return;
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          observer.disconnect();
+          disparar();
+        });
+      },
+      { rootMargin: "320px 0px 160px 0px", threshold: 0.01 }
+    );
+
+    observer.observe(section);
+  }
+
+  function inicializar() {
+    var section = document.getElementById("parceiros");
+    var container = document.getElementById("missoesBgPanes");
+    if (!section || !container) return;
+
+    configurarFocoCards(section);
+
+    aguardarSecaoVisivel(section, container, function () {
+      ativarConteudoPesado(section, container);
+    });
   }
 
   if (document.readyState === "loading") {

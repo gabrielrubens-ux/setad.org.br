@@ -1,5 +1,7 @@
 # Criar keystore de upload (SETAD → Google Play)
 
+> **BACKUP (sempre):** assim que criar ou usar o keystore, faça cópia do **`.jks`** (pendrive ou nuvem criptografada) e guarde **alias + senhas** no cofre de senhas. Sem isso você **não atualiza** o app na Play. Repita o backup após qualquer renovação de chave.
+
 A Google Play exige um **Android App Bundle (.aab)** assinado com uma chave de **upload**. Na maioria dos casos você ativa também o **Play App Signing** (a Google guarda a chave de distribuição; você só renova a chave de upload se precisar).
 
 **Nunca** commite: `*.jks`, `*.keystore`, `android/keystore.properties` (já estão no `.gitignore`).
