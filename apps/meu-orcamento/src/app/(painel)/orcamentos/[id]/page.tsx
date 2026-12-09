@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { StatusBadge } from "@/components/StatusBadge";
 import { moeda, dataBr } from "@/lib/format";
 import { formatarDocumento, detectarTipoDocumento } from "@/lib/documento";
+import { mensagemOrcamentoCliente, montarLinkWhatsApp } from "@/lib/whatsapp";
 
 type Orcamento = {
   id: string;
@@ -45,6 +46,7 @@ export default function DetalheOrcamentoPage() {
   const [msg, setMsg] = useState<string | null>(null);
   const [link, setLink] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [prestadorNome, setPrestadorNome] = useState("Prestador");
 
   const carregar = useCallback(async () => {
     const res = await fetch(`/api/orcamentos/${id}`);
@@ -59,6 +61,12 @@ export default function DetalheOrcamentoPage() {
   useEffect(() => {
     carregar();
   }, [carregar]);
+
+  useEffect(() => {
+    fetch("/api/auth/me")
+      .then((r) => r.json())
+      .then((d) => setPrestadorNome(d.prestador?.nome || "Prestador"));
+  }, []);
 
   async function enviarLink() {
     setBusy(true);
@@ -131,6 +139,23 @@ export default function DetalheOrcamentoPage() {
   } catch {
     cobranca = null;
   }
+
+  const urlPublica =
+    link ||
+    (o.tokenPublico && typeof window !== "undefined"
+      ? `${window.location.origin}/o/${o.tokenPublico}`
+      : null);
+  const linkWhatsApp =
+    urlPublica &&
+    montarLinkWhatsApp(
+      o.clienteTelefone,
+      mensagemOrcamentoCliente({
+        nomePrestador: prestadorNome,
+        tituloOrcamento: o.titulo,
+        url: urlPublica,
+        total: o.total,
+      })
+    );
 
   return (
     <div className="space-y-4">
@@ -213,10 +238,26 @@ export default function DetalheOrcamentoPage() {
         >
           Gerar / renovar link
         </button>
-        {(link || o.tokenPublico) && (
-          <p className="break-all text-xs text-slate-600">
-            {link || `${typeof window !== "undefined" ? window.location.origin : ""}/o/${o.tokenPublico}`}
-          </p>
+        {urlPublica && (
+          <p className="break-all text-xs text-slate-600">{urlPublica}</p>
+        )}
+        {urlPublica && (
+          <div className="flex flex-wrap gap-2 pt-1">
+            {linkWhatsApp ? (
+              <a
+                href={linkWhatsApp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex rounded-lg bg-[#25D366] px-3 py-2 text-sm font-medium text-white"
+              >
+                Enviar no WhatsApp
+              </a>
+            ) : (
+              <p className="text-xs text-amber-800">
+                Inclua o telefone do cliente para abrir o WhatsApp com a mensagem pronta.
+              </p>
+            )}
+          </div>
         )}
       </section>
 

@@ -33,6 +33,9 @@ function LoginForm() {
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-4 py-10">
+      <Link href="/" className="mb-6 block text-sm text-slate-500 underline">
+        ← Voltar à página inicial
+      </Link>
       <div className="mb-8">
         <p className="font-[family-name:var(--font-fraunces)] text-4xl font-semibold text-[#0b3d3a]">
           Meu Orçamento

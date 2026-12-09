@@ -118,7 +118,6 @@ export function OrcamentoForm({ inicial, servicos = [], salvando, onSubmit }: Pr
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setErro(null);
-    const { validarCpfCnpj } = await import("@/lib/documento");
     if (!validarCpfCnpj(form.clienteDocumento).ok) {
       setErro("Informe um CPF (11 dígitos) ou CNPJ (14 dígitos) válido.");
       return;

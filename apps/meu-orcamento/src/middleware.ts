@@ -31,8 +31,10 @@ export function middleware(req: NextRequest) {
     path.startsWith("/perfil");
   if (protegidas && !req.cookies.get("mo_sessao")) {
     const url = req.nextUrl.clone();
+    const destino = `${path}${req.nextUrl.search}`;
     url.pathname = "/login";
-    url.searchParams.set("next", path);
+    url.search = "";
+    url.searchParams.set("next", destino);
     return NextResponse.redirect(url);
   }
 

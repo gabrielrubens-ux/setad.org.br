@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { StatusBadge } from "@/components/StatusBadge";
 import { moeda, dataBr } from "@/lib/format";
 import { STATUS_LABELS } from "@/lib/validations";
+import { ModelosRapidos } from "@/components/ModelosRapidos";
 
 type Orcamento = {
   id: string;
@@ -53,6 +54,8 @@ export default function OrcamentosPage() {
           Novo
         </Link>
       </div>
+
+      <ModelosRapidos />
 
       <div className="flex flex-col gap-2 sm:flex-row">
         <input
