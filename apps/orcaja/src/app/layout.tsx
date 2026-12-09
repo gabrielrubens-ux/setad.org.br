@@ -14,10 +14,19 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: APP_NOME,
+  title: {
+    default: APP_NOME,
+    template: `%s · ${APP_NOME}`,
+  },
   description: "Orçamentos profissionais: link, assinatura digital e cobrança.",
   applicationName: APP_NOME,
   manifest: "/manifest.webmanifest",
+  openGraph: {
+    title: APP_NOME,
+    siteName: APP_NOME,
+    locale: "pt_BR",
+    type: "website",
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
