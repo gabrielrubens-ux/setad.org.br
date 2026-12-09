@@ -34,6 +34,8 @@ npm run dev
 
 Abra **http://localhost:3000**
 
+Se alterações não aparecerem: confira que está em `apps/orcaja`, rode `git pull`, reinicie `npm run dev`, e no navegador limpe dados do site (o PWA não usa cache em `localhost`).
+
 Primeiro acesso: cadastre-se em **/registro**, ou (só em desenvolvimento local) preencha `BOOTSTRAP_EMAIL` e `BOOTSTRAP_SENHA` no `.env` e execute `npm run seed`. Não use o seed em ambiente publicado.
 
 ## Referência de UX
