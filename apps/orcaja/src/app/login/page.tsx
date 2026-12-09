@@ -2,16 +2,30 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { FormEvent, Suspense, useState } from "react";
+import { FormEvent, Suspense, useEffect, useState } from "react";
 import { APP_NOME } from "@/lib/branding";
+import {
+  carregarLembrarAcesso,
+  limparLembrarAcesso,
+  salvarLembrarAcesso,
+} from "@/lib/lembrar-acesso";
 
 function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
+  const [lembrar, setLembrar] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const salvo = carregarLembrarAcesso();
+    if (!salvo) return;
+    setEmail(salvo.email);
+    setSenha(salvo.senha);
+    setLembrar(true);
+  }, []);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -27,6 +41,11 @@ function LoginForm() {
       const data = await res.json().catch(() => ({}));
       setErro(data.erro || "Falha no login");
       return;
+    }
+    if (lembrar) {
+      salvarLembrarAcesso({ email: email.trim().toLowerCase(), senha });
+    } else {
+      limparLembrarAcesso();
     }
     router.replace(params.get("next") || "/orcamentos");
     router.refresh();
@@ -72,6 +91,15 @@ function LoginForm() {
             value={senha}
             onChange={(e) => setSenha(e.target.value.replace(/\D/g, "").slice(0, 6))}
           />
+        </label>
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
+          <input
+            type="checkbox"
+            checked={lembrar}
+            onChange={(e) => setLembrar(e.target.checked)}
+            className="size-4 rounded border-slate-300"
+          />
+          Lembrar e-mail e senha neste aparelho
         </label>
         {erro && <p className="text-sm text-rose-700">{erro}</p>}
         <button

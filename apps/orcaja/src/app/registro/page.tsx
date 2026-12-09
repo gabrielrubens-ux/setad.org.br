@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { limparLembrarAcesso, salvarLembrarAcesso } from "@/lib/lembrar-acesso";
 
 export default function RegistroPage() {
   const router = useRouter();
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
+  const [lembrar, setLembrar] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -26,6 +28,11 @@ export default function RegistroPage() {
       const data = await res.json().catch(() => ({}));
       setErro(data.erro || "Falha no registro");
       return;
+    }
+    if (lembrar) {
+      salvarLembrarAcesso({ email: email.trim().toLowerCase(), senha });
+    } else {
+      limparLembrarAcesso();
     }
     router.replace("/orcamentos");
     router.refresh();
@@ -74,6 +81,15 @@ export default function RegistroPage() {
             value={senha}
             onChange={(e) => setSenha(e.target.value.replace(/\D/g, "").slice(0, 6))}
           />
+        </label>
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
+          <input
+            type="checkbox"
+            checked={lembrar}
+            onChange={(e) => setLembrar(e.target.checked)}
+            className="size-4 rounded border-slate-300"
+          />
+          Lembrar e-mail e senha neste aparelho
         </label>
         {erro && <p className="text-sm text-rose-700">{erro}</p>}
         <button
