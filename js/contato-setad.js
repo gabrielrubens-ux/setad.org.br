@@ -239,16 +239,10 @@
     }
   }
 
-  function complementosHomeComRodapeNativo(alvo) {
-    if (!ocultarBalaoWppFloat() && !document.getElementById("wppFloat")) {
-      injetarBalaoWppFloat(alvo);
-    }
-    agendarMidiaPublicaHome(alvo);
-  }
-
-  if (document.getElementById("site-footer")) {
-    complementosHomeComRodapeNativo(script);
-    return;
+  /* Rodapé reduzido legado (home antiga): removido para sempre injetar contato-setad completo. */
+  var rodapeReduzidoLegado = document.getElementById("site-footer");
+  if (rodapeReduzidoLegado) {
+    rodapeReduzidoLegado.remove();
   }
 
   var html =

@@ -2,8 +2,8 @@
  * Service Worker SETAD — cache offline para o app PWA.
  * Estratégia: precache do núcleo + stale-while-revalidate para estáticos + network-first para HTML.
  */
-const CACHE_VERSION = "setad-pwa-v17";
-const PRECACHE = "setad-precache-v17";
+const CACHE_VERSION = "setad-pwa-v22";
+const PRECACHE = "setad-precache-v22";
 const RUNTIME = "setad-runtime-v2";
 const RUNTIME_MAX_ENTRIES = 96;
 
@@ -26,6 +26,7 @@ const PRECACHE_URLS = [
   "/js/app-config.js",
   "/js/native-bridge.js",
   "/js/api-client.js",
+  "/js/setad-contato-institucional.js",
   "/js/contato-setad.js",
   "/js/wpp-float.js",
   "/js/grade-curriculo-setad.js",
