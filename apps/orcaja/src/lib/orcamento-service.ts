@@ -1,3 +1,4 @@
+import { urlBaseApp } from "./app-url";
 import { prisma } from "./db";
 import { calcularTotal } from "./validations";
 import { gerarTokenOpaco } from "./crypto";
@@ -163,7 +164,7 @@ export async function gerarLinkPublico(orcamentoId: string, prestadorId: string)
     },
   });
 
-  const base = process.env.APP_URL || "http://localhost:3000";
+  const base = (await import("./app-url")).urlBaseApp();
   return {
     orcamento: atualizado,
     url: `${base}/o/${token}`,

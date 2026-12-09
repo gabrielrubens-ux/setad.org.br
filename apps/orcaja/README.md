@@ -10,7 +10,7 @@ PWA mobile-first para criar orçamentos de serviços, enviar link seguro ao clie
 |--------|------------|
 | Frontend / PWA | Next.js 15 (App Router) + TypeScript + Tailwind |
 | Auth | Cookie `httpOnly` + bcrypt |
-| Banco | Postgres + Prisma 5 (inclui banco no Grok Build) |
+| Banco | SQLite local (`file:./dev.db`) + Postgres no deploy (Prisma 5) |
 | PDF | `pdfkit` |
 | Pagamentos | Asaas (mock/sandbox) + webhook |
 
@@ -22,19 +22,21 @@ Letras **OJ** em laranja (`#EA580C`) + faixa teal. Regenerar (requer `pip instal
 npm run icons
 ```
 
-## Como rodar
+## Como rodar (padrão local)
 
 ```bash
 cd apps/orcaja
 cp .env.example .env
 npm install
-npx prisma migrate dev
+npm run setup:local   # migrations + seed opcional (BOOTSTRAP_* no .env)
 npm run dev
 ```
 
-Abra **http://localhost:3000**
+Entrada do app: **http://localhost:3000/login** (porta **3000** fixa no script `dev`).
 
-Se alterações não aparecerem: confira que está em `apps/orcaja`, rode `git pull`, reinicie `npm run dev`, e no navegador limpe dados do site (o PWA não usa cache em `localhost`).
+Variável **`APP_URL=http://localhost:3000`** no `.env` — usada em links públicos e validação de origem no login.
+
+Se alterações não aparecerem: `git pull`, reinicie `npm run dev`, e use aba anônima ou limpe dados de `localhost:3000` (o service worker fica desligado em `localhost`).
 
 Primeiro acesso: cadastre-se em **/registro**, ou (só em desenvolvimento local) preencha `BOOTSTRAP_EMAIL` e `BOOTSTRAP_SENHA` no `.env` e execute `npm run seed`. Não use o seed em ambiente publicado.
 

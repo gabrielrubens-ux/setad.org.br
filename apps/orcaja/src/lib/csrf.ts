@@ -1,3 +1,5 @@
+import { urlBaseApp } from "./app-url";
+
 /**
  * Defesa CSRF: em browsers modernos o host já remove cookies cross-site
  * em POSTs. Ainda assim validamos Sec-Fetch-Site / Origin quando presentes.
@@ -21,9 +23,8 @@ export function validarCsrf(req: Request): boolean {
     return false;
   }
 
-  const appUrl = process.env.APP_URL || "http://localhost:3000";
   try {
-    return new URL(origin).origin === new URL(appUrl).origin;
+    return new URL(origin).origin === new URL(urlBaseApp()).origin;
   } catch {
     return false;
   }

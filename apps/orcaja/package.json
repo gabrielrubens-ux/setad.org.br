@@ -3,15 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack -p 3000",
-    "build": "prisma generate && next build",
-    "start": "prisma db push && node scripts/seed.mjs && next start",
+    "dev": "node scripts/ajustar-prisma-provider.mjs && prisma generate && next dev --turbopack -p 3000",
+    "build": "node scripts/ajustar-prisma-provider.mjs && prisma generate && next build",
+    "start": "node scripts/ajustar-prisma-provider.mjs && prisma generate && prisma db push && node scripts/seed.mjs && next start",
     "lint": "eslint",
     "db:migrate": "prisma migrate dev",
     "db:push": "prisma db push",
     "seed": "node --env-file=.env scripts/seed.mjs",
     "icons": "python3 scripts/generate-pwa-icons.py",
-    "postinstall": "prisma generate"
+    "postinstall": "node scripts/ajustar-prisma-provider.mjs && prisma generate",
+    "setup:local": "node scripts/ajustar-prisma-provider.mjs && npx prisma migrate dev && npm run seed"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",

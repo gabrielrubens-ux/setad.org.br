@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useEffect, useState } from "react";
+import { caminhoAposLogin } from "@/lib/app-url";
 import { APP_NOME } from "@/lib/branding";
 import {
   carregarLembrarAcesso,
@@ -47,7 +48,7 @@ function LoginForm() {
     } else {
       limparLembrarAcesso();
     }
-    router.replace(params.get("next") || "/orcamentos");
+    router.replace(caminhoAposLogin(params.get("next")));
     router.refresh();
   }
 
