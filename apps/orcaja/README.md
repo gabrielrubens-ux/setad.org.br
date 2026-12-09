@@ -10,7 +10,7 @@ PWA mobile-first para criar orçamentos de serviços, enviar link seguro ao clie
 |--------|------------|
 | Frontend / PWA | Next.js 15 (App Router) + TypeScript + Tailwind |
 | Auth | Cookie `httpOnly` + bcrypt |
-| Banco | SQLite + Prisma 5 (caminho para Postgres no schema/README) |
+| Banco | Postgres + Prisma 5 (inclui banco no Grok Build) |
 | PDF | `pdfkit` |
 | Pagamentos | Asaas (mock/sandbox) + webhook |
 
@@ -50,8 +50,8 @@ Fluxo inspirado em apps do segmento (modelos por profissão, 3 passos Crie → E
 
 Ver `.env.example` (`ASAAS_MOCK=true` sem chave).
 
-## Migrar SQLite → Postgres
+## Publicação privada (Grok Build)
 
-1. `provider = "postgresql"` em `prisma/schema.prisma`
-2. `DATABASE_URL` Postgres
-3. `npx prisma migrate deploy`
+- Escolha visibilidade **privado** ao confirmar a publicação.
+- No painel de segredos do Cursor, configure `BOOTSTRAP_EMAIL`, `BOOTSTRAP_SENHA` e `SESSION_SECRET` (nunca commitar senhas no repositório).
+- No primeiro deploy com bootstrap definido, o `start` cria o prestador automaticamente; sem bootstrap, use **/registro** (só com banco vazio).

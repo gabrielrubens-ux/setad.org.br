@@ -15,8 +15,8 @@ function obterBootstrap() {
     return null;
   }
 
-  if (senha.length < 10) {
-    console.error("BOOTSTRAP_SENHA deve ter no mínimo 10 caracteres.");
+  if (senha.length < 6) {
+    console.error("BOOTSTRAP_SENHA deve ter no mínimo 6 caracteres.");
     process.exit(1);
   }
 

@@ -3,13 +3,13 @@ import { validarCpfCnpj } from "./documento";
 
 export const loginSchema = z.object({
   email: z.string().email("E-mail inválido").max(200),
-  senha: z.string().min(8, "Senha mínima de 8 caracteres").max(200),
+  senha: z.string().min(6, "Senha mínima de 6 caracteres").max(200),
 });
 
 export const registroSchema = z.object({
   nome: z.string().min(2).max(120),
   email: z.string().email().max(200),
-  senha: z.string().min(8).max(200),
+  senha: z.string().min(6).max(200),
   telefone: z.string().max(40).optional(),
 });
 
