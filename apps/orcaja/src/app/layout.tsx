@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
-import { APP_NOME } from "@/lib/branding";
+import { APP_NOME, BRAND_COR } from "@/lib/branding";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",

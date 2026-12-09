@@ -5,7 +5,8 @@
   --mo-teal: #0b3d3a;
   --mo-mint: #d7efe8;
   --mo-sand: #f3efe6;
-  --mo-accent: #c45c26;
+  --mo-accent: #ea580c;
+  --mo-accent-hover: #c2410c;
   --background: var(--mo-sand);
   --foreground: var(--mo-ink);
 }
