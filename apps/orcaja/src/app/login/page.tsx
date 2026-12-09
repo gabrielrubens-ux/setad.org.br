@@ -59,15 +59,18 @@ function LoginForm() {
           />
         </label>
         <label className="block text-sm">
-          Senha
+          Senha (6 dígitos)
           <input
             type="password"
             required
-            minLength={8}
+            minLength={6}
+            maxLength={6}
+            inputMode="numeric"
+            pattern="\d{6}"
             autoComplete="current-password"
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 tracking-widest"
             value={senha}
-            onChange={(e) => setSenha(e.target.value)}
+            onChange={(e) => setSenha(e.target.value.replace(/\D/g, "").slice(0, 6))}
           />
         </label>
         {erro && <p className="text-sm text-rose-700">{erro}</p>}

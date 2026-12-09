@@ -61,14 +61,18 @@ export default function RegistroPage() {
           />
         </label>
         <label className="block text-sm">
-          Senha (mín. 8)
+          Senha (6 dígitos)
           <input
             type="password"
             required
-            minLength={8}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+            minLength={6}
+            maxLength={6}
+            inputMode="numeric"
+            pattern="\d{6}"
+            autoComplete="new-password"
+            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 tracking-widest"
             value={senha}
-            onChange={(e) => setSenha(e.target.value)}
+            onChange={(e) => setSenha(e.target.value.replace(/\D/g, "").slice(0, 6))}
           />
         </label>
         {erro && <p className="text-sm text-rose-700">{erro}</p>}

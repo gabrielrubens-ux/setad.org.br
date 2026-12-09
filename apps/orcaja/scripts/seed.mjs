@@ -15,8 +15,8 @@ function obterBootstrap() {
     return null;
   }
 
-  if (senha.length < 6) {
-    console.error("BOOTSTRAP_SENHA deve ter no mínimo 6 caracteres.");
+  if (!/^\d{6}$/.test(senha)) {
+    console.error("BOOTSTRAP_SENHA deve ter exatamente 6 dígitos numéricos.");
     process.exit(1);
   }
 
