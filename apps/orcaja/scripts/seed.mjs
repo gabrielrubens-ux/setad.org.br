@@ -3,10 +3,31 @@ import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
+function obterBootstrap() {
+  const email = (process.env.BOOTSTRAP_EMAIL || "").trim().toLowerCase();
+  const senha = (process.env.BOOTSTRAP_SENHA || "").trim();
+  const nome = (process.env.BOOTSTRAP_NOME || "Prestador").trim();
+
+  if (!email || !senha) {
+    console.log(
+      "Seed ignorado: defina BOOTSTRAP_EMAIL e BOOTSTRAP_SENHA no .env (somente ambiente local), ou crie a conta em /registro."
+    );
+    return null;
+  }
+
+  if (senha.length < 10) {
+    console.error("BOOTSTRAP_SENHA deve ter no mínimo 10 caracteres.");
+    process.exit(1);
+  }
+
+  return { email, senha, nome };
+}
+
 async function main() {
-  const email = (process.env.BOOTSTRAP_EMAIL || "rubens@local.test").toLowerCase();
-  const senha = process.env.BOOTSTRAP_SENHA || "senha-dev-123";
-  const nome = process.env.BOOTSTRAP_NOME || "Rubens";
+  const bootstrap = obterBootstrap();
+  if (!bootstrap) return;
+
+  const { email, senha, nome } = bootstrap;
 
   const existente = await prisma.prestador.findUnique({ where: { email } });
   if (existente) {
@@ -33,7 +54,7 @@ async function main() {
     },
   });
 
-  console.log(`Prestador criado: ${email} / (senha do .env)`);
+  console.log(`Prestador criado: ${email}`);
 }
 
 main()

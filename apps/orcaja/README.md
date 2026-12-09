@@ -29,13 +29,12 @@ cd apps/orcaja
 cp .env.example .env
 npm install
 npx prisma migrate dev
-npm run seed
 npm run dev
 ```
 
 Abra **http://localhost:3000**
 
-Login seed (após `npm run seed`): `rubens@local.test` / `senha-dev-123`
+Primeiro acesso: cadastre-se em **/registro**, ou (só em desenvolvimento local) preencha `BOOTSTRAP_EMAIL` e `BOOTSTRAP_SENHA` no `.env` e execute `npm run seed`. Não use o seed em ambiente publicado.
 
 ## Referência de UX
 
