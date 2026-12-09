@@ -40,6 +40,13 @@ Se usar o `.env` de exemplo / seed padrão:
 
 No primeiro deploy sem seed, use `/registro` (só funciona se ainda não houver prestador).
 
+## Clientes (base cadastrada)
+
+- Cliente salvo por **CPF ou CNPJ** (único por prestador).
+- No orçamento: **3+ letras** no campo Cliente → lista de sugestões.
+- Menu **Clientes** → cadastro e busca.
+- Salvar orçamento atualiza/cria o cadastro automaticamente.
+
 ## Fluxo principal
 
 1. Prestador faz login → cria orçamento (seções/itens, dias, desconto, validade).
