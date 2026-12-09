@@ -14,6 +14,14 @@ PWA mobile-first para criar orçamentos de serviços, enviar link seguro ao clie
 | PDF | `pdfkit` |
 | Pagamentos | Asaas (mock/sandbox) + webhook |
 
+## Ícones PWA
+
+Letras **OJ** em laranja (`#EA580C`) + faixa teal. Regenerar (requer `pip install pillow`):
+
+```bash
+npm run icons
+```
+
 ## Como rodar
 
 ```bash
