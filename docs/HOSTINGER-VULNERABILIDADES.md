@@ -1,6 +1,8 @@
 # Vulnerabilidades npm na Hostinger
 
-O painel **Node.js → Vulnerabilities** escaneia o `package-lock.json` do deploy. Em **28/11/2026** a Hostinger apontou **3 avisos** (todos patcháveis):
+O painel **Node.js → Vulnerabilities** escaneia o `package-lock.json` do deploy. Em **09/12/2026** o repositório ficou com **`npm audit` → 0** (overrides `tar` **8.1.6+**, `glob`/`minimatch`/`cross-spawn` atualizados). Após `git push`, aguardar redeploy Git + algumas horas para o scan do hPanel atualizar.
+
+Em **28/11/2026** a Hostinger apontou **3 avisos** (todos patcháveis):
 
 | Pacote | Versão antiga | Correção | IDs |
 |--------|---------------|----------|-----|
@@ -28,9 +30,10 @@ Os avisos Capacitor de nov/2026 vinham com `is_patchable: true` (patch via PR ou
 3. **Express** (transitivo): `body-parser` ≥ 1.20.9, `qs` ≥ 6.16.1 — via `npm audit fix` no lockfile.
 4. **Capacitor + `sharp`** em `devDependencies`; **`@capacitor/assets`** ≥ **4.0.0** (remove cadeia antiga `@capacitor/cli` 5.x dentro do pacote de ícones).
 5. **`overrides`** forçam versões corrigidas nas dependências aninhadas:
-   - `tar` → `^7.5.22`
+   - `tar` → `^8.1.6` (node-tar; dez/2026)
+   - `cross-spawn` → `^7.0.6`
    - `uuid` → `^11.1.1`
-   - `glob` → `^14.0.3`, `minimatch` → `^11.0.3` (cadeia `@capacitor/cli` / rimraf)
+   - `glob` → `^14.0.6`, `minimatch` → `^11.0.8` (cadeia `@capacitor/cli` / rimraf)
    - `sharp` → `^0.35.5` (via `@capacitor/assets`)
 
 ## O que você precisa rodar localmente

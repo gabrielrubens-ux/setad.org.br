@@ -22,6 +22,7 @@
     "cap:assets:android": "npm run assets:cap && npx capacitor-assets generate --android --assetPath resources",
     "cap:assets:ios": "npm run assets:cap && npx capacitor-assets generate --ios --assetPath resources",
     "play:graphics": "node scripts/generate-play-store-graphics.mjs",
+    "imagens:parceiros": "node scripts/otimizar-imagens-parceiros.mjs",
     "serve": "node server/index.js",
     "pwa:setup": "npm run icons",
     "verify:dns-email": "node scripts/verificar-dns-email.mjs",
@@ -50,17 +51,18 @@
     "sharp": "^0.35.5"
   },
   "overrides": {
-    "tar": "^7.5.22",
+    "tar": "^8.1.6",
+    "cross-spawn": "^7.0.6",
     "uuid": "^11.1.1",
-    "glob": "^14.0.3",
-    "minimatch": "^11.0.3",
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8",
     "@capacitor/assets": {
       "sharp": "^0.35.5"
     },
     "@capacitor/cli": {
-      "tar": "^7.5.22",
-      "glob": "^14.0.3",
-      "minimatch": "^11.0.3"
+      "tar": "^8.1.6",
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.8"
     }
   }
 }
