@@ -8,7 +8,7 @@ Alinhe com `privacidade.html` e com o que o app **realmente** coleta via WebView
 |----------|-------------------|
 | O app coleta ou compartilha dados? | **Sim, coleta** (login e dados acadêmicos quando o usuário usa o portal) |
 | Todos os dados são criptografados em trânsito? | **Sim** (HTTPS para setad.org.br) |
-| Os usuários podem solicitar exclusão dos dados? | **Sim** — conforme LGPD; contato recepcao@setad.org.br |
+| Os usuários podem solicitar exclusão dos dados? | **Sim** — URL de exclusão da conta do aluno: https://setad.org.br/exclusao-conta-aluno.html (e-mail + senha); também recepcao@setad.org.br |
 | O app segue a Política de famílias da Google? | **Não se aplica** (público adulto / institucional educacional superior) |
 
 ## Tipos de dados (marque conforme uso real no login aluno/professor)

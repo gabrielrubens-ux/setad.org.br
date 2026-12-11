@@ -26,6 +26,7 @@ const COPY_FILES = [
   "contato.html",
   "termos.html",
   "privacidade.html",
+  "exclusao-conta-aluno.html",
   "acessibilidade.html",
   "404.html",
   "recuperar-senha-institucional.html",

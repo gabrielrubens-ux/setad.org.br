@@ -58,7 +58,20 @@
     put: function (path, body) { return request("PUT", path, body); },
     delete: function (path) { return request("DELETE", path); },
     health: function () { return request("GET", "/health"); },
-    login: function (email, senha) { return request("POST", "/auth/login", { email: email, senha: senha }); },
+    login: function (email, senha, opcoes) {
+      var body = { email: email, senha: senha };
+      if (opcoes && opcoes.areaLogin) {
+        body.areaLogin = opcoes.areaLogin;
+      }
+      return request("POST", "/auth/login", body);
+    },
+    excluirContaAluno: function (email, senha, confirmar) {
+      return request("POST", "/auth/aluno/excluir-conta", {
+        email: email,
+        senha: senha,
+        confirmar: confirmar === true
+      });
+    },
     logout: function () {
       if (window.SETADNative) SETADNative.setToken(null);
       return request("POST", "/auth/logout");

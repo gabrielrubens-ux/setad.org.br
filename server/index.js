@@ -52,6 +52,8 @@ logStatusSmtpInicializacao();
 garantirStaffAcessoTodasAreas();
 garantirStaffContabilidade();
 garantirStaffSecretaria();
+const { garantirContaRevisaoLojas } = require("./conta-revisao-lojas");
+garantirContaRevisaoLojas();
 aplicarZeragemAcervoBiblioteca();
 aplicarManutencaoContabPolosMar2026();
 

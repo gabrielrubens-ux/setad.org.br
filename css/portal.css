@@ -896,6 +896,46 @@ body.portal-marca-dagua .wpp-float {
   background-color: var(--cor-secundaria);
 }
 
+.painel__link-exclusao {
+  display: block;
+  margin-bottom: 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.painel__link-exclusao:hover {
+  color: #fff;
+}
+
+.exclusao-conta__info {
+  margin: 1rem 0 1.25rem;
+  font-size: 0.9rem;
+}
+
+.exclusao-conta__confirmar {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  margin: 1rem 0 1.25rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.exclusao-conta__confirmar input {
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.login-card__hint--destaque {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
 .painel__main {
   flex: 1;
   padding: 2.5rem;

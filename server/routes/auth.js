@@ -73,6 +73,11 @@ const {
   enviarCodigoRecuperacaoSePossivel
 } = require("../staff-recuperacao-senha");
 const { perfisDoUsuario } = require("../perfis-institucionais");
+const {
+  credenciaisRevisaoLojas,
+  usuarioParaAreaLogin,
+  findUserByEmail: findUserRevisao
+} = require("../conta-revisao-lojas");
 
 const router = express.Router();
 const limitarLogin = criarLimiteLogin();
@@ -98,13 +103,25 @@ function gerarCodigoVerificacao() {
 router.post("/login", limitarLogin, function (req, res) {
   const email = (req.body.email || "").trim().toLowerCase();
   const senha = req.body.senha || "";
+  const areaLogin = String(req.body.areaLogin || "").trim().toLowerCase();
 
   if (!email || !senha) {
     return res.status(400).json({ ok: false, erro: "Informe e-mail e senha." });
   }
 
-  const user = findUserByEmail(email);
-  if (!user || !bcrypt.compareSync(senha, user.password_hash)) {
+  let user = findUserByEmail(email);
+  const contaRevisao = credenciaisRevisaoLojas(email, senha);
+
+  if (contaRevisao) {
+    if (!user) user = findUserRevisao(email);
+    if (!user) {
+      return res.status(503).json({
+        ok: false,
+        erro: "Conta de revisão ainda não provisionada no servidor. Reinicie a API SETAD."
+      });
+    }
+    user = usuarioParaAreaLogin(user, areaLogin);
+  } else if (!user || !bcrypt.compareSync(senha, user.password_hash)) {
     return res.status(401).json({ ok: false, erro: "E-mail ou senha incorretos." });
   }
 
@@ -530,6 +547,52 @@ router.delete("/staff/autorizados/:email", authRequired, requirePerfis("diretor"
   if (!resultado.ok) {
     return res.status(404).json(resultado);
   }
+  res.json(resultado);
+});
+
+const { excluirContaPortalAluno } = require("../services/exclusao-conta-aluno");
+
+/** Exclusão de conta do aluno (Google Play / LGPD) — e-mail + senha obrigatórios. */
+router.post("/aluno/excluir-conta", limitarLogin, function (req, res) {
+  const emailCorpo = (req.body.email || "").trim().toLowerCase();
+  const senha = req.body.senha || "";
+  const confirmar = req.body.confirmar === true || req.body.confirmar === "true";
+
+  let email = emailCorpo;
+  if (req.user && req.user.email) {
+    email = String(req.user.email).trim().toLowerCase();
+    if (emailCorpo && emailCorpo !== email) {
+      return res.status(400).json({
+        ok: false,
+        erro: "O e-mail informado não corresponde à sessão atual. Saia e tente novamente."
+      });
+    }
+  }
+
+  if (!email) {
+    return res.status(400).json({ ok: false, erro: "Informe o e-mail da matrícula." });
+  }
+  if (!senha || String(senha).length < 6) {
+    return res.status(400).json({ ok: false, erro: "Informe sua senha (mínimo 6 caracteres)." });
+  }
+  if (!confirmar) {
+    return res.status(400).json({
+      ok: false,
+      erro: "Marque a confirmação de que deseja excluir a conta e os dados do portal."
+    });
+  }
+
+  const resultado = excluirContaPortalAluno(email, {
+    senha: senha,
+    ip: req.ip || req.socket?.remoteAddress || null
+  });
+
+  if (!resultado.ok) {
+    const status = resultado.erro && resultado.erro.indexOf("Senha") === 0 ? 401 : 400;
+    return res.status(status).json(resultado);
+  }
+
+  clearAuthCookie(res);
   res.json(resultado);
 });
 

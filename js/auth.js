@@ -10,54 +10,61 @@
 */
 const PERFIS_GERENCIAM_BIBLIOTECA = ["diretor", "coordenacao"];
 
+/** Conta padrão revisores Play Console / demonstração em produção (API ativa). */
+const CONTA_REVISAO_LOJAS = {
+  email: "gabrielrubens0@gmail.com",
+  senha: "913572",
+  nome: "Gabriel Rubens (revisão lojas)"
+};
+
 const CREDENCIAIS = {
   aluno: {
-    email: "aluno@setad.org.br",
-    senha: "aluno123",
+    email: CONTA_REVISAO_LOJAS.email,
+    senha: CONTA_REVISAO_LOJAS.senha,
     redirect: "painel-aluno.html",
     storageKey: "setad_sessao_aluno",
     perfil: "aluno",
-    nome: "Aluno SETAD"
+    nome: CONTA_REVISAO_LOJAS.nome
   },
   professor: {
-    email: "professor@setad.org.br",
-    senha: "prof123",
+    email: CONTA_REVISAO_LOJAS.email,
+    senha: CONTA_REVISAO_LOJAS.senha,
     redirect: "painel-professor.html",
     storageKey: "setad_sessao_professor",
     perfil: "professor",
-    nome: "Prof. SETAD"
+    nome: CONTA_REVISAO_LOJAS.nome
   },
   diretor: {
-    email: "diretor@setad.org.br",
-    senha: "dir123",
+    email: CONTA_REVISAO_LOJAS.email,
+    senha: CONTA_REVISAO_LOJAS.senha,
     redirect: "painel-diretor.html",
     storageKey: "setad_sessao_direcao",
     perfil: "diretor",
-    nome: "Dir. SETAD"
+    nome: CONTA_REVISAO_LOJAS.nome
   },
   contador: {
-    email: "contador@setad.org.br",
-    senha: "cont456",
+    email: CONTA_REVISAO_LOJAS.email,
+    senha: CONTA_REVISAO_LOJAS.senha,
     redirect: "painel-contador.html",
     storageKey: "setad_sessao_direcao",
     perfil: "contador",
-    nome: "Contador SETAD"
+    nome: CONTA_REVISAO_LOJAS.nome
   },
   secretaria: {
-    email: "secretaria@setad.org.br",
-    senha: "sec123",
+    email: CONTA_REVISAO_LOJAS.email,
+    senha: CONTA_REVISAO_LOJAS.senha,
     redirect: "painel-secretaria.html",
     storageKey: "setad_sessao_secretaria",
     perfil: "secretaria",
-    nome: "Secretaria SETAD"
+    nome: CONTA_REVISAO_LOJAS.nome
   },
   autorizado: {
-    email: "biblioteca@setad.org.br",
-    senha: "bib123",
+    email: CONTA_REVISAO_LOJAS.email,
+    senha: CONTA_REVISAO_LOJAS.senha,
     redirect: "painel-professor.html",
     storageKey: "setad_sessao_professor",
     perfil: "autorizado",
-    nome: "Biblioteca SETAD"
+    nome: CONTA_REVISAO_LOJAS.nome
   }
 };
 
@@ -191,7 +198,7 @@ function processarLoginInstitucionalApi(email, senha, areaPreferida, erroEl, men
   }
 
   if (authApiAtivo() && typeof SETADApi !== "undefined") {
-    return SETADApi.login(email, senha).then(function (resposta) {
+    return SETADApi.login(email, senha, { areaLogin: areaPreferida }).then(function (resposta) {
       if (resposta && resposta.precisaAtivacao) {
         falhaLogin(
           resposta.erro || "Conta pendente. Use Primeiro acesso institucional para criar sua senha."
@@ -668,7 +675,7 @@ function configurarLogin(tipo) {
             mostrarPainelVerificacao(email);
             return null;
           }
-          return SETADApi.login(email, senha);
+          return SETADApi.login(email, senha, { areaLogin: "aluno" });
         }).then(function (resposta) {
           if (!resposta) return;
           if (resposta.ok && resposta.user && resposta.user.perfil === "aluno") {
@@ -680,7 +687,7 @@ function configurarLogin(tipo) {
         return;
       }
 
-      SETADApi.login(email, senha).then(function (resposta) {
+      SETADApi.login(email, senha, { areaLogin: "professor" }).then(function (resposta) {
         if (resposta.ok && resposta.user &&
             (resposta.user.perfil === "professor" || resposta.user.perfil === "autorizado")) {
           finalizarLoginApi(resposta, CREDENCIAIS.professor.redirect);

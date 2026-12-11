@@ -65,7 +65,7 @@ Use os arquivos desta pasta:
 - [ ] **Classificação de conteúdo** (questionário IARC): educação, sem violência adulta, sem compras in-app (ajustar se mudar pagamento no app).
 - [ ] **Público-alvo**: 18+ ou faixa etária que a Google pedir para app educacional institucional (sem conteúdo infantil direcionado).
 - [ ] E-mail de suporte: **recepcao@setad.org.br**
-- [ ] **Conta de teste** para o revisor → [NOTAS-REVISAO.md](./NOTAS-REVISAO.md) (preencher com aluno de teste real no servidor).
+- [x] **Conta de teste** para o revisor → [NOTAS-REVISAO.md](./NOTAS-REVISAO.md) e [CONTA-REVISAO-LOJAS.md](./CONTA-REVISAO-LOJAS.md) (`gabrielrubens0@gmail.com` / senha padrão no servidor).
 
 ### E. Declarações comuns
 
