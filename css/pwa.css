@@ -139,6 +139,11 @@
   display: none;
 }
 
+/* Evita sobrepor o dock de acesso rápido na home do app */
+.setad-native-app.pagina-inicial .wpp-float {
+  bottom: calc(5.25rem + env(safe-area-inset-bottom));
+}
+
 @keyframes pwa-slide-up {
   from {
     opacity: 0;

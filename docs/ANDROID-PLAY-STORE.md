@@ -12,7 +12,8 @@ Visão geral Play + App Store: **[LOJAS-PLAY-APP-STORE.md](./LOJAS-PLAY-APP-STOR
 |------------|-------------------|
 | **Node.js** | 18+ (projeto testado com 22.x) |
 | **Android Studio** | Versão estável atual |
-| **Android SDK** | API **35** (compile/target no `android/variables.gradle`) |
+| **Android SDK** | API **36** (compile/target no `android/variables.gradle`; exigência Play Console) |
+| **minSdk** | **24** ou superior (exigência da Proteção Automática do Google Play) |
 | **JDK para Gradle** | **JDK embutido do Android Studio (JBR)** — Capacitor 7.x exige **Java 21+** na compilação |
 
 ### JDK (importante)

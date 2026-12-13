@@ -15,8 +15,13 @@
 
     SITE_URL: "https://setad.org.br",
     APP_NAME: "SETAD",
+    /** Versão exibida no app nativo; alinhar com android/app/build.gradle (versionName). */
+    NATIVE_APP_VERSION: "1.0.7",
     THEME_COLOR: "#23406b"
   };
+
+  /* Interface própria do app (app.html): sem viewport do site nem painel flutuante de acessibilidade */
+  if (document.documentElement.classList.contains("setad-app-shell")) return;
 
   if (document.documentElement.dataset.setadMobileViewportInit === "1") {
     /* viewport já inicializado no <head> */

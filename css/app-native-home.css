@@ -1,0 +1,58 @@
+/**
+ * Barra de acesso rápido — app nativo na página inicial.
+ */
+.setad-app-acesso-rapido {
+  position: fixed;
+  z-index: 900;
+  left: max(0.75rem, env(safe-area-inset-left));
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: max(0.85rem, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.05fr;
+  gap: 0.45rem;
+  padding: 0.45rem;
+  border-radius: 1rem;
+  background: rgba(21, 42, 71, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.setad-app-acesso-rapido__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.65rem;
+  padding: 0.4rem 0.35rem;
+  border-radius: 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid transparent;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.setad-app-acesso-rapido__link:active {
+  transform: scale(0.98);
+}
+
+.setad-app-acesso-rapido__link--destaque {
+  background: linear-gradient(145deg, #c9a227, #a8841a);
+  color: #14263f;
+}
+
+@media (min-width: 480px) {
+  .setad-app-acesso-rapido {
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+
+  .setad-app-acesso-rapido__link {
+    font-size: 0.78rem;
+  }
+}

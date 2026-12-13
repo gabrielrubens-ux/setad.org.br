@@ -19,6 +19,27 @@
   <!-- charset UTF-8 permite acentos e caracteres especiais (ã, ç, é...) -->
 
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* App nativo (Capacitor): abre a interface própria do app em vez da home do site. */
+    (function () {
+      var cap = window.Capacitor;
+      if (!(cap && cap.isNativePlatform && cap.isNativePlatform())) return;
+      document.documentElement.style.visibility = "hidden";
+      function abrirApp() {
+        location.replace("/app.html" + location.hash);
+      }
+      /* Sem o service worker do site, o app.html e seus scripts vêm sempre do pacote atual */
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+        navigator.serviceWorker.getRegistrations()
+          .then(function (regs) {
+            return Promise.all(regs.map(function (r) { return r.unregister(); }));
+          })
+          .then(abrirApp, abrirApp);
+      } else {
+        abrirApp();
+      }
+    })();
+  </script>
   <script src="/js/setad-viewport-boot.js"></script>
   <script>
     /* Mantém a página inicial como setad.org.br/ (sem index.html nem ?query na barra). */
@@ -78,6 +99,10 @@
   <link rel="preload" as="image" href="/assets/images/hero-setad-fachada.jpg" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/landing-intro.css">
+  <link rel="stylesheet" href="css/app-splash-intro.css">
+  <link rel="stylesheet" href="css/app-native-home.css">
+  <link rel="stylesheet" href="css/app-native-lite.css">
+  <link rel="preload" as="image" href="/assets/images/logo-setad-transparent.png">
   <link rel="stylesheet" href="/css/pwa.css">
   <link rel="stylesheet" href="/css/mobile-viewport.css">
   <script type="application/ld+json">
@@ -733,7 +758,10 @@
     Colocado no final do <body> garante que os elementos do DOM já existam.
   -->
   <script src="/js/app-config.js" defer></script>
+  <script src="/js/app-native-lite.js" defer></script>
+  <script src="/js/app-splash-intro.js" defer></script>
   <script src="/js/native-bridge.js" defer></script>
+  <script src="/js/app-native-home.js" defer></script>
   <script src="js/polos.js" defer></script>
   <script src="js/polos-coordenadas.js" defer></script>
   <script src="js/setad-load-leaflet.js" defer></script>

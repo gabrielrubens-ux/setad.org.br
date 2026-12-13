@@ -20,8 +20,15 @@
     "cap:ios": "npm run cap:sync && npx cap open ios",
     "cap:assets": "npm run assets:cap && npx capacitor-assets generate --android --ios --assetPath resources",
     "cap:assets:android": "npm run assets:cap && npx capacitor-assets generate --android --assetPath resources",
+    "app:splash-video": "node scripts/generate-app-splash-video.mjs",
     "cap:assets:ios": "npm run assets:cap && npx capacitor-assets generate --ios --assetPath resources",
     "play:graphics": "node scripts/generate-play-store-graphics.mjs",
+    "play:screenshots": "node scripts/capture-play-screenshots.mjs",
+    "play:screenshots-tablet-7": "node scripts/capture-play-screenshots.mjs --only=tablet7",
+    "play:screenshots-tablet-10": "node scripts/capture-play-screenshots.mjs --only=tablet10",
+    "play:screenshots-computadores": "node scripts/capture-play-screenshots.mjs --only=computadores",
+    "play:screenshots-android-xr": "node scripts/capture-play-screenshots.mjs --only=androidxr",
+    "play:screenshots-dobraveis": "node scripts/capture-play-screenshots.mjs --only=dispositivos-dobraveis",
     "imagens:parceiros": "node scripts/otimizar-imagens-parceiros.mjs",
     "serve": "node server/index.js",
     "pwa:setup": "npm run icons",
@@ -49,6 +56,7 @@
     "@capacitor/ios": "^7.6.11",
     "@capacitor/splash-screen": "^7.0.1",
     "@capacitor/status-bar": "^7.0.1",
+    "playwright": "^1.49.1",
     "sharp": "^0.35.5"
   },
   "overrides": {

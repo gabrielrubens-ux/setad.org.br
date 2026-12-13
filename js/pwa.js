@@ -96,6 +96,8 @@
 
   function registerServiceWorker() {
     if (!("serviceWorker" in navigator)) return;
+    /* No app nativo os arquivos já vêm no pacote; o cache do site serviria versões antigas */
+    if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) return;
 
     window.addEventListener("load", function () {
       navigator.serviceWorker.register(SW_URL, { scope: "/" })

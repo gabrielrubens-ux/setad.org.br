@@ -1,0 +1,112 @@
+/**
+ * Modo visual leve — app nativo (menos camadas, animações e sombras).
+ */
+.setad-native-lite .landing-intro {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+
+.setad-native-lite .landing-intro__fundo {
+  display: none;
+}
+
+.setad-native-lite .landing-intro .hero {
+  min-height: 0;
+  padding: clamp(1.25rem, 4vh, 2rem) 0 1rem;
+  background: linear-gradient(180deg, #2a4d7d 0%, #23406b 88%, var(--cor-fundo, #f4f6fa) 100%);
+}
+
+.setad-native-lite .landing-intro__rolar-seta {
+  animation: none;
+}
+
+.setad-native-lite .landing-intro__rolar {
+  text-shadow: none;
+  opacity: 0.9;
+}
+
+.setad-native-lite .hero__institucional-lista a {
+  text-shadow: none;
+}
+
+.setad-native-lite .hero__acoes-rodape {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  margin-top: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+.setad-native-lite .fade-in {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.setad-native-lite .historia__bg-aurora,
+.setad-native-lite .historia__blob,
+.setad-native-lite .missoes__bg-aurora,
+.setad-native-lite .matricula-cta__aurora,
+.setad-native-lite .historia__bg-film {
+  display: none !important;
+}
+
+.setad-native-lite .historia__bg-base,
+.setad-native-lite .missoes__bg {
+  opacity: 0.35;
+}
+
+.setad-native-lite .section {
+  box-shadow: none;
+}
+
+html.setad-native-lite #setad-app-splash {
+  background: linear-gradient(165deg, #2a4d7d 0%, #23406b 100%);
+}
+
+.setad-native-lite .setad-app-splash__aurora,
+.setad-native-lite .setad-app-splash__grain,
+.setad-native-lite .setad-app-splash__video,
+.setad-native-lite .setad-app-splash__ring,
+.setad-native-lite .setad-app-splash__barra {
+  display: none !important;
+}
+
+.setad-native-lite .setad-app-splash__logo-wrap {
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.2));
+}
+
+.setad-native-lite .setad-app-splash__logo-wrap::after {
+  display: none;
+}
+
+.setad-native-lite .setad-app-splash__titulo {
+  letter-spacing: 0.12em;
+  text-indent: 0.12em;
+  font-weight: 700;
+}
+
+.setad-native-lite .setad-app-acesso-rapido {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(35, 64, 107, 0.12);
+  box-shadow: 0 4px 14px rgba(35, 64, 107, 0.12);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.setad-native-lite .setad-app-acesso-rapido__link {
+  color: #23406b;
+  background: #eef2f8;
+}
+
+.setad-native-lite .setad-app-acesso-rapido__link--destaque {
+  background: #23406b;
+  color: #fff;
+}
+
+.setad-native-lite.pagina-inicial .wpp-float,
+html.setad-native-lite body.pagina-inicial .wpp-float {
+  box-shadow: 0 4px 14px rgba(35, 64, 107, 0.2);
+}

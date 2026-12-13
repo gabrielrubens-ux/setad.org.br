@@ -1,6 +1,6 @@
 # Checklist Play Store — este PC (Rubens)
 
-Atualizado em **28/11/2026**. Play: guia mestre em [play-console/PUBLICACAO-PLAY-PENDENCIAS.md](./play-console/PUBLICACAO-PLAY-PENDENCIAS.md). Use junto com [ANDROID-PLAY-STORE.md](./ANDROID-PLAY-STORE.md).
+**Atualizado em 12/12/2026.** Guia mestre (console + materiais): [play-console/PUBLICACAO-PLAY-PENDENCIAS.md](./play-console/PUBLICACAO-PLAY-PENDENCIAS.md). Build e JDK: [ANDROID-PLAY-STORE.md](./ANDROID-PLAY-STORE.md).
 
 ---
 
@@ -8,108 +8,113 @@ Atualizado em **28/11/2026**. Play: guia mestre em [play-console/PUBLICACAO-PLAY
 
 | Item | Estado |
 |------|--------|
-| `npm run cap:sync` | OK — `www/` com páginas institucionais + PWA v17 |
-| D-U-N-S (organização Play) | OK — confirmado pelo responsável |
-| Gráficos Play (feature + ícone 512) | `npm run play:graphics` → `docs/play-console/graficos/` |
-| Textos Data safety / ficha loja | `docs/play-console/` |
-| `js/app-config.js` | Produção: `https://setad.org.br/api` e site |
+| Node.js | 22.x (projeto exige 18+) |
+| Android Studio + JBR | `C:\Program Files\Android\Android Studio\jbr` |
+| Android SDK | `C:\android\sdk` — `android/local.properties` com `sdk.dir` |
+| Projeto Capacitor | `android/app/build.gradle`, `applicationId` **`org.setad.seminario`** |
+| SDK Android | `compileSdk` / `targetSdk` **36** (`android/variables.gradle`) |
+| Versão 1º envio | `versionCode 1`, `versionName "1.0"` |
+| Hook assinatura release | Final de `build.gradle` → `signing-release.gradle` se existir `keystore.properties` |
+| **`android/keystore.properties`** | **Preenchido** (local, não commitar) |
+| **Keystore de upload** | Configurado via `storeFile` no `keystore.properties` (`.jks` fora do Git) |
+| **`app-release.aab`** | Existe em `android/app/build/outputs/bundle/release/` (gerado **09/12/2026**) |
+| `js/app-config.js` | `https://setad.org.br/api` e site |
 | API produção | `GET https://setad.org.br/api/health` → `ok: true` |
-| Projeto Android Capacitor | `android/app/build.gradle` presente |
-| `applicationId` | `org.setad.seminario` (igual ao `capacitor.config.json`) |
-| SDK compile/target | API **35** (`android/variables.gradle`) |
-| Versão atual no Gradle | `versionCode 1`, `versionName "1.0"` |
-| Assinatura release no Gradle | Bloco no fim de `build.gradle` aplica `signing-release.gradle` se existir `keystore.properties` |
-| `android/local.properties` | Existe — `sdk.dir=C:\android\sdk` |
-| Android SDK | `C:\android\sdk` e `%LOCALAPPDATA%\Android\Sdk` existem |
-| Android Studio + JBR | Instalado em `C:\Program Files\Android\Android Studio\jbr` |
-| Política privacidade (loja) | `https://setad.org.br/privacidade.html` |
+| URLs da loja no ar | Privacidade, exclusão conta aluno, conta revisor na API |
+| D-U-N-S (organização Play) | Confirmado pelo responsável |
+| Gráficos loja | `docs/play-console/graficos/` (feature 1024×500, ícone 512) |
+| Tradução **pt-BR** | `docs/play-console/tradução para a play console/` |
+| Textos / Data safety | `FICHA-LOJA-PT.md`, `DATA-SAFETY.md`, `NOTAS-REVISAO.md` |
+| Screenshots gerados | Telefone, tablet 7"/10", computadores, Android XR, dobráveis — ver [SCREENSHOTS.md](./play-console/SCREENSHOTS.md) |
+| Script capturas | `scripts/capture-play-screenshots.mjs` + `playwright` (`npm run play:screenshots-*`) |
+| Playwright Chromium | `npx playwright install chromium` (após `npm install`) |
 
 ---
 
-## Falta neste PC (bloqueia ou atrasa a Play)
+## Falta neste PC (antes do upload “definitivo”)
 
-### 1. Keystore e assinatura (obrigatório para AAB de loja)
+### 1. Sincronizar o WebView do APK
 
-Passo a passo: **[CRIAR-KEYSTORE-ANDROID.md](./CRIAR-KEYSTORE-ANDROID.md)**.
+O bundle em disco pode estar **atrás** do código no Git (`www/` desatualizado na última verificação).
 
-- [ ] Criar keystore de upload (ex.: `setad-upload.jks` na raiz do projeto ou pasta segura **fora** do Git).
-- [ ] Copiar `android/keystore.properties.example` → `android/keystore.properties` e preencher senhas/alias.
-- [ ] Confirmar que o caminho `storeFile` no `keystore.properties` aponta para o `.jks` real.
+- [ ] Rodar **`npm run cap:sync`** na raiz do repositório.
+- [ ] Conferir se `www/` reflete exclusão de conta, conta revisão, PWA atual, etc.
 
-**Hoje:** `keystore.properties` **não** existe; nenhum `.jks` encontrado no projeto.
+### 2. Regerar o AAB assinado
 
-### 2. Gerar o `.aab` assinado
+- [x] Primeiro AAB release já foi gerado (09/12/2026).
+- [ ] **Novo** AAB **após** `cap:sync` (obrigatório antes do teste interno final).
 
-- [ ] Gerar **Android App Bundle** assinado (release, não debug).
+**Recomendado:** Android Studio → **Build → Generate Signed App Bundle / APK** → **Android App Bundle** (evita problema de JDK no terminal).
 
-**Atalho recomendado agora:** Android Studio → **Build → Generate Signed App Bundle / APK** (o Studio costuma usar JDK compatível com o AGP).
+**Terminal (opcional):** `gradlew bundleRelease` só com **JDK 21** no `JAVA_HOME`. Neste PC, JBR **25** no Gradle CLI costuma falhar (`Unsupported class file major version 69`). `java -version` no PATH pode ser **17** — insuficiente para o AGP atual.
 
-**Terminal:** `gradlew bundleRelease` **falhou** neste PC com:
-
-`Unsupported class file major version 69`
-
-Causa: JBR do Studio é **Java 25**, enquanto o wrapper usa **Gradle 8.11.1** (ainda não roda bem com Java 25 no CLI).
-
-**Correção para usar o terminal:**
-
-- [ ] Instalar **JDK 21 LTS** (ex.: Temurin 21) **ou** apontar o Gradle no Studio em **Settings → Gradle → Gradle JDK** para um JDK 21 se estiver listado.
-- [ ] Antes de `gradlew`, no PowerShell:
-
-  ```powershell
-  $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-21.0.x.x-hotspot"   # ajuste o caminho
-  cd android
-  .\gradlew.bat bundleRelease
-  ```
-
-**Java no PATH hoje:** `java -version` → **17** (serve para Node; para Gradle CLI prefira 21).
-
-Artefato esperado:
+Artefato:
 
 `android/app/build/outputs/bundle/release/app-release.aab`
 
 ### 3. Teste no celular
 
-- [ ] Abrir com `npm run cap:android` e rodar **debug** no aparelho, ou instalar build de **teste interno** depois do primeiro upload.
-- [ ] Validar login aluno/professor, painéis principais e logout com API em produção.
+- [ ] `npm run cap:android` → debug no aparelho **ou** instalar pelo link de **teste interno** na Play.
+- [ ] Login aluno/professor, painéis, logout, fluxo de matrícula e link de exclusão de conta.
 
-### 4. Google Play Console (conta e loja)
+### 4. Backup e Git
 
-- [ ] Conta desenvolvedor Google Play ativa (taxa única).
-- [ ] Criar app com pacote `org.setad.seminario`.
-- [ ] Upload do AAB na faixa **teste interno** → depois produção.
-- [ ] Data safety, classificação de conteúdo, descrições PT.
-- [ ] Screenshots de telefone + **feature graphic** 1024×500.
-- [ ] Ícone 512×512 na loja (gerar/atualizar: `npm run cap:assets:android` se precisar refresh dos mipmaps).
+- [ ] **Backup** do `.jks`, alias e senhas no cofre (não só em `keystore.properties`).
+- [ ] **Commit + push** — screenshots, tradução, scripts e gráficos podem estar só locais (`git status`).
 
-### 5. Antes de cada novo envio à Play
+---
+
+## Falta só na Play Console (não é no PC)
+
+Checklist **clique a clique** → seção **“Checklist único — só o que falta clicar”** em [PUBLICACAO-PLAY-PENDENCIAS.md](./play-console/PUBLICACAO-PLAY-PENDENCIAS.md):
+
+- Conta / criar app `org.setad.seminario`
+- Teste interno → upload AAB → notas da versão
+- Política do app (privacidade, acesso, Data safety, IARC, público)
+- Ficha pt-BR + uploads por tipo de dispositivo
+- Produção → revisão
+
+---
+
+## Antes de cada **novo** envio à Play (2º release em diante)
 
 - [ ] `npm run cap:sync`
-- [ ] Subir `versionCode` (inteiro, sempre maior) e `versionName` em `android/app/build.gradle`
-- [ ] Novo AAB assinado → upload na Play Console
+- [ ] Aumentar **`versionCode`** e **`versionName`** em `android/app/build.gradle`
+- [ ] Novo AAB assinado → upload na faixa escolhida (teste ou produção)
 
 ---
 
 ## Revisão rápida do `build.gradle` (app)
 
-Trecho relevante (sem alteração necessária agora):
-
-- `applicationId "org.setad.seminario"` — correto para a loja.
-- `versionCode 1` / `versionName "1.0"` — OK para o **primeiro** envio; incremente a partir do segundo.
-- `release { minifyEnabled false }` — comum em Capacitor; assinatura virá do `keystore.properties` + `signing-release.gradle`.
-- Hook de assinatura no final do arquivo — **presente e correto**.
+- `applicationId "org.setad.seminario"` — correto.
+- `versionCode 1` / `versionName "1.0"` — OK só para o **primeiro** upload.
+- `release { minifyEnabled false }` — habitual em Capacitor.
+- Assinatura release via `keystore.properties` — **ativa** neste PC.
 
 ---
 
-## Comandos úteis (raiz do repo)
+## Comandos úteis
 
 ```powershell
+cd "D:\PROJETOS CURSOR\site-projeto-setad"
 npm run cap:sync
 npm run cap:android
+npm run play:graphics              # feature graphic + ícone 512
+npm run play:screenshots           # telefone + dobrável (pacote completo)
+npm run play:screenshots-tablet-7
+npm run play:screenshots-tablet-10
+npm run play:screenshots-computadores
+npm run play:screenshots-android-xr
+npm run play:screenshots-dobraveis
 ```
 
 ---
 
 ## Referências
 
-- [LOJAS-PLAY-APP-STORE.md](./LOJAS-PLAY-APP-STORE.md) — visão geral
-- [ANDROID-PLAY-STORE.md](./ANDROID-PLAY-STORE.md) — JDK, erros comuns, keystore
+- [PUBLICACAO-PLAY-PENDENCIAS.md](./play-console/PUBLICACAO-PLAY-PENDENCIAS.md) — estado geral + checklist da console  
+- [SCREENSHOTS.md](./play-console/SCREENSHOTS.md) — pastas e proporções  
+- [LOJAS-PLAY-APP-STORE.md](./LOJAS-PLAY-APP-STORE.md) — visão Play + App Store  
+- [ANDROID-PLAY-STORE.md](./ANDROID-PLAY-STORE.md) — JDK, erros comuns, keystore  
+- [CRIAR-KEYSTORE-ANDROID.md](./CRIAR-KEYSTORE-ANDROID.md) — se precisar rotacionar chave  

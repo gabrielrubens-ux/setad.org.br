@@ -1,5 +1,7 @@
 # Google Play — textos para colar na ficha (PT-BR)
 
+> Pacote para colar: pasta [`tradução para a play console/`](./tradução%20para%20a%20play%20console/) — **pt-BR**, [en-US](./tradução%20para%20a%20play%20console/en-US.md), [es-419](./tradução%20para%20a%20play%20console/es-419.md).
+
 ## Identificação
 
 | Campo | Valor |

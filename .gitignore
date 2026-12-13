@@ -10,6 +10,7 @@ www/
 android/*
 !android/local.properties.example
 !android/keystore.properties.example
+!android/variables.gradle.example
 !android/app/
 android/app/*
 !android/app/signing-release.gradle
@@ -22,3 +23,6 @@ resources/ios/
 *.keystore
 keystore.properties
 android/keystore.properties
+
+# Quadros extraídos de vídeos de referência
+.ref-video-frames/

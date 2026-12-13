@@ -1,0 +1,28 @@
+{
+  "formato": "Google Play Console — ficha da loja (importação manual ou referência)",
+  "locale": "pt-BR",
+  "idioma": "Português (Brasil)",
+  "pacote": "org.setad.seminario",
+  "listing": {
+    "title": "SETAD",
+    "shortDescription": "Portal do SETAD: formação teológica, matrícula e área do aluno em Belém/PA.",
+    "fullDescription": "O aplicativo SETAD é o portal móvel do Seminário Teológico da Assembleia de Deus em Belém — organização educacional sem fins econômicos.\n\nCom o app você pode:\n\n• Acessar o portal do aluno e do professor com login seguro\n• Consultar informações institucionais, polos e matrícula online\n• Acompanhar conteúdos e recursos do seminário vinculados ao site oficial\n• Utilizar os mesmos serviços digitais do portal web em https://setad.org.br\n\nO app se conecta à API oficial do SETAD. Dados acadêmicos e de cadastro são tratados conforme a política de privacidade publicada no site.\n\nExclusão de conta do aluno: https://setad.org.br/exclusao-conta-aluno.html\n\nSuporte: recepcao@setad.org.br · WhatsApp +55 91 98058-2801 (atendimento institucional).",
+    "releaseNotes": "Nova interface do app nas cores do SETAD: abas Início, Ao vivo, Bíblia, Portal e Mais. Rádio Boas Novas e TV Boas Novas (canal 4.1) ao vivo na tela inicial. Bíblia completa com busca e \"continuar lendo\". Áreas do aluno e do professor com visual próprio para celular e menu na parte de baixo."
+  },
+  "metadados": {
+    "categoria": "Educação",
+    "emailDesenvolvedor": "recepcao@setad.org.br",
+    "emailSuporte": "recepcao@setad.org.br",
+    "site": "https://setad.org.br",
+    "politicaPrivacidade": "https://setad.org.br/privacidade.html",
+    "urlExclusaoConta": "https://setad.org.br/exclusao-conta-aluno.html"
+  },
+  "instrucoesAcessoAppRevisor": "App SETAD — portal oficial (https://setad.org.br).\n\nConta de teste (áreas com e-mail e senha):\nE-mail: gabrielrubens0@gmail.com\nSenha: 913572\n\nComo testar:\n1. Abra o app e acesse Aluno, Professor ou Direção, conforme a área.\n2. Use o e-mail e a senha acima.\n\nÁrea do aluno: login-aluno — mesmas credenciais (matrícula de demonstração no servidor).\nÁrea do professor: login-professor — mesmas credenciais.\nÁreas institucionais (direção, contabilidade, secretaria, coordenação): login-direcao.html — mesmas credenciais; escolha a área na tela, se solicitado.\n\nSem dados reais de terceiros — apenas demonstração institucional.\n\nSuporte: recepcao@setad.org.br\nPolítica de privacidade: https://setad.org.br/privacidade.html",
+  "limitesCaracteres": {
+    "title": 30,
+    "shortDescription": 80,
+    "fullDescription": 4000,
+    "releaseNotes": 500
+  },
+  "origem": "Consolidado de docs/play-console/FICHA-LOJA-PT.md e NOTAS-REVISAO.md"
+}

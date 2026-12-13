@@ -12,6 +12,7 @@ const www = path.join(root, "www");
 const COPY_DIRS = ["css", "js", "assets", "matricula", "polos"];
 const COPY_FILES = [
   "index.html",
+  "app.html",
   "offline.html",
   "manifest.webmanifest",
   "sw.js",
