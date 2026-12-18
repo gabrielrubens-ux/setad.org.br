@@ -56,6 +56,7 @@
     "@capacitor/ios": "^7.6.11",
     "@capacitor/splash-screen": "^7.0.1",
     "@capacitor/status-bar": "^7.0.1",
+    "@modelcontextprotocol/sdk": "^1.17.0",
     "playwright": "^1.49.1",
     "sharp": "^0.35.5"
   },
@@ -72,6 +73,8 @@
       "tar": "^8.1.6",
       "glob": "^14.0.6",
       "minimatch": "^11.0.8"
-    }
+    },
+    "css-what": "^8.1.0",
+    "node-html-parser": "^9.0.22"
   }
 }

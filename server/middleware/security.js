@@ -40,6 +40,26 @@ function corsPermitido(origin) {
   });
 }
 
+/** Bloqueia caminhos que não devem ser servidos pelo site estático. */
+function bloquearCaminhosSensiveis(req, res, next) {
+  if (req.method !== "GET" && req.method !== "HEAD") return next();
+
+  var caminho = decodeURIComponent(String(req.path || "")).toLowerCase();
+  if (!caminho || caminho.indexOf("..") >= 0) {
+    return res.status(404).end();
+  }
+
+  var bloqueados =
+    /^\/(\.env|\.git|data\/|node_modules\/|android\/|server\/)/.test(caminho) ||
+    /\.(env|jks|keystore|pem|key|db|sqlite|sqlite3|log)$/i.test(caminho);
+
+  if (bloqueados) {
+    return res.status(404).end();
+  }
+
+  next();
+}
+
 function headersSeguranca(_req, res, next) {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Frame-Options", "SAMEORIGIN");
@@ -137,6 +157,7 @@ function hostPermiteLoginAlunoRedeLocal(req) {
 }
 
 module.exports = {
+  bloquearCaminhosSensiveis,
   corsPermitido,
   headersSeguranca,
   validarSegredosProducao,

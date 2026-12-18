@@ -18,6 +18,7 @@ const authRoutes = require("./routes/auth");
 const dataRoutes = require("./routes/data");
 const contabPolosPdfRoutes = require("./routes/contab-polos-pdf");
 const {
+  bloquearCaminhosSensiveis,
   corsPermitido,
   headersSeguranca,
   validarSegredosProducao,
@@ -58,8 +59,10 @@ aplicarZeragemAcervoBiblioteca();
 aplicarManutencaoContabPolosMar2026();
 
 const app = express();
+app.disable("x-powered-by");
 
 app.use(headersSeguranca);
+app.use(bloquearCaminhosSensiveis);
 
 app.use(cors({
   origin: function (origin, callback) {
@@ -110,6 +113,7 @@ app.use(
   express.static(ROOT, {
     index: "index.html",
     extensions: ["html"],
+    dotfiles: "deny",
     setHeaders: function (res, filePath) {
       if (/\.(js|mjs|css|woff2?)$/i.test(filePath)) {
         res.setHeader(

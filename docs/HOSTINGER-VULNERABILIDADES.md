@@ -1,6 +1,14 @@
 # Vulnerabilidades npm na Hostinger
 
-O painel **Node.js → Vulnerabilities** escaneia o `package-lock.json` do deploy. Em **09/12/2026** o repositório ficou com **`npm audit` → 0** (overrides `tar` **8.1.6+**, `glob`/`minimatch`/`cross-spawn` atualizados). Após `git push`, aguardar redeploy Git + algumas horas para o scan do hPanel atualizar.
+O painel **Node.js → Vulnerabilities** escaneia o `package-lock.json` do deploy. Em **17/12/2026** o repositório voltou a **`npm audit` → 0** (overrides `css-what` **8.1.0+**, `node-html-parser` **9.0.22+**, `semver` atualizado). Após `git push`, aguardar redeploy Git + algumas horas para o scan do hPanel atualizar.
+
+## Varredura automática (API Hostinger)
+
+1. hPanel → **API** → criar token (somente leitura + patch de vulnerabilidades, se disponível).
+2. No Cursor: autenticar o MCP **Hostinger** (ícone de login nas ferramentas MCP).
+3. No projeto: `npm run hostinger:vulns` (requer `@modelcontextprotocol/sdk` — `npm install` com devDependencies).
+
+Sem token/MCP, use o painel **Node.js → Vulnerabilities** manualmente.
 
 Em **28/11/2026** a Hostinger apontou **3 avisos** (todos patcháveis):
 
