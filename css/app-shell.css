@@ -437,6 +437,14 @@ html.setad-app-shell,
   gap: 0.6rem;
 }
 
+.app-botoes--mais {
+  margin-top: 0.25rem;
+}
+
+.app-botoes--mais .app-botao {
+  width: 100%;
+}
+
 .app-botao {
   flex: 1;
   display: inline-flex;

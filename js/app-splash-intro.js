@@ -4,11 +4,12 @@
 (function () {
   "use strict";
 
-  var SPLASH_MIN_MS_PADRAO = 2800;
-  var SPLASH_MIN_MS_LEVE = 1600;
+  var SPLASH_MIN_MS_PADRAO = 4200;
+  var SPLASH_MIN_MS_LEVE = 3600;
   var SPLASH_VERSION_KEY = "setad_app_splash_version";
   var LOGO_SRC = "/assets/images/logo-setad-transparent.png";
   var VIDEO_SRC = "/assets/videos/setad-splash-intro.mp4";
+  var AUDIO_SRC = "/assets/audio/setad-splash-stinger.mp3";
 
   function isNative() {
     return !!(window.Capacitor &&
@@ -75,7 +76,8 @@
       "</div>" +
       '<p class="setad-app-splash__titulo">SETAD</p>' +
       '<p class="setad-app-splash__subtitulo">Seminário Teológico da Assembleia de Deus em Belém</p>' +
-      '<div class="setad-app-splash__barra" aria-hidden="true"><span></span></div>';
+      '<div class="setad-app-splash__barra" aria-hidden="true"><span></span></div>' +
+      '<audio class="setad-app-splash__audio" preload="auto" playsinline></audio>';
 
     var skipBtn = root.querySelector("#setadAppSplashPular");
     if (skipBtn) {
@@ -87,6 +89,16 @@
     return root;
   }
 
+  function pararTrilha(root) {
+    var audio = root && root.querySelector(".setad-app-splash__audio");
+    if (!audio) return;
+    try {
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+    } catch (_e) {}
+  }
+
   function finishSplash(root, startedAt, immediate) {
     if (root.dataset.setadSplashDone === "1") return;
     root.dataset.setadSplashDone = "1";
@@ -95,6 +107,7 @@
     var wait = immediate ? 0 : Math.max(0, splashMinMs() - elapsed);
 
     window.setTimeout(function () {
+      pararTrilha(root);
       root.classList.add("setad-app-splash--saindo");
       document.documentElement.classList.remove("setad-splash-pending");
 
@@ -104,8 +117,12 @@
         }
         markSplashSeen();
         hideNativeSplash();
-      }, 560);
+      }, 680);
     }, wait);
+  }
+
+  function prefereMenosMovimento() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }
 
   function tryPlayAmbientVideo(videoEl) {
@@ -124,6 +141,17 @@
       playPromise.catch(function () {
         videoEl.style.display = "none";
       });
+    }
+  }
+
+  function tryPlaySplashAudio(audioEl) {
+    if (!audioEl || prefereMenosMovimento()) return;
+
+    audioEl.volume = 0.32;
+    audioEl.src = AUDIO_SRC;
+    var playPromise = audioEl.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(function () {});
     }
   }
 
@@ -148,6 +176,7 @@
     });
 
     tryPlayAmbientVideo(root.querySelector(".setad-app-splash__video"));
+    tryPlaySplashAudio(root.querySelector(".setad-app-splash__audio"));
     finishSplash(root, startedAt, false);
   }
 

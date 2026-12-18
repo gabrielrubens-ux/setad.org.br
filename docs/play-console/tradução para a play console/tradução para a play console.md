@@ -46,10 +46,10 @@ Exclusão de conta do aluno: https://setad.org.br/exclusao-conta-aluno.html
 Suporte: recepcao@setad.org.br · WhatsApp +55 91 98058-2801 (atendimento institucional).
 ```
 
-## Notas da versão (ex.: 1.0.7)
+## Notas da versão (ex.: 1.0.9)
 
 ```
-Nova interface do app nas cores do SETAD: abas Início, Ao vivo, Bíblia, Portal e Mais. Rádio Boas Novas e TV Boas Novas (canal 4.1) ao vivo na tela inicial. Bíblia completa com busca e "continuar lendo". Áreas do aluno e do professor com visual próprio para celular e menu na parte de baixo.
+Abertura mais suave com trilha leve e animação da logo mais longa. Rádio e TV só tocam quando você tocar em reproduzir. Melhorias na aba Mais e no portal mobile.
 ```
 
 ## Metadados (campos fora da ficha de texto)

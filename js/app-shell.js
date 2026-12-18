@@ -7,7 +7,7 @@
 
   var VIEWS = ["inicio", "aovivo", "biblia", "portal", "mais"];
   var RADIO_URL = "https://boasnovasaac.jmvstream.com/live";
-  var TV_EMBED = "https://player.jmvstream.com/lvw/LQQkxtAMXzxJcp0qLbfdJ4gYVZoag4?autoplay=1";
+  var TV_EMBED = "https://player.jmvstream.com/lvw/LQQkxtAMXzxJcp0qLbfdJ4gYVZoag4";
   var TV_HLS = "https://cdn.live.br1.jmvstream.com/w/LVW-9375/LVW9375_6i0wPBCHYc/playlist.m3u8";
   var TV_POLL_MS = 60000;
   var CHAVE_VERSICULO = "setad_app_versiculo_dia";
@@ -25,11 +25,13 @@
 
   var estado = {
     view: null,
-    abrirTvAoEntrar: false,
     tvAberta: false,
     radio: null,
     radioTocando: false
   };
+
+  /** Atualiza selos “ao vivo” da TV (preenchido em iniciarTV). */
+  var checarStatusTv = function () {};
 
   function isNative() {
     return !!(window.Capacitor &&
@@ -70,9 +72,8 @@
       window.SETADAppBiblia.render(document.getElementById("appBiblia"), partes.slice(1));
     }
 
-    if (view === "aovivo" && estado.abrirTvAoEntrar) {
-      estado.abrirTvAoEntrar = false;
-      abrirTV();
+    if (view === "inicio" || view === "aovivo") {
+      checarStatusTv();
     }
   }
 
@@ -266,16 +267,11 @@
     var capa = document.getElementById("appPlayerCapa");
     if (capa) capa.addEventListener("click", abrirTV);
 
-    $all("[data-tv-atalho]").forEach(function (link) {
-      link.addEventListener("click", function () {
-        estado.abrirTvAoEntrar = true;
-      });
-    });
-
     function checar() {
       if (document.hidden) return;
       verificarAoVivo().then(atualizarTvUi);
     }
+    checarStatusTv = checar;
     checar();
     setInterval(checar, TV_POLL_MS);
     document.addEventListener("visibilitychange", function () {
@@ -331,6 +327,20 @@
     $all("[data-app-versao]").forEach(function (el) {
       el.textContent = versao ? "· versão " + versao : "";
     });
+
+    var linkPlay =
+      "https://play.google.com/store/apps/details?id=org.setad.seminario";
+    $all("[data-compartilhar-app]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var texto =
+          "Conheça o app SETAD — portal do Seminário Teológico da Assembleia de Deus em Belém.";
+        if (navigator.share) {
+          navigator.share({ title: "SETAD", text: texto, url: linkPlay }).catch(function () {});
+          return;
+        }
+        window.open(linkPlay, "_blank", "noopener,noreferrer");
+      });
+    });
   }
 
   /* Cache do site (service worker) não deve servir arquivos antigos dentro do app */
@@ -350,7 +360,13 @@
     }
   }
 
+  function garantirMidiaParadaNaAbertura() {
+    fecharTV();
+    pausarRadio();
+  }
+
   desativarServiceWorkerNoApp();
+  garantirMidiaParadaNaAbertura();
   iniciarLinks();
   iniciarRadio();
   iniciarTV();

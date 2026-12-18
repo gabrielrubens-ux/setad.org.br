@@ -37,6 +37,6 @@ AAB gerado:
 
 `android/app/build/outputs/bundle/release/app-release.aab`
 
-Versão atual do projeto: **`versionCode 8`** · **`versionName 1.0.7`**.
+Versão atual do projeto: **`versionCode 10`** · **`versionName 1.0.9`**.
 
 Na Play Console: nova versão → upload do AAB → notas da versão (ex.: *Abertura animada com logo institucional*).
