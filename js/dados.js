@@ -44,7 +44,7 @@ const MODULOS_CURSO = {
     nome: "Curso Médio em Teologia e Ciências Bíblicas",
     descricao: "Curso livre presencial — 18 meses, aulas aos sábados 14h30.",
     taxaMatricula: 50,
-    mensalidade: 100
+    mensalidade: 120
   },
   avancado: {
     id: "avancado",

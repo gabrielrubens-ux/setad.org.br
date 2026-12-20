@@ -16,7 +16,7 @@
     SITE_URL: "https://setad.org.br",
     APP_NAME: "SETAD",
     /** Versão exibida no app nativo; alinhar com android/app/build.gradle (versionName). */
-    NATIVE_APP_VERSION: "1.0.9",
+    NATIVE_APP_VERSION: "1.0.11",
     THEME_COLOR: "#23406b"
   };
 

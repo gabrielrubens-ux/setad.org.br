@@ -42,7 +42,9 @@
     verificacoesPendentes: null,
     relatoriosContabeis: null,
     lancamentosContabeis: null,
-    notasAcademicas: null
+    notasAcademicas: null,
+    turmaMuralMensagens: null,
+    notificacoesAluno: null
   };
 
   function hydrate(snapshot) {
@@ -65,6 +67,8 @@
     cache.relatoriosContabeis = snapshot.relatoriosContabeis || [];
     cache.lancamentosContabeis = snapshot.lancamentosContabeis || [];
     cache.notasAcademicas = snapshot.notasAcademicas || [];
+    cache.turmaMuralMensagens = snapshot.turmaMuralMensagens || [];
+    cache.notificacoesAluno = snapshot.notificacoesAluno || [];
     cache._pagamentosCountServidor = (snapshot.pagamentos || []).length;
     cache._notasCountServidor = (snapshot.notasAcademicas || []).length;
   }
@@ -277,8 +281,45 @@
     return pullEmAndamento;
   }
 
+  function pullNotificacoesAlunoDoServidor(opcoes) {
+    opcoes = opcoes || {};
+    if (!window.SETAD || !SETAD.apiAtivo || !SETADApi || !SETAD.session) {
+      return Promise.resolve(false);
+    }
+    if (SETAD.session.perfil !== "aluno") {
+      return Promise.resolve(false);
+    }
+    return SETADApi.snapshot().then(function (snap) {
+      if (!snap.ok || !snap.snapshot) return false;
+      var notifAntes = JSON.stringify(cache.notificacoesAluno || []);
+      cache.notificacoesAluno = snap.snapshot.notificacoesAluno || [];
+      cache.pagamentos = snap.snapshot.pagamentos || cache.pagamentos || [];
+      var mudou = notifAntes !== JSON.stringify(cache.notificacoesAluno || []);
+      if (mudou || opcoes.notificar) {
+        notificarDadosInstitucionaisAtualizados();
+      }
+      return mudou;
+    });
+  }
+
   function iniciarSincronizacaoTempoReal() {
     if (tempoRealIniciado || !SETAD.apiAtivo) return;
+
+    if (SETAD.session && SETAD.session.perfil === "aluno") {
+      tempoRealIniciado = true;
+      pullNotificacoesAlunoDoServidor({ notificar: true });
+      if (pullTimer) clearInterval(pullTimer);
+      pullTimer = setInterval(function () {
+        pullNotificacoesAlunoDoServidor({ notificar: true });
+      }, PULL_INTERVAL_MS);
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) {
+          pullNotificacoesAlunoDoServidor({ notificar: true });
+        }
+      });
+      return;
+    }
+
     if (!sessaoDeveSincronizarTempoReal()) return;
     tempoRealIniciado = true;
 

@@ -127,7 +127,19 @@ function renderizarPainelTurmasInstitucional(containerId, opcoes) {
 
     detalhe.innerHTML =
       '<div id="turmasDetalheVoltarWrap" class="turmas-detalhe__toolbar"></div>' +
+      '<div id="turmasMuralInstitucional" class="turmas-mural-inst"></div>' +
       '<div id="turmasPainelAcademico"></div>';
+
+    var muralInst = document.getElementById("turmasMuralInstitucional");
+    if (
+      muralInst &&
+      sessao &&
+      typeof renderizarMuralTurma === "function" &&
+      typeof podeUsarMuralTurma === "function" &&
+      podeUsarMuralTurma(sessao)
+    ) {
+      renderizarMuralTurma(muralInst, turmaId, sessao);
+    }
 
     var voltarWrap = document.getElementById("turmasDetalheVoltarWrap");
     if (voltarWrap) {
@@ -191,6 +203,36 @@ function renderizarPainelTurmasInstitucional(containerId, opcoes) {
   }
 }
 
+function montarResumoTurmaAluno(turma, matricula) {
+  if (!turma) return "";
+  var esc =
+    typeof escaparHtml === "function" ? escaparHtml : function (s) { return s; };
+  var poloNome =
+    turma.poloNome ||
+    (matricula && (matricula.poloNome || matricula.poloId)) ||
+    "";
+  if (!poloNome && typeof obterNomePoloSetad === "function" && matricula && matricula.poloId) {
+    poloNome = obterNomePoloSetad(matricula.poloId);
+  }
+  var turmaNome = turma.nome || "";
+  return (
+    '<article class="turma-card turma-card--destaque turma-card--' +
+    esc(turma.tipo) +
+    ' turma-card--aluno">' +
+    '<p class="turmas-aluno-rotulo"><strong>Turma:</strong></p>' +
+    '<dl class="turmas-aluno-resumo">' +
+    (poloNome
+      ? "<div><dt>Polo</dt><dd>" + esc(poloNome) + "</dd></div>"
+      : "") +
+    "<div><dt>Turma / sala</dt><dd>" +
+    esc(turmaNome) +
+    "</dd></div>" +
+    "</dl>" +
+    '<p class="section__text turmas-aluno-nota">Vínculo definido pela secretaria. Alterações são feitas apenas pela equipe do SETAD.</p>' +
+    "</article>"
+  );
+}
+
 function renderizarTurmasPainelAluno(sessao) {
   var container = document.getElementById("turmasAlunoContainer");
   if (!container) return;
@@ -201,38 +243,24 @@ function renderizarTurmasPainelAluno(sessao) {
       : null;
   var minhas = obterTurmasDoAlunoPorMatricula(matricula);
 
-  var blocoMinha =
-    '<section class="turmas-aluno-minha">' +
-    "<h2 class=\"turmas-grupo__titulo\">Sua turma no SETAD</h2>" +
-    "<p class=\"section__text\">O polo e a sala são definidos pela secretaria ou coordenação — não é possível alterar por aqui.</p>";
-
   if (!minhas.length) {
-    blocoMinha +=
-      '<p class="turmas-aluno-pendente">Seu vínculo de turma ainda não foi registrado. Procure a secretaria do seminário.</p>';
-  } else {
-    blocoMinha += '<div class="turmas-grupo__cards">';
-    minhas.forEach(function (turma) {
-      blocoMinha +=
-        '<article class="turma-card turma-card--destaque turma-card--' +
-        escaparHtml(turma.tipo) +
-        '">' +
-        '<span class="turma-card__selo">Seu vínculo</span>' +
-        "<h3 class=\"turma-card__nome\">" +
-        escaparHtml(turma.nome) +
-        "</h3></article>";
-    });
-    blocoMinha += "</div>";
+    container.innerHTML =
+      '<section class="turmas-aluno-minha">' +
+      '<p class="turmas-aluno-rotulo"><strong>Turma:</strong></p>' +
+      '<p class="turmas-aluno-pendente">Seu vínculo de polo e turma ainda não foi registrado. Procure a secretaria do seminário.</p>' +
+      "</section>";
+    return;
   }
-  blocoMinha += "</section>";
 
+  var turma = minhas[0];
   container.innerHTML =
-    blocoMinha +
-    '<div id="turmasAlunoCatalogo"></div>';
+    '<section class="turmas-aluno-minha">' +
+    montarResumoTurmaAluno(turma, matricula) +
+    '<div id="turmaMuralAluno" class="turmas-mural-aluno"></div>' +
+    "</section>";
 
-  renderizarPainelTurmasInstitucional("turmasAlunoCatalogo", {
-    intro:
-      "Polo SETADE (sede) com turmas por nível e sala; demais polos em Belém na lista geral.",
-    mostrarFiltro: true,
-    mostrarAlunosAoClicar: false
-  });
+  var muralEl = document.getElementById("turmaMuralAluno");
+  if (muralEl && typeof renderizarMuralTurma === "function") {
+    renderizarMuralTurma(muralEl, turma.id, sessao);
+  }
 }

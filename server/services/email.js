@@ -310,6 +310,91 @@ async function enviarCodigoVerificacaoAluno(destinatario, nome, codigo) {
   return enviarCodigoVerificacao(destinatario, nome, codigo, "aluno");
 }
 
+const MESES_NOME_PT = [
+  "janeiro",
+  "fevereiro",
+  "março",
+  "abril",
+  "maio",
+  "junho",
+  "julho",
+  "agosto",
+  "setembro",
+  "outubro",
+  "novembro",
+  "dezembro"
+];
+
+/**
+ * @param {"vespera"|"vencimento"} etapa
+ */
+function montarMensagemLembreteMensalidade(nome, etapa, mes, ano) {
+  const nomeExibir = (nome || "aluno(a)").trim();
+  const mesNum = Number(mes);
+  const anoNum = Number(ano);
+  const mesNome = MESES_NOME_PT[mesNum - 1] || String(mesNum).padStart(2, "0");
+  const mesAnoCurto = String(mesNum).padStart(2, "0") + "/" + anoNum;
+  const siteUrl = urlPublicaSite("/login-aluno.html");
+
+  const linhaData =
+    etapa === "vespera"
+      ? "Amanhã, dia 5, é a data de pagamento da mensalidade de " + mesAnoCurto + "."
+      : "Hoje, dia 5, é a data de pagamento da mensalidade de " + mesAnoCurto + ".";
+
+  const assunto =
+    etapa === "vespera"
+      ? "SETAD — Lembrete: mensalidade amanhã (dia 5)"
+      : "SETAD — Lembrete: mensalidade hoje (dia 5)";
+
+  const tituloApp =
+    etapa === "vespera" ? "Mensalidade: pagamento amanhã (dia 5)" : "Mensalidade: pagamento hoje (dia 5)";
+
+  const textoApp = linhaData + " Confira em Pagamentos no app SETAD.";
+
+  const texto =
+    "Olá, " +
+    nomeExibir +
+    ".\n\n" +
+    "Lembrete do SETAD: " +
+    linhaData +
+    "\n\n" +
+    "O vencimento das mensalidades do curso é sempre no dia 5 de cada mês.\n\n" +
+    "Acesse a área do aluno → Pagamentos para conferir o valor e as formas de pagamento:\n" +
+    siteUrl +
+    "\n\n" +
+    "SETAD — Seminário Teológico\n" +
+    replyToPadrao();
+
+  const html =
+    '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
+    '<body style="margin:0;padding:0;background:#f4f6f9;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1a2a3a;">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f9;padding:24px 12px;">' +
+    '<tr><td align="center">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:8px;border:1px solid #e2e8f0;">' +
+    '<tr><td style="padding:28px 24px;">' +
+    '<p style="margin:0 0 8px;font-size:13px;color:#64748b;letter-spacing:0.04em;text-transform:uppercase;">SETAD</p>' +
+    '<h1 style="margin:0 0 16px;font-size:20px;font-weight:600;color:#23406b;">Lembrete de mensalidade</h1>' +
+    '<p style="margin:0 0 16px;font-size:15px;line-height:1.5;">Olá, <strong>' +
+    escaparHtml(nomeExibir) +
+    "</strong>.</p>" +
+    '<p style="margin:0 0 16px;font-size:15px;line-height:1.5;">' +
+    escaparHtml(linhaData) +
+    "</p>" +
+    '<p style="margin:0 0 20px;font-size:14px;line-height:1.5;color:#4a5568;">O vencimento das mensalidades do curso é sempre no <strong>dia 5</strong> de cada mês (referência: <strong>' +
+    escaparHtml(mesNome) +
+    " de " +
+    anoNum +
+    "</strong>).</p>" +
+    '<p style="margin:0 0 8px;font-size:14px;"><a href="' +
+    escaparHtml(siteUrl) +
+    '" style="color:#2563eb;text-decoration:none;">Abrir área do aluno — Pagamentos</a></p>' +
+    '<p style="margin:24px 0 0;font-size:12px;line-height:1.5;color:#94a3b8;">Mensagem automática do SETAD. Em caso de dúvida, fale com a secretaria.</p>' +
+    "</td></tr></table></td></tr></table></body></html>";
+
+  return { assunto, texto, html, tituloApp, textoApp, linhaData };
+}
+
 function logStatusSmtpInicializacao() {
   if (!smtpConfigurado()) {
     console.warn(
@@ -328,6 +413,7 @@ function logStatusSmtpInicializacao() {
 
 module.exports = {
   enviarEmail,
+  montarMensagemLembreteMensalidade,
   enviarCodigoVerificacao,
   enviarCodigoVerificacaoInstitucional,
   enviarCodigoRecuperacaoSenhaInstitucional,

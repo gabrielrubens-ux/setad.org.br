@@ -35,7 +35,7 @@
     <!-- Menu lateral fixo -->
     <aside class="painel__sidebar painel__sidebar--portal">
       <div class="painel__perfil">
-        <div class="painel__foto-aluno">
+        <div class="painel__foto-aluno" id="painelFotoAlunoWrap">
           <label for="fotoAlunoInput" class="painel__foto-label" title="Carregar foto de identificação">
             <img
               id="fotoAlunoPreview"
@@ -52,10 +52,12 @@
             hidden
           >
         </div>
-        <p class="painel__foto-dica">Carregue sua foto para identificação na instituição</p>
-        <div id="fotoAlunoMensagem" class="painel__foto-mensagem" role="status"></div>
-        <div class="painel__brand-role painel__brand-role--nome" id="usuarioNome">Aluno</div>
-        <div class="painel__brand-role" id="usuarioPerfil">Aluno</div>
+        <div class="painel__perfil-dados">
+          <p class="painel__foto-dica">Carregue sua foto para identificação na instituição</p>
+          <div id="fotoAlunoMensagem" class="painel__foto-mensagem" role="status"></div>
+          <div class="painel__brand-role painel__brand-role--nome" id="usuarioNome">Aluno</div>
+          <div class="painel__brand-role" id="usuarioPerfil">Aluno</div>
+        </div>
       </div>
 
       <nav class="painel__nav-area">
@@ -73,7 +75,7 @@
             <button class="painel__nav-link" data-tab="tab-pagamentos">Pagamentos</button>
           </li>
           <li class="painel__nav-item">
-            <button class="painel__nav-link" data-tab="tab-turmas">Turmas</button>
+            <button class="painel__nav-link" data-tab="tab-turmas">Turma</button>
           </li>
         </ul>
       </nav>
@@ -126,6 +128,10 @@
         <div id="turmasAlunoContainer"></div>
       </section>
 
+      <footer class="painel__rodape-exclusao-app" aria-label="Conta do aluno">
+        <a href="exclusao-conta-aluno.html" class="painel__link-exclusao-app">Excluir conta e dados</a>
+      </footer>
+
     </main>
   </div>
 
@@ -140,6 +146,7 @@
   <script src="js/turma-notas-planilha.js"></script>
   <script src="js/boletos-setad.js"></script>
   <script src="js/pagamentos-aluno.js"></script>
+  <script src="js/aluno-lembrete-mensalidade.js"></script>
   <script src="js/perfil-aluno.js"></script>
   <script src="js/trabalhos.js"></script>
   <script src="js/catalogo-biblias-pt.js"></script>
@@ -147,6 +154,7 @@
   <script src="js/biblioteca.js"></script>
   <script src="js/polos.js"></script>
   <script src="js/turmas-salas-setad.js"></script>
+  <script src="js/turma-mural-mensagens.js"></script>
   <script src="js/turmas-alunos.js"></script>
   <script src="js/grade-curriculo-setad.js"></script>
   <script src="js/setad-impressao.js"></script>

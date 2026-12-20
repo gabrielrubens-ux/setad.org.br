@@ -33,8 +33,28 @@ const COLLECTIONS = {
   wppConversas: "wpp_conversas",
   relatoriosContabeis: "relatorios_contabeis",
   lancamentosContabeis: "lancamentos_contabeis",
-  notasAcademicas: "notas_academicas"
+  notasAcademicas: "notas_academicas",
+  turmaMural: "turma_mural_mensagens",
+  notificacoesAluno: "notificacoes_aluno"
 };
+
+const POLO_SETADE_ID = "setade-sede";
+
+function idsTurmaVinculadaMatricula(matricula) {
+  if (!matricula) return [];
+  const ids = [];
+  if (matricula.poloId === POLO_SETADE_ID && matricula.salaTurmaId) {
+    ids.push("turma-setade-" + matricula.salaTurmaId);
+  } else if (matricula.poloId) {
+    ids.push("turma-polo-" + matricula.poloId);
+  }
+  return ids;
+}
+
+function usuarioPodeUsarMuralTurma(user) {
+  if (!user || !user.perfil) return false;
+  return ["aluno", "professor", "autorizado"].indexOf(user.perfil) >= 0;
+}
 
 const STAFF_READ = ["diretor", "contador", "secretaria", "coordenacao", "professor", "autorizado"];
 const STAFF_WRITE = ["diretor", "contador", "secretaria", "coordenacao", "professor", "autorizado"];
@@ -61,7 +81,9 @@ router.get("/snapshot", authRequired, function (req, res) {
     verificacoesPendentes: [],
     relatoriosContabeis: [],
     lancamentosContabeis: [],
-    notasAcademicas: []
+    notasAcademicas: [],
+    turmaMuralMensagens: [],
+    notificacoesAluno: []
   };
 
   if (usuarioTemAlgumPerfil(req.user, STAFF_OPERACIONAL)) {
@@ -101,6 +123,10 @@ router.get("/snapshot", authRequired, function (req, res) {
       snapshot.notasAcademicas = listJson(COLLECTIONS.notasAcademicas);
     }
 
+    if (usuarioPodeUsarMuralTurma(req.user)) {
+      snapshot.turmaMuralMensagens = listJson(COLLECTIONS.turmaMural);
+    }
+
     db.prepare("SELECT email, data_url, atualizado_em FROM fotos_alunos").all().forEach((row) => {
       snapshot.fotosAlunos[row.email] = { dataUrl: row.data_url, atualizadoEm: row.atualizado_em };
     });
@@ -115,13 +141,41 @@ router.get("/snapshot", authRequired, function (req, res) {
       (n) => (n.alunoEmail || "").toLowerCase() === email.toLowerCase()
     );
 
+    const matriculaAluno = snapshot.matriculas[0] || null;
+    const turmaIds = idsTurmaVinculadaMatricula(matriculaAluno);
+    snapshot.turmaMuralMensagens = listJson(COLLECTIONS.turmaMural).filter((m) =>
+      turmaIds.includes(m.turmaId)
+    );
+
     const foto = db.prepare("SELECT data_url, atualizado_em FROM fotos_alunos WHERE email = ?").get(email.toLowerCase());
     if (foto) {
       snapshot.fotosAlunos[email.toLowerCase()] = { dataUrl: foto.data_url, atualizadoEm: foto.atualizado_em };
     }
+
+    snapshot.notificacoesAluno = listJson(COLLECTIONS.notificacoesAluno)
+      .filter((n) => n && (n.alunoEmail || "").toLowerCase() === email.toLowerCase())
+      .sort((a, b) => String(b.criadoEm || "").localeCompare(String(a.criadoEm || "")))
+      .slice(0, 40);
   }
 
   res.json({ ok: true, snapshot });
+});
+
+router.patch("/notificacoes-aluno/:id/lida", authRequired, function (req, res) {
+  if (req.user.perfil !== "aluno") {
+    return res.status(403).json({ ok: false, erro: "Apenas alunos podem marcar notificações." });
+  }
+  const item = getJsonById(COLLECTIONS.notificacoesAluno, req.params.id);
+  if (!item) {
+    return res.status(404).json({ ok: false, erro: "Notificação não encontrada." });
+  }
+  if ((item.alunoEmail || "").toLowerCase() !== (req.user.email || "").toLowerCase()) {
+    return res.status(403).json({ ok: false, erro: "Notificação de outro aluno." });
+  }
+  item.lida = true;
+  item.lidaEm = new Date().toISOString();
+  upsertJson(COLLECTIONS.notificacoesAluno, item);
+  res.json({ ok: true, item: item });
 });
 
 router.get("/public/matriculas/check-email", limitarMatriculaPublica, function (req, res) {
@@ -366,6 +420,72 @@ makeCollectionRoutes("exclusoes/solicitacoes", COLLECTIONS.exclusoesSolicitacoes
 makeCollectionRoutes("exclusoes/auditoria", COLLECTIONS.exclusoesAuditoria, ["diretor"]);
 makeCollectionRoutes("exclusoes/emails", COLLECTIONS.exclusoesEmails, ["diretor", "secretaria", "coordenacao"]);
 makeCollectionRoutes("wpp/conversas", COLLECTIONS.wppConversas, ["secretaria", "coordenacao", "diretor"]);
+
+router.get("/turmas/mural", authRequired, function (req, res) {
+  if (!usuarioPodeUsarMuralTurma(req.user)) {
+    return res.status(403).json({ ok: false, erro: "Acesso negado." });
+  }
+
+  const turmaId = String(req.query.turmaId || "").trim();
+  if (!turmaId) {
+    return res.status(400).json({ ok: false, erro: "Informe o identificador da turma (turmaId)." });
+  }
+
+  if (req.user.perfil === "aluno") {
+    const email = (req.user.email || "").toLowerCase();
+    const matricula = listJson(COLLECTIONS.matriculas).find(
+      (m) => (m.email || "").toLowerCase() === email
+    );
+    const ids = idsTurmaVinculadaMatricula(matricula);
+    if (ids.indexOf(turmaId) < 0) {
+      return res.status(403).json({ ok: false, erro: "Você não está vinculado a esta turma." });
+    }
+  }
+
+  const items = listJson(COLLECTIONS.turmaMural).filter((m) => m && m.turmaId === turmaId);
+  res.json({ ok: true, items });
+});
+
+router.post("/turmas/mural", authRequired, function (req, res) {
+  if (!usuarioPodeUsarMuralTurma(req.user)) {
+    return res.status(403).json({ ok: false, erro: "Acesso negado." });
+  }
+
+  const body = req.body || {};
+  const turmaId = String(body.turmaId || "").trim();
+  const texto = String(body.texto || "").trim();
+
+  if (!turmaId || !texto) {
+    return res.status(400).json({ ok: false, erro: "Informe turmaId e texto da mensagem." });
+  }
+  if (texto.length > 2000) {
+    return res.status(400).json({ ok: false, erro: "A mensagem deve ter no máximo 2.000 caracteres." });
+  }
+
+  if (req.user.perfil === "aluno") {
+    const email = (req.user.email || "").toLowerCase();
+    const matricula = listJson(COLLECTIONS.matriculas).find(
+      (m) => (m.email || "").toLowerCase() === email
+    );
+    const ids = idsTurmaVinculadaMatricula(matricula);
+    if (ids.indexOf(turmaId) < 0) {
+      return res.status(403).json({ ok: false, erro: "Você não está vinculado a esta turma." });
+    }
+  }
+
+  const item = {
+    id: body.id || gerarId("mural"),
+    turmaId,
+    autorEmail: (req.user.email || "").toLowerCase(),
+    autorNome: req.user.nome || req.user.email,
+    autorPerfil: req.user.perfil,
+    texto,
+    criadoEm: body.criadoEm || new Date().toISOString()
+  };
+
+  upsertJson(COLLECTIONS.turmaMural, item);
+  res.status(201).json({ ok: true, item });
+});
 function makeContabilidadeRoutes(pathName, table) {
   router.get("/" + pathName, authRequired, requirePerfis("diretor", "contador"), function (_req, res) {
     res.json({ ok: true, items: listJson(table) });

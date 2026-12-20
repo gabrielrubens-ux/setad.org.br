@@ -24,11 +24,15 @@ function gerarAvatarPlaceholder(nome) {
  */
 function atualizarPreviewFotoAluno(sessao) {
   const preview = document.getElementById("fotoAlunoPreview");
+  const wrap = document.getElementById("painelFotoAlunoWrap");
   if (!preview || !sessao) return;
 
   const foto = obterFotoAluno(sessao.email);
   preview.src = foto ? foto.dataUrl : gerarAvatarPlaceholder(sessao.nome);
   preview.classList.toggle("painel__foto-preview--placeholder", !foto);
+  if (wrap) {
+    wrap.classList.toggle("painel__foto-aluno--com-foto", Boolean(foto));
+  }
 }
 
 /**

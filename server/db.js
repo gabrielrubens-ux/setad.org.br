@@ -123,6 +123,21 @@ function initSchema() {
       dados TEXT NOT NULL
     );
 
+    CREATE TABLE IF NOT EXISTS turma_mural_mensagens (
+      id TEXT PRIMARY KEY,
+      dados TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS notificacoes_aluno (
+      id TEXT PRIMARY KEY,
+      dados TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS lembretes_mensalidade_enviados (
+      id TEXT PRIMARY KEY,
+      enviado_em TEXT NOT NULL
+    );
+
     CREATE TABLE IF NOT EXISTS app_meta (
       chave TEXT PRIMARY KEY,
       valor TEXT NOT NULL

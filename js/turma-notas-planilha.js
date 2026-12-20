@@ -414,6 +414,7 @@ function renderizarQuadroMateriaisNotasAluno(container, matricula, sessao, meta)
   container.innerHTML =
     '<div class="quadro-notas-materiais planilha-notas' +
     (meta.lancamentoFicha ? " quadro-notas-materiais--ficha" : "") +
+    (meta.somenteLeitura ? " quadro-notas-materiais--leitura-aluno" : "") +
     '">' +
     '<header class="planilha-turma__cabecalho">' +
     "<div><h3 class=\"planilha-turma__titulo\">" +

@@ -25,6 +25,7 @@ const {
   hostPermiteLoginAlunoRedeLocal
 } = require("./middleware/security");
 const { logStatusSmtpInicializacao, smtpConfigurado } = require("./services/email");
+const { iniciarAgendamentoLembretesMensalidade } = require("./services/lembrete-mensalidade");
 const {
   registrarRotasAgentes,
   registrarFallback404
@@ -135,6 +136,8 @@ app.use(
 );
 
 registrarFallback404(app, ROOT);
+
+iniciarAgendamentoLembretesMensalidade();
 
 app.listen(PORT, "0.0.0.0", function () {
   console.log("[SETAD] Servidor em http://localhost:" + PORT);

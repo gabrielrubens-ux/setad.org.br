@@ -225,10 +225,12 @@ html.setad-app-portal .painel__sidebar,
 html.setad-app-portal .painel__sidebar--portal {
   position: static;
   align-self: stretch;
-  display: grid;
-  grid-template-columns: auto 1fr;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem 1rem;
+  justify-content: space-between;
+  gap: 0.65rem 0.85rem;
   width: auto;
   min-height: 0;
   max-height: none;
@@ -242,12 +244,34 @@ html.setad-app-portal .painel__sidebar--portal {
 }
 
 html.setad-app-portal .painel__perfil {
-  display: contents;
+  display: flex;
+  flex: 1 1 10rem;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+
+html.setad-app-portal .painel__perfil-dados {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1rem;
 }
 
 html.setad-app-portal .painel__foto-aluno {
-  grid-row: 1 / span 3;
+  flex-shrink: 0;
   margin: 0;
+  align-self: center;
+}
+
+html.setad-app-portal .painel__foto-aluno--com-foto {
+  align-self: center;
 }
 
 html.setad-app-portal .painel__foto-preview {
@@ -267,9 +291,10 @@ html.setad-app-portal .painel__foto-preview[src]:not([src=""]) + .painel__foto-o
 }
 
 html.setad-app-portal .painel__foto-mensagem {
-  grid-column: 1 / -1;
   min-height: 0;
-  margin: 0;
+  margin: 0 0 0.15rem;
+  text-align: left;
+  line-height: 1.35;
 }
 
 html.setad-app-portal .painel__foto-mensagem:empty {
@@ -284,27 +309,26 @@ html.setad-app-portal .painel__brand-role {
 }
 
 html.setad-app-portal .painel__brand-role--nome {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 700;
+  line-height: 1.25;
   color: #fff;
 }
 
 html.setad-app-portal .painel__brand-logo {
-  grid-row: 1 / span 3;
   width: 4.25rem;
   height: 4.25rem;
   margin: 0;
 }
 
-/* Sair e excluir conta: linha compacta dentro do card */
+/* Sair no card; excluir conta no fim da rolagem do conteúdo */
 html.setad-app-portal .painel__logout,
 html.setad-app-portal .painel__sidebar--portal .painel__logout {
   position: static;
-  grid-column: 2;
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin: 0.35rem 0 0;
+  margin: 0;
   padding: 0;
   background: none;
 }
@@ -312,18 +336,33 @@ html.setad-app-portal .painel__sidebar--portal .painel__logout {
 html.setad-app-portal .painel__logout .btn {
   width: auto;
   min-height: 2.1rem;
-  padding: 0.3rem 1rem;
+  padding: 0.35rem 1rem;
   background: rgba(255, 255, 255, 0.22);
   color: #fff;
   font-size: 0.82rem;
+  white-space: nowrap;
 }
 
-html.setad-app-portal .painel__link-exclusao {
-  order: 2;
-  margin: 0;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.85);
+html.setad-app-portal .painel__sidebar .painel__link-exclusao {
+  display: none !important;
+}
+
+html.setad-app-portal .painel__rodape-exclusao-app {
+  display: block;
+  margin-top: 2.5rem;
+  padding: 1.25rem 0.5rem 0.5rem;
+  border-top: 1px solid var(--cor-borda);
+  text-align: center;
+}
+
+html.setad-app-portal .painel__link-exclusao-app {
+  display: inline-block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ap-texto-2);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 /* Menu do painel vira barra de abas inferior, como no app */
@@ -430,8 +469,12 @@ html.setad-app-portal [data-tab="tab-impressao"] {
 
 /* Conteúdo */
 html.setad-app-portal .painel__main {
-  padding: 1.25rem 1rem calc(var(--ap-abas-altura) + 1.5rem + env(safe-area-inset-bottom));
+  padding: 1.25rem 1rem calc(var(--ap-abas-altura) + 2.5rem + env(safe-area-inset-bottom));
   background: transparent;
+}
+
+html.setad-app-portal .painel__main .painel__rodape-exclusao-app {
+  padding-bottom: 0.75rem;
 }
 
 html.setad-app-portal .painel__header {
@@ -473,4 +516,89 @@ html.setad-app-portal .turma-card--polo {
 
 html.setad-app-portal .modal-biblioteca__conteudo {
   border-radius: var(--ap-raio);
+}
+
+/* Quadro de notas — aluno */
+html.setad-app-portal #notasAlunoContainer .quadro-notas-materiais {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.65rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+html.setad-app-portal #notasAlunoContainer .planilha-turma__cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  width: 100%;
+  margin: 0;
+}
+
+html.setad-app-portal #notasAlunoContainer .quadro-notas-materiais--leitura-aluno .planilha-turma__titulo,
+html.setad-app-portal #notasAlunoContainer .quadro-notas-materiais--leitura-aluno .planilha-turma__cabecalho .presencial-bloco__hint {
+  display: none;
+}
+
+html.setad-app-portal #notasAlunoContainer .planilha-turma__cabecalho > div:empty {
+  display: none;
+}
+
+html.setad-app-portal #notasAlunoContainer .ficha-aluno__turma-atual {
+  width: 100%;
+  margin: 0;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+html.setad-app-portal #notasAlunoContainer .planilha-turma__scroll {
+  width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--ap-raio);
+  background: #fff;
+  box-sizing: border-box;
+}
+
+html.setad-app-portal #notasAlunoContainer .quadro-notas-materiais__tabela.data-table {
+  display: table !important;
+  width: 100%;
+  min-width: 100%;
+  table-layout: fixed;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+}
+
+html.setad-app-portal #notasAlunoContainer .quadro-notas-materiais__tabela th,
+html.setad-app-portal #notasAlunoContainer .quadro-notas-materiais__tabela td {
+  vertical-align: middle;
+  word-break: break-word;
+}
+
+html.setad-app-portal #notasAlunoContainer .quadro-notas-materiais__tabela th:nth-child(1),
+html.setad-app-portal #notasAlunoContainer .quadro-notas-materiais__tabela td:nth-child(1) {
+  width: 50%;
+  text-align: left;
+}
+
+html.setad-app-portal #notasAlunoContainer .quadro-notas-materiais__tabela th:nth-child(2),
+html.setad-app-portal #notasAlunoContainer .quadro-notas-materiais__tabela td:nth-child(2),
+html.setad-app-portal #notasAlunoContainer .quadro-notas-materiais__tabela th:nth-child(3),
+html.setad-app-portal #notasAlunoContainer .quadro-notas-materiais__tabela td:nth-child(3) {
+  width: 25%;
+  text-align: center;
+}
+
+html.setad-app-portal #notasAlunoContainer .quadro-notas-materiais__tabela .nota-badge {
+  margin: 0 auto;
+}
+
+html.setad-app-portal #notasAlunoContainer .quadro-notas__linha-media td {
+  background: var(--ap-azul-claro);
 }

@@ -55,6 +55,7 @@
     getBase: resolveApiBase,
     get: function (path) { return request("GET", path); },
     post: function (path, body) { return request("POST", path, body); },
+    patch: function (path, body) { return request("PATCH", path, body); },
     put: function (path, body) { return request("PUT", path, body); },
     delete: function (path) { return request("DELETE", path); },
     health: function () { return request("GET", "/health"); },

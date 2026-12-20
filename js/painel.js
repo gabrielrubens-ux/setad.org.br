@@ -124,6 +124,10 @@ function inicializarPainel(tipo) {
       renderizarNotasAlunoPainel(sessao);
     }
 
+    if (typeof inicializarLembretesMensalidadeAluno === "function") {
+      inicializarLembretesMensalidadeAluno(sessao);
+    }
+
   } else {
 
     renderizarTrabalhosProfessor();
@@ -190,9 +194,9 @@ function atualizarTituloPainel(tabId, tipo) {
 
     "tab-turmas": {
 
-      titulo: "Turmas",
+      titulo: "Turma",
 
-      subtitulo: "Seu polo e sua sala no SETAD, e o catálogo de turmas do seminário."
+      subtitulo: "Seu polo, sua turma no SETAD e o mural de dúvidas com o professor."
 
     }
 

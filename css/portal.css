@@ -683,6 +683,14 @@ body.portal-marca-dagua .wpp-float {
   text-align: center;
 }
 
+.painel__perfil-dados {
+  text-align: inherit;
+}
+
+.painel__rodape-exclusao-app {
+  display: none;
+}
+
 .painel__foto-aluno {
   display: flex;
   justify-content: center;
@@ -1606,7 +1614,14 @@ body.portal-marca-dagua .wpp-float {
     align-items: flex-start;
   }
 
-  .data-table {
+  .planilha-turma__scroll .quadro-notas-materiais__tabela.data-table {
+    display: table;
+    width: 100%;
+    min-width: 100%;
+    table-layout: fixed;
+  }
+
+  .data-table:not(.quadro-notas-materiais__tabela) {
     display: block;
     overflow-x: auto;
   }
@@ -3799,6 +3814,166 @@ body.portal-marca-dagua .wpp-float {
   background: rgba(35, 64, 107, 0.06);
   color: #4a5568;
   font-size: 0.95rem;
+}
+
+.turmas-aluno-rotulo {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  color: var(--cor-primaria, #23406b);
+}
+
+.turmas-aluno-resumo {
+  margin: 0 0 0.5rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.turmas-aluno-resumo dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cor-texto-suave, #64748b);
+  margin-bottom: 0.15rem;
+}
+
+.turmas-aluno-resumo dd {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--cor-primaria, #23406b);
+}
+
+.turmas-aluno-nota {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.turma-mural {
+  margin-top: 1.5rem;
+  padding: 1rem 1.1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(35, 64, 107, 0.14);
+  background: var(--cor-fundo-suave, #f8fafc);
+}
+
+.turma-mural__titulo {
+  margin: 0 0 0.35rem;
+  font-size: 1.1rem;
+  color: var(--cor-primaria, #23406b);
+}
+
+.turma-mural__dica {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+}
+
+.turma-mural__lista {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.turma-mural__item {
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  background: #fff;
+  border-left: 3px solid #94a3b8;
+}
+
+.turma-mural__item--professor,
+.turma-mural__item--autorizado {
+  border-left-color: var(--cor-acento, #c9a227);
+}
+
+.turma-mural__meta {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  color: var(--cor-texto-suave, #64748b);
+}
+
+.turma-mural__texto {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.turma-mural__vazio {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave, #64748b);
+}
+
+.turma-mural__label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.turma-mural__textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid rgba(35, 64, 107, 0.2);
+  padding: 0.6rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  resize: vertical;
+  min-height: 4.5rem;
+}
+
+.turma-mural__status {
+  margin: 0.5rem 0;
+  font-size: 0.85rem;
+  min-height: 1.2em;
+}
+
+.turma-mural__status--ok {
+  color: #0f766e;
+}
+
+.turma-mural__status--erro {
+  color: var(--cor-erro, #b91c1c);
+}
+
+.turmas-mural-inst,
+.turmas-mural-aluno {
+  margin-top: 1rem;
+}
+
+.aluno-lembrete-mensalidade {
+  display: none;
+  margin-bottom: 1rem;
+}
+
+.aluno-lembrete-mensalidade--visivel {
+  display: block;
+}
+
+.aluno-lembrete-mensalidade__caixa {
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  background: rgba(201, 162, 39, 0.1);
+}
+
+.aluno-lembrete-mensalidade__titulo {
+  margin: 0 0 0.35rem;
+  font-weight: 600;
+  color: var(--cor-primaria, #23406b);
+}
+
+.aluno-lembrete-mensalidade__texto {
+  margin: 0 0 0.65rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
 }
 
 /* Central de impressão institucional */
