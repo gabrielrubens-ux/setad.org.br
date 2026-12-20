@@ -2752,6 +2752,91 @@ body.has-radio-player .contato-setad {
   box-shadow: 0 18px 48px rgba(13, 20, 26, 0.22);
 }
 
+.matricula-hero__card--bacharelado {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--cor-branco);
+}
+
+/* Só no balão “Bacharelado em Teologia” (matricula/index.html) — não no hero nem em teologia/ */
+.matricula-hero__card--bacharelado .matricula-hero__card-fundo {
+  position: absolute;
+  inset: -14%;
+  z-index: 0;
+  background: url("../assets/images/matricula-bacharelado-estudante.jpg") center 45% / cover no-repeat;
+  filter: blur(5px);
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.matricula-hero__card--bacharelado::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      108deg,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(245, 248, 255, 0.26) 42%,
+      rgba(255, 255, 255, 0.38) 100%
+    ),
+    linear-gradient(
+      165deg,
+      rgba(35, 64, 107, 0.06) 0%,
+      rgba(35, 64, 107, 0.02) 55%,
+      rgba(47, 79, 130, 0.04) 100%
+    );
+  pointer-events: none;
+}
+
+.matricula-hero__card--bacharelado .matricula-hero__card-corpo {
+  position: relative;
+  z-index: 2;
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.38) 55%,
+    rgba(255, 255, 255, 0.48) 100%
+  );
+}
+
+.matricula-hero__card--bacharelado .matricula-hero__campo {
+  text-align: center;
+}
+
+.matricula-hero__card--bacharelado .matricula-hero__campo-titulo {
+  text-decoration: none;
+}
+
+.matricula-hero__card--bacharelado .matricula-hero__campo-valor {
+  max-width: 22rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.matricula-hero__card--bacharelado .matricula-hero__card-titulo,
+.matricula-hero__card--bacharelado .matricula-hero__campo-titulo,
+.matricula-hero__card--bacharelado .matricula-hero__campo-valor {
+  text-shadow:
+    0 1px 2px rgba(255, 255, 255, 0.95),
+    0 0 1px rgba(255, 255, 255, 0.9);
+}
+
+.matricula-inscricao__curso {
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+}
+
+.matricula-inscricao__curso strong {
+  color: var(--cor-primaria);
+}
+
 .matricula-hero__card-titulo {
   font-size: 1.2rem;
   font-weight: 700;
@@ -4075,6 +4160,10 @@ body.has-radio-player .contato-setad {
   border: 1px solid rgba(35, 64, 107, 0.16);
   box-shadow: 0 14px 40px rgba(35, 64, 107, 0.14);
   background-color: var(--cor-fundo);
+}
+
+.polos-mapa__container img.leaflet-tile {
+  mix-blend-mode: normal;
 }
 
 .polos-mapa__vazio {

@@ -51,7 +51,7 @@
         </button>
       </article>
 
-      <a class="app-card app-card--radio app-card--tv-link" href="#aovivo" data-tv-atalho>
+      <a class="app-card app-card--radio app-card--tv-link" href="#assistir" data-tv-atalho>
         <div class="app-card__corpo">
           <p class="app-card__rotulo">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v11H3V6Zm2 2v7h14V8H5Zm3 11h8v2H8v-2Z"/></svg>
@@ -87,7 +87,13 @@
       </div>
 
       <article class="app-card app-card--versiculo" aria-live="polite">
-        <p class="app-card__rotulo">Versículo do dia</p>
+        <div class="app-versiculo__cabeca">
+          <p class="app-card__rotulo">Versículo do dia</p>
+          <button type="button" class="app-versiculo__compartilhar" id="appVersiculoCompartilhar" aria-haspopup="dialog" aria-label="Compartilhar versículo do dia">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4.5 20.5 12 13 19.5v-4.8H8c-3.6 0-5.5 1.7-5.5 5.5V21c0-4.1 2.9-7 8.3-7h2.2V4.5Z"/></svg>
+            <span>Compartilhar</span>
+          </button>
+        </div>
         <blockquote class="app-versiculo__texto" id="appVersiculoTexto">“Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.”</blockquote>
         <p class="app-versiculo__ref" id="appVersiculoRef">Salmos 119:105</p>
       </article>
@@ -105,14 +111,24 @@
       </article>
     </section>
 
-    <!-- ==================== AO VIVO ==================== -->
-    <section class="app-view" data-view="aovivo" aria-labelledby="appAoVivoTitulo" hidden>
-      <h1 class="app-view__titulo" id="appAoVivoTitulo">Ao vivo</h1>
+    <!-- ==================== ASSISTIR (TV, rádio, YouTube SETAD) ==================== -->
+    <section class="app-view" data-view="assistir" aria-labelledby="appAssistirTitulo" hidden>
+      <h1 class="app-view__titulo" id="appAssistirTitulo">Assistir</h1>
 
       <article class="app-bloco-tv">
         <div class="app-player" id="appPlayer">
-          <button type="button" class="app-player__capa" id="appPlayerCapa" aria-label="Assistir transmissão">
-            <img src="/assets/images/hero-setad-fachada.jpg" alt="" loading="lazy" decoding="async">
+          <button type="button" class="app-player__capa" id="appPlayerCapa" aria-label="Assistir transmissão da TV Boas Novas">
+            <span class="app-player__capa-arte" aria-hidden="true">
+              <img
+                class="app-player__logo-bn"
+                src="/assets/images/parceiros/boas-novas.png"
+                alt=""
+                width="280"
+                height="120"
+                loading="lazy"
+                decoding="async">
+              <span class="app-player__canal">Canal 4.1 · Belém/PA</span>
+            </span>
             <span class="app-player__botao" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>
             </span>
@@ -140,6 +156,45 @@
       </article>
 
       <p class="app-nota">A rádio pausa automaticamente quando você abre a TV, e vice-versa.</p>
+
+      <section class="app-yt" aria-labelledby="appYtTituloSecao">
+        <h2 class="app-secao-titulo" id="appYtTituloSecao">Vídeos do SETAD no YouTube</h2>
+        <p class="app-yt__status" id="appYtStatus">Carregando vídeos…</p>
+        <div class="app-yt__lista" id="appYtLista" role="list"></div>
+
+        <article class="app-yt-detalhe" id="appYtDetalhe" hidden>
+          <div class="app-yt-player-wrap">
+            <iframe
+              class="app-yt-player"
+              id="appYtEmbed"
+              title="Reprodutor de vídeo do YouTube"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+          <h3 class="app-yt-detalhe__titulo" id="appYtDetalheTitulo"></h3>
+          <div class="app-yt-acoes">
+            <button type="button" class="app-botao app-botao--compacto" id="appYtAbrir">Abrir no YouTube</button>
+            <button type="button" class="app-botao app-botao--compacto app-botao--secundario" id="appYtCompartilhar">Compartilhar</button>
+            <button type="button" class="app-botao app-botao--compacto app-botao--fantasma" id="appYtFechar">Fechar vídeo</button>
+          </div>
+          <label class="app-yt-notas">
+            <span class="app-yt-notas__rotulo">Suas anotações neste vídeo</span>
+            <textarea
+              class="app-yt-notas__campo"
+              id="appYtNotas"
+              rows="4"
+              placeholder="Anotações ficam salvas só neste aparelho."
+              maxlength="8000"
+            ></textarea>
+          </label>
+        </article>
+
+        <a class="app-yt__canal" id="appYtCanal" href="https://www.youtube.com/@SETAD-BELEM" target="_blank" rel="noopener noreferrer">
+          Ver todos no canal SETAD Belém
+        </a>
+      </section>
     </section>
 
     <!-- ==================== BÍBLIA ==================== -->
@@ -209,9 +264,9 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 10.5V21h6.5v-6h5v6H21V10.5L12 3Z"/></svg>
       <span>Início</span>
     </a>
-    <a class="app-aba" href="#aovivo" data-aba="aovivo">
+    <a class="app-aba" href="#assistir" data-aba="assistir">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3V5Zm2 2v8h14V7H5Zm5 1.5 5 2.5-5 2.5v-5ZM7 19h10v2H7v-2Z"/></svg>
-      <span>Ao vivo</span>
+      <span>Assistir</span>
     </a>
     <a class="app-aba" href="#biblia" data-aba="biblia">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h13v18H7a1 1 0 0 0 0 2h12v-1h1v3H7a3 3 0 0 1-3-3V4a2 2 0 0 1 2-2Zm5 3v3H8v2h3v6h2v-6h3V8h-3V5h-2Z"/></svg>
@@ -231,7 +286,36 @@
   <script src="/js/native-bridge.js"></script>
   <script src="/js/app-native-lite.js"></script>
   <script src="/js/app-splash-intro.js"></script>
+  <div class="app-versiculo-share" id="appVersiculoShareModal" role="dialog" aria-modal="true" aria-labelledby="appVersiculoShareTitulo" hidden>
+    <div class="app-versiculo-share__backdrop" data-versiculo-share-fechar tabindex="-1" aria-hidden="true"></div>
+    <div class="app-versiculo-share__painel">
+      <header class="app-versiculo-share__topo">
+        <h2 class="app-versiculo-share__titulo" id="appVersiculoShareTitulo">Compartilhar versículo</h2>
+        <button type="button" class="app-versiculo-share__fechar" data-versiculo-share-fechar aria-label="Fechar">×</button>
+      </header>
+      <p class="app-versiculo-share__dica">Prévia da imagem para Instagram, WhatsApp ou status. Toque no site ou nos selos da loja na imagem para abrir.</p>
+      <div class="app-versiculo-share__preview-wrap">
+        <img class="app-versiculo-share__preview" id="appVersiculoSharePreview" width="270" height="338" alt="">
+        <a class="app-versiculo-share__hit app-versiculo-share__hit--site" id="appVersiculoShareHitSite" href="https://setad.org.br" target="_blank" rel="noopener noreferrer" aria-label="Abrir site setad.org.br"></a>
+        <a class="app-versiculo-share__hit app-versiculo-share__hit--play" id="appVersiculoShareHitPlay" href="https://play.google.com/store/apps/details?id=org.setad.seminario" target="_blank" rel="noopener noreferrer" aria-label="Abrir na Google Play"></a>
+        <a class="app-versiculo-share__hit app-versiculo-share__hit--apple" id="appVersiculoShareHitApple" href="https://setad.org.br" target="_blank" rel="noopener noreferrer" aria-label="App Store SETAD"></a>
+      </div>
+      <nav class="app-versiculo-share__links" aria-label="Links na imagem">
+        <a class="app-versiculo-share__link" id="appVersiculoShareSite" href="https://setad.org.br" target="_blank" rel="noopener noreferrer">setad.org.br</a>
+        <a class="app-versiculo-share__link" id="appVersiculoSharePlay" href="https://play.google.com/store/apps/details?id=org.setad.seminario" target="_blank" rel="noopener noreferrer">Google Play</a>
+        <a class="app-versiculo-share__link" id="appVersiculoShareApple" href="https://setad.org.br" target="_blank" rel="noopener noreferrer">App Store</a>
+      </nav>
+      <div class="app-versiculo-share__acoes">
+        <button type="button" class="app-botao app-versiculo-share__btn app-versiculo-share__btn--wpp" id="appVersiculoShareWpp">WhatsApp</button>
+        <button type="button" class="app-botao app-versiculo-share__btn app-versiculo-share__btn--ig" id="appVersiculoShareIg">Instagram</button>
+        <button type="button" class="app-botao app-botao--fantasma app-versiculo-share__btn" id="appVersiculoShareOutro">Outro app</button>
+      </div>
+    </div>
+  </div>
+
   <script src="/js/app-biblia.js"></script>
+  <script src="/js/app-assistir-youtube.js"></script>
+  <script src="/js/app-versiculo-compartilhar.js"></script>
   <script src="/js/app-shell.js"></script>
 </body>
 </html>

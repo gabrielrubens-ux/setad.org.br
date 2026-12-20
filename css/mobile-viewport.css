@@ -52,8 +52,11 @@ html.setad-mobile iframe {
 }
 
 html.setad-mobile .localizacao__iframe,
-html.setad-mobile .polos-split__mapa {
+html.setad-mobile .polos-split__mapa,
+html.setad-mobile .polos-split__mapa-wrap,
+html.setad-mobile .polos-split__mapa-card {
   width: 100%;
+  max-width: 100%;
 }
 
 html.setad-mobile .wpp-float {

@@ -1,0 +1,217 @@
+/**
+ * Polos no app nativo — layout mobile alinhado ao portal do app.
+ */
+
+html.setad-app-polos {
+  --ap-azul: #3b82f6;
+  --ap-azul-escuro: #2563eb;
+  --ap-azul-claro: #e8f0fe;
+  --ap-titulo: #1e3a8a;
+  --ap-texto: #0d141a;
+  --ap-borda: #dbe6f7;
+  --cor-primaria: #3b82f6;
+  --cor-fundo: #f5f8ff;
+}
+
+html.setad-app-polos body.pagina-polos {
+  margin: 0;
+  min-height: 100dvh;
+  background: #f5f8ff;
+  color: var(--ap-texto);
+  font-family: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+}
+
+html.setad-app-polos .header,
+html.setad-app-polos .wpp-float,
+html.setad-app-polos .culto-janela,
+html.setad-app-polos #setad-a11y-barra,
+html.setad-app-polos .setad-a11y-skip,
+html.setad-app-polos .contato-setad,
+html.setad-app-polos .pagina-polos__voltar {
+  display: none !important;
+}
+
+html.setad-app-polos .fade-in {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.app-polos-topo {
+  position: sticky;
+  top: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: calc(0.55rem + env(safe-area-inset-top)) 0.75rem 0.55rem;
+  background: #fff;
+  border-bottom: 1px solid var(--ap-borda);
+}
+
+.app-polos-topo__voltar {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 0.8rem;
+  color: var(--ap-azul-escuro);
+  text-decoration: none;
+}
+
+.app-polos-topo__voltar:active {
+  background: var(--ap-azul-claro);
+}
+
+.app-polos-topo__voltar svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
+}
+
+.app-polos-topo__titulo {
+  flex: 1;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ap-titulo);
+}
+
+.app-polos-topo__logo {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+
+html.setad-app-polos main {
+  padding-top: 0;
+}
+
+html.setad-app-polos main::before {
+  display: none;
+}
+
+html.setad-app-polos .pagina-polos__hero {
+  padding: 1.1rem 0 1rem;
+  background: linear-gradient(180deg, var(--ap-azul-claro) 0%, rgba(255, 255, 255, 0.92) 100%);
+  border-bottom: 1px solid var(--ap-borda);
+}
+
+html.setad-app-polos .pagina-polos__hero--compacta {
+  padding-top: 1rem;
+}
+
+html.setad-app-polos .pagina-polos__titulo {
+  font-size: 1.5rem;
+}
+
+html.setad-app-polos .pagina-polos__texto {
+  font-size: 0.95rem;
+}
+
+html.setad-app-polos .container,
+html.setad-app-polos .container--wide {
+  width: 100%;
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  box-sizing: border-box;
+}
+
+html.setad-app-polos .polos-split {
+  padding: 1rem 0 1.5rem;
+}
+
+html.setad-app-polos .polos-split__shell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch !important;
+  width: 100%;
+  gap: 1rem;
+}
+
+html.setad-app-polos .polos-split__painel-head .polos-split__painel-texto {
+  font-size: 0.9rem;
+}
+
+html.setad-app-polos .polos-split__mapa-topo {
+  display: none;
+}
+
+html.setad-app-polos .polos-split__mapa-wrap {
+  order: 1;
+  position: relative;
+  top: auto;
+  width: 100%;
+  min-width: 0;
+  align-self: stretch;
+}
+
+html.setad-app-polos .polos-split__painel {
+  order: 2;
+  max-height: none;
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(30, 58, 138, 0.08);
+}
+
+html.setad-app-polos .polos-split__mapa-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: min(44vh, 20rem);
+  min-height: 240px;
+  padding: 0.5rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+html.setad-app-polos #polosMapa.polos-mapa__container--split {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 200px;
+  height: 100%;
+  border-radius: 0.75rem;
+}
+
+html.setad-app-polos .leaflet-container {
+  width: 100% !important;
+  height: 100%;
+  min-height: 200px;
+  z-index: 1;
+  background: #e8eef5;
+}
+
+html.setad-app-polos .polos-mapa__container img.leaflet-tile {
+  mix-blend-mode: normal;
+}
+
+html.setad-app-polos .polos-split__lista {
+  max-height: none;
+}
+
+html.setad-app-polos .polos-split__lista .polo-card {
+  border-radius: 0.85rem;
+}
+
+html.setad-app-polos .polo-card__btn {
+  min-height: 2.75rem;
+}
+
+.setad-app-polos-preview {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  margin: 0;
+  padding: 0.45rem 0.75rem calc(0.45rem + env(safe-area-inset-bottom));
+  font-size: 0.72rem;
+  line-height: 1.35;
+  text-align: center;
+  color: #fff;
+  background: rgba(30, 58, 138, 0.92);
+}

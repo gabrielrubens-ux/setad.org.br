@@ -17,6 +17,7 @@ const bibliaRoutes = require("./routes/biblia");
 const authRoutes = require("./routes/auth");
 const dataRoutes = require("./routes/data");
 const contabPolosPdfRoutes = require("./routes/contab-polos-pdf");
+const { registrarRotasYoutubeSetad } = require("./routes/youtube-setad");
 const {
   bloquearCaminhosSensiveis,
   corsPermitido,
@@ -30,6 +31,11 @@ const {
   registrarRotasAgentes,
   registrarFallback404
 } = require("./agent-discovery");
+const {
+  lerVersaoAndroidPublicada,
+  urlPlayStore,
+  URL_PLAY_PADRAO
+} = require("./versao-app-android");
 
 const PORT = Number(process.env.PORT || 3456);
 const ROOT = path.join(__dirname, "..");
@@ -80,6 +86,25 @@ app.use(cors({
 app.use(express.json({ limit: "12mb" }));
 app.use(cookieParser());
 app.use("/uploads", express.static(storage.uploadsDir));
+
+app.get("/api/app/versao-android", function (_req, res) {
+  const publicada = lerVersaoAndroidPublicada();
+  if (!publicada) {
+    return res.status(503).json({
+      ok: false,
+      erro: "Versão do app Android não configurada no servidor."
+    });
+  }
+  res.json({
+    ok: true,
+    versionCode: publicada.versionCode,
+    versionName: publicada.versionName,
+    packageId: publicada.packageId,
+    playStoreUrl: urlPlayStore(publicada.packageId) || URL_PLAY_PADRAO
+  });
+});
+
+registrarRotasYoutubeSetad(app);
 
 app.get("/api/health", function (_req, res) {
   res.json({

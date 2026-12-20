@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="54" viewBox="0 0 180 54" role="img" aria-label="Google Play">
+  <rect width="180" height="54" rx="8" fill="#0d141a" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+  <path fill="#34a853" d="M28 12 18 21l10 9V12Z"/>
+  <path fill="#fbbc04" d="m18 21 10 9-4 4-14-8 8-5Z"/>
+  <path fill="#4285f4" d="M18 21 8 16l6-4 4 9Z"/>
+  <path fill="#ea4335" d="m28 12-10 9 4 4 14-8-8-5Z"/>
+  <text x="52" y="22" fill="#fff" font-family="system-ui,sans-serif" font-size="9" font-weight="600">DISPONÍVEL NO</text>
+  <text x="52" y="38" fill="#fff" font-family="system-ui,sans-serif" font-size="16" font-weight="700">Google Play</text>
+</svg>

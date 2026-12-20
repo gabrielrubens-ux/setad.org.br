@@ -95,6 +95,25 @@ function main() {
     }
   });
 
+  const leafletSrc = path.join(root, "node_modules", "leaflet", "dist");
+  const leafletDest = path.join(www, "assets", "vendor", "leaflet");
+  if (fs.existsSync(leafletSrc)) {
+    function copyLeafletDir(origem, alvo) {
+      fs.mkdirSync(alvo, { recursive: true });
+      fs.readdirSync(origem, { withFileTypes: true }).forEach(function (entry) {
+        const de = path.join(origem, entry.name);
+        const para = path.join(alvo, entry.name);
+        if (entry.isDirectory()) {
+          copyLeafletDir(de, para);
+        } else {
+          fs.copyFileSync(de, para);
+        }
+      });
+    }
+    copyLeafletDir(leafletSrc, leafletDest);
+    console.log("  + assets/vendor/leaflet/ (npm)");
+  }
+
   console.log("www/ pronto em", www);
 }
 

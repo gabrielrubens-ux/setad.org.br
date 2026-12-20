@@ -1,16 +1,18 @@
 /**
  * Controlador da interface própria do app SETAD (app.html).
- * Abas por hash: #inicio · #aovivo · #biblia[/...] · #portal · #mais
+ * Abas por hash: #inicio · #assistir (ou #aovivo) · #biblia[/...] · #portal · #mais
  */
 (function () {
   "use strict";
 
-  var VIEWS = ["inicio", "aovivo", "biblia", "portal", "mais"];
+  var VIEWS = ["inicio", "assistir", "biblia", "portal", "mais"];
   var RADIO_URL = "https://boasnovasaac.jmvstream.com/live";
   var TV_EMBED = "https://player.jmvstream.com/lvw/LQQkxtAMXzxJcp0qLbfdJ4gYVZoag4";
   var TV_HLS = "https://cdn.live.br1.jmvstream.com/w/LVW-9375/LVW9375_6i0wPBCHYc/playlist.m3u8";
   var TV_POLL_MS = 60000;
-  var CHAVE_VERSICULO = "setad_app_versiculo_dia";
+  var CHAVE_VERSICULO = "setad_app_versiculo_dia_v2";
+  /** Identificador único por instalação do app (cada download gera o seu). */
+  var CHAVE_INSTALACAO = "setad_app_instalacao_id";
   var MENSAGEM_WHATSAPP = "Olá! Vim pelo app do SETAD e gostaria de atendimento.";
 
   var VERSICULOS_DO_DIA = [
@@ -44,12 +46,28 @@
   }
 
   /* ---------- Navegação ---------- */
+  function normalizarHashView(parte) {
+    if (parte === "aovivo") return "assistir";
+    return parte;
+  }
+
   function rotear() {
     var partes = location.hash.replace(/^#/, "").split("/").filter(Boolean);
-    var view = VIEWS.indexOf(partes[0]) !== -1 ? partes[0] : "inicio";
+    var hashBruto = partes[0] || "inicio";
+    if (hashBruto === "aovivo" && location.hash.replace(/^#/, "").split("/")[0] === "aovivo") {
+      try {
+        history.replaceState(null, "", "#assistir" + (partes.length > 1 ? "/" + partes.slice(1).join("/") : ""));
+      } catch (_e) {}
+    }
+    var view = VIEWS.indexOf(normalizarHashView(hashBruto)) !== -1 ? normalizarHashView(hashBruto) : "inicio";
 
     if (view !== estado.view) {
-      if (estado.view === "aovivo") fecharTV();
+      if (estado.view === "assistir") {
+        fecharTV();
+        if (window.SETADAppAssistir && window.SETADAppAssistir.pausarPlayer) {
+          window.SETADAppAssistir.pausarPlayer();
+        }
+      }
       if (estado.view === "biblia" && window.SETADAppBiblia) window.SETADAppBiblia.sair();
 
       $all(".app-view").forEach(function (el) {
@@ -72,8 +90,12 @@
       window.SETADAppBiblia.render(document.getElementById("appBiblia"), partes.slice(1));
     }
 
-    if (view === "inicio" || view === "aovivo") {
+    if (view === "inicio" || view === "assistir") {
       checarStatusTv();
+    }
+
+    if (view === "assistir" && window.SETADAppAssistir && window.SETADAppAssistir.aoEntrarAba) {
+      window.SETADAppAssistir.aoEntrarAba();
     }
   }
 
@@ -280,6 +302,47 @@
   }
 
   /* ---------- Conteúdo da home ---------- */
+
+  function obterIdInstalacaoApp() {
+    try {
+      var id = localStorage.getItem(CHAVE_INSTALACAO);
+      if (id && String(id).length >= 8) return id;
+      if (typeof crypto !== "undefined" && crypto.randomUUID) {
+        id = crypto.randomUUID();
+      } else {
+        id =
+          "setad-" +
+          Date.now().toString(36) +
+          "-" +
+          Math.random().toString(36).slice(2, 12);
+      }
+      localStorage.setItem(CHAVE_INSTALACAO, id);
+      return id;
+    } catch (_e) {
+      return "setad-anon-" + Math.random().toString(36).slice(2, 12);
+    }
+  }
+
+  function sortearIndiceVersiculo(total) {
+    if (total <= 1) return 0;
+    if (typeof crypto !== "undefined" && crypto.getRandomValues) {
+      var limite = Math.floor(4294967296 / total) * total;
+      var buf = new Uint32Array(1);
+      do {
+        crypto.getRandomValues(buf);
+      } while (buf[0] >= limite);
+      return buf[0] % total;
+    }
+    return Math.floor(Math.random() * total);
+  }
+
+  /** Versículo do dia: sorteio no aparelho, fixo até mudar a data local; cada instalação do app tem o seu. */
+  function escolherRefVersiculoDoDia() {
+    obterIdInstalacaoApp();
+    var indice = sortearIndiceVersiculo(VERSICULOS_DO_DIA.length);
+    return { ref: VERSICULOS_DO_DIA[indice], indice: indice };
+  }
+
   function iniciarVersiculo() {
     var hoje = new Date();
     var chaveData = hoje.getFullYear() + "-" + (hoje.getMonth() + 1) + "-" + hoje.getDate();
@@ -294,16 +357,15 @@
 
     try {
       var salvo = JSON.parse(localStorage.getItem(CHAVE_VERSICULO) || "null");
-      if (salvo && salvo.data === chaveData) {
+      if (salvo && salvo.data === chaveData && salvo.texto && salvo.referencia) {
         mostrar(salvo);
         return;
       }
     } catch (_e) {}
 
     if (!window.SETADAppBiblia) return;
-    var inicioAno = new Date(hoje.getFullYear(), 0, 0);
-    var diaDoAno = Math.floor((hoje - inicioAno) / 86400000);
-    var ref = VERSICULOS_DO_DIA[diaDoAno % VERSICULOS_DO_DIA.length];
+    var escolha = escolherRefVersiculoDoDia();
+    var ref = escolha.ref;
 
     window.SETADAppBiblia.obterVersiculo(ref[0], ref[1], ref[2])
       .then(function (v) {
@@ -311,7 +373,13 @@
         try {
           localStorage.setItem(
             CHAVE_VERSICULO,
-            JSON.stringify({ data: chaveData, texto: v.texto, referencia: v.referencia })
+            JSON.stringify({
+              data: chaveData,
+              texto: v.texto,
+              referencia: v.referencia,
+              indice: escolha.indice,
+              instalacao: obterIdInstalacaoApp()
+            })
           );
         } catch (_e) {}
       })

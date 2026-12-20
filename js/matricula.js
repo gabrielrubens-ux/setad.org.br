@@ -42,14 +42,6 @@ function processarMatricula(form) {
     igreja: document.getElementById("matIgreja").value.trim(),
     origem: "site"
   };
-  var matValorEl = document.getElementById("matValorMatricula");
-  var menValorEl = document.getElementById("matValorMensalidade");
-  if (matValorEl && matValorEl.value !== "") {
-    dados.valorMatricula = matValorEl.value;
-  }
-  if (menValorEl && menValorEl.value !== "") {
-    dados.valorMensalidade = menValorEl.value;
-  }
   if (typeof aplicarValoresModuloPadraoNaMatricula === "function") {
     aplicarValoresModuloPadraoNaMatricula(dados);
   }
@@ -244,6 +236,20 @@ function aplicarMascaraTelefone(input) {
 /**
  * Lê ?modulo=basico|medio|avancado da URL e pré-seleciona no formulário.
  */
+function obterUrlInscricaoMatricula(moduloId) {
+  var sufixo = "";
+  try {
+    if (localStorage.getItem("setad_preview_app_matricula") === "1") {
+      sufixo = "&setad_app_matricula=1";
+    }
+  } catch (_e) { /* ignore */ }
+  return (
+    "inscricao.html?modulo=" +
+    encodeURIComponent(moduloId) +
+    sufixo
+  );
+}
+
 function preencherModuloDaUrl() {
   const params = new URLSearchParams(window.location.search);
   const modulo = params.get("modulo");
@@ -252,6 +258,37 @@ function preencherModuloDaUrl() {
   if (select && modulo && MODULOS_CURSO[modulo]) {
     select.value = modulo;
     destacarModuloSelecionado(modulo);
+  }
+}
+
+/**
+ * Página dedicada matricula/inscricao.html — curso veio da landing ou do app.
+ */
+function configurarPaginaInscricaoDedicada() {
+  const form = document.getElementById("formMatricula");
+  if (!form || form.dataset.paginaInscricao !== "1") return;
+
+  const params = new URLSearchParams(window.location.search);
+  const modulo = params.get("modulo");
+  const select = document.getElementById("matModulo");
+
+  if (!modulo || !MODULOS_CURSO[modulo]) {
+    window.location.replace("index.html");
+    return;
+  }
+
+  selecionarModulo(modulo);
+
+  const resumo = document.getElementById("inscricaoCursoResumo");
+  if (resumo) {
+    const mod = MODULOS_CURSO[modulo];
+    const rotulo = mod.nome || modulo;
+    resumo.innerHTML =
+      "Curso escolhido: <strong>" + escaparHtml(rotulo) + "</strong>";
+  }
+
+  if (select && document.getElementById("matModuloGrupo")) {
+    select.required = true;
   }
 }
 
@@ -452,6 +489,7 @@ function renderizarMatriculasProfessor() {
 
 /* Inicialização na subpágina de matrícula */
 document.addEventListener("DOMContentLoaded", function () {
+  configurarPaginaInscricaoDedicada();
   inicializarFormularioMatricula();
   aplicarMascaraCpf(document.getElementById("matCpf"));
   aplicarMascaraTelefone(document.getElementById("matTelefone"));

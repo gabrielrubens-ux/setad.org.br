@@ -6,6 +6,10 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { google } from "googleapis";
+import {
+  gravarVersaoAndroidPublicada,
+  lerVersaoDoGradle
+} from "./sync-versao-android-config.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
@@ -127,11 +131,26 @@ async function enviarAab(caminhoAab, notas) {
     editId
   });
 
+  try {
+    const gradle = lerVersaoDoGradle();
+    gradle.versionCode = versionCode;
+    gravarVersaoAndroidPublicada(gradle);
+    console.log(
+      "[SETAD Play] config/versao-app-android.json atualizado (versionCode",
+      versionCode + "). Faça deploy do servidor para o aviso no app."
+    );
+  } catch (syncErro) {
+    console.warn("[SETAD Play] Não foi possível sincronizar versao-app-android:", syncErro.message);
+  }
+
   console.log(
     "[SETAD Play] Upload concluído. Confira em Play Console →",
     PACKAGE,
     "→",
     TRACK === "production" ? "Produção" : "Teste (" + TRACK + ")"
+  );
+  console.log(
+    "[SETAD Play] Lembrete: rodou release? Se rotacionou keystore ou JSON da conta de serviço, rode .\\scripts\\backup-play-local.ps1 (Drive/pendrive)."
   );
 }
 

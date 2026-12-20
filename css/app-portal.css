@@ -1,7 +1,6 @@
 /**
- * Portal com visual de app (login e painéis de aluno/professor).
- * Só vale dentro do app Android: a classe html.setad-app-portal é aplicada por js/app-portal.js.
- * No navegador as páginas continuam com o visual do site.
+ * Portal acadêmico e áreas institucionais com visual do app (Capacitor).
+ * html.setad-app-portal é aplicado por js/app-portal.js — mesma lógica/API do site.
  */
 
 /* Paleta: azuis claros do site (#3b82f6, #5eb3ff, #e8f0fe) no lugar do azul-marinho */
@@ -214,7 +213,39 @@ html.setad-app-portal .login-card__success {
   border-radius: 0.9rem;
 }
 
-/* ---------- Painéis (aluno e professor) ---------- */
+/* Login institucional (direção, contabilidade, secretaria, coordenação) */
+html.setad-app-portal .login-page--direcao {
+  min-height: 100dvh;
+  padding: 0;
+  align-items: flex-start;
+}
+
+html.setad-app-portal body .login-card--institucional,
+html.setad-app-portal body .login-card--direcao {
+  max-width: min(32rem, 100%);
+  margin: 1rem auto 1.5rem;
+}
+
+html.setad-app-portal .login-card__tabs--institucional {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border-radius: 1rem;
+}
+
+html.setad-app-portal .login-card__tabs--institucional .login-card__tab {
+  min-height: 2.45rem;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+
+html.setad-app-portal .login-card__subtitle--aba {
+  font-size: 0.88rem;
+}
+
+/* ---------- Painéis (aluno, professor e institucionais) ---------- */
 html.setad-app-portal .painel {
   flex-direction: column;
   min-height: 0;

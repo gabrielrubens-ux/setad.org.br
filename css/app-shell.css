@@ -431,6 +431,191 @@ html.setad-app-shell,
   color: var(--app-ouro);
 }
 
+.app-versiculo__cabeca {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.app-versiculo__cabeca .app-card__rotulo {
+  margin: 0;
+}
+
+.app-versiculo__compartilhar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.app-versiculo__compartilhar svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+.app-versiculo__compartilhar:active {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.app-versiculo-share[hidden] {
+  display: none !important;
+}
+
+body.app-versiculo-share-aberto {
+  overflow: hidden;
+}
+
+.app-versiculo-share {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0 calc(env(safe-area-inset-bottom) + var(--app-abas-altura));
+}
+
+.app-versiculo-share__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 20, 26, 0.55);
+}
+
+.app-versiculo-share__painel {
+  position: relative;
+  width: min(100%, 24rem);
+  max-height: min(90vh, 42rem);
+  overflow: auto;
+  margin: 0.75rem;
+  padding: 1rem 1rem 1.15rem;
+  border-radius: 1.15rem 1.15rem 0.5rem 0.5rem;
+  background: var(--app-superficie);
+  box-shadow: 0 -8px 40px rgba(35, 64, 107, 0.25);
+}
+
+.app-versiculo-share__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.app-versiculo-share__titulo {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--app-acento);
+}
+
+.app-versiculo-share__fechar {
+  border: 0;
+  background: var(--app-superficie-2);
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--app-texto-2);
+}
+
+.app-versiculo-share__dica {
+  margin: 0.35rem 0 0.75rem;
+  font-size: 0.82rem;
+  color: var(--app-texto-2);
+}
+
+.app-versiculo-share__preview-wrap {
+  position: relative;
+  line-height: 0;
+}
+
+.app-versiculo-share__preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.65rem;
+  border: 1px solid var(--app-borda);
+  box-shadow: 0 8px 24px rgba(35, 64, 107, 0.12);
+}
+
+.app-versiculo-share__hit {
+  position: absolute;
+  z-index: 2;
+  background: transparent;
+  border-radius: 0.35rem;
+}
+
+.app-versiculo-share__hit--site {
+  left: 22%;
+  right: 22%;
+  bottom: 16.8%;
+  height: 3.6%;
+}
+
+.app-versiculo-share__hit--play {
+  left: 8%;
+  width: 40%;
+  bottom: 6.5%;
+  height: 6.2%;
+}
+
+.app-versiculo-share__hit--apple {
+  right: 8%;
+  width: 40%;
+  bottom: 6.5%;
+  height: 6.2%;
+}
+
+.app-versiculo-share__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 0.65rem;
+  margin-top: 0.65rem;
+}
+
+.app-versiculo-share__link {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--app-acento);
+  text-decoration: none;
+}
+
+.app-versiculo-share__link:hover {
+  text-decoration: underline;
+}
+
+.app-versiculo-share__acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+
+.app-versiculo-share__btn--wpp {
+  background: #25d366;
+  color: #0d141a;
+}
+
+.app-versiculo-share__btn--ig {
+  background: linear-gradient(135deg, #f58529, #dd2a7b 45%, #8134af 75%, #515bd4);
+  color: #fff;
+  border: 0;
+}
+
 /* Botões */
 .app-botoes {
   display: flex;
@@ -474,6 +659,170 @@ html.setad-app-shell,
   text-align: center;
 }
 
+.app-botao--compacto {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.app-botao--fantasma {
+  background: transparent;
+  color: var(--app-texto-2);
+  border: 1px solid var(--app-borda);
+}
+
+/* ---------- YouTube (aba Assistir) ---------- */
+.app-yt {
+  margin-top: 1.35rem;
+}
+
+.app-yt .app-secao-titulo {
+  margin-bottom: 0.35rem;
+}
+
+.app-yt__status {
+  margin: 0 0 0.75rem;
+  font-size: 0.82rem;
+  color: var(--app-texto-2);
+}
+
+.app-yt__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.app-yt-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.55rem;
+  border: 1px solid var(--app-borda);
+  border-radius: var(--app-raio);
+  background: var(--app-superficie);
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-yt-item--ativo {
+  border-color: var(--app-acento);
+  box-shadow: 0 0 0 1px rgba(103, 61, 230, 0.25);
+}
+
+.app-yt-item__thumb {
+  flex: 0 0 auto;
+  width: 7.1rem;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.45rem;
+  overflow: hidden;
+  background: #0a0f1c;
+}
+
+.app-yt-item__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.app-yt-item__textos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.app-yt-item__titulo {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--app-texto);
+}
+
+.app-yt-item__data {
+  font-size: 0.75rem;
+  color: var(--app-texto-2);
+}
+
+.app-yt-detalhe {
+  margin-top: 1rem;
+  padding: 0.85rem;
+  border-radius: var(--app-raio);
+  border: 1px solid var(--app-borda);
+  background: var(--app-superficie);
+}
+
+.app-yt-player-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.55rem;
+  overflow: hidden;
+  background: #000;
+}
+
+.app-yt-player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.app-yt-detalhe__titulo {
+  margin: 0.75rem 0 0.55rem;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.app-yt-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.app-yt-notas {
+  display: block;
+}
+
+.app-yt-notas__rotulo {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--app-texto-2);
+}
+
+.app-yt-notas__campo {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  border-radius: 0.55rem;
+  border: 1px solid var(--app-borda);
+  background: var(--app-fundo);
+  color: var(--app-texto);
+  resize: vertical;
+  min-height: 5.5rem;
+}
+
+.app-yt__canal {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--app-acento);
+  text-decoration: none;
+}
+
+.app-yt__canal:hover {
+  text-decoration: underline;
+}
+
 /* ---------- Ao vivo ---------- */
 .app-bloco-tv {
   border-radius: var(--app-raio);
@@ -503,17 +852,38 @@ html.setad-app-shell,
   display: grid;
   place-items: center;
   padding: 0;
-  background: #0a0f1c;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 35%, rgba(255, 255, 255, 0.14) 0%, transparent 55%),
+    linear-gradient(155deg, var(--app-violeta) 0%, var(--app-violeta-escuro) 48%, #0a0f1c 100%);
   cursor: pointer;
 }
 
-.app-player__capa img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.45;
+.app-player__capa-arte {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1rem 1.25rem;
+  max-width: 88%;
+  text-align: center;
+}
+
+.app-player__logo-bn {
+  display: block;
+  width: min(72%, 13.5rem);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+}
+
+.app-player__canal {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .app-player__botao {

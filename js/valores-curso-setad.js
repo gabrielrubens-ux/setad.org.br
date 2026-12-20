@@ -135,15 +135,13 @@ function lerDadosFinanceirosFormularioPresencial() {
   var moduloEl = document.getElementById("secModulo");
   var inicioEl = document.getElementById("secCursoInicio");
   var terminoEl = document.getElementById("secCursoTermino");
-  var matEl = document.getElementById("secValorMatricula");
-  var menEl = document.getElementById("secValorMensalidade");
-  return {
+  var dados = {
     modulo: moduloEl ? moduloEl.value : "",
     cursoDataInicio: inicioEl ? inicioEl.value : "",
-    cursoDataTermino: terminoEl ? terminoEl.value : "",
-    valorMatricula: matEl ? matEl.value : "",
-    valorMensalidade: menEl ? menEl.value : ""
+    cursoDataTermino: terminoEl ? terminoEl.value : ""
   };
+  aplicarValoresModuloPadraoNaMatricula(dados);
+  return dados;
 }
 
 function aplicarValoresPadraoModuloNosCampos(prefixo) {
@@ -156,10 +154,10 @@ function aplicarValoresPadraoModuloNosCampos(prefixo) {
     prefixo === "mat" ? "matValorMensalidade" : "secValorMensalidade"
   );
   if (!moduloEl || !moduloEl.value) return;
-  if (matEl && matEl.dataset.editadoManual !== "1") {
+  if (matEl) {
     matEl.value = String(obterTaxaMatriculaModulo(moduloEl.value));
   }
-  if (menEl && menEl.dataset.editadoManual !== "1") {
+  if (menEl) {
     menEl.value = String(obterMensalidadeModulo(moduloEl.value));
   }
 }
@@ -174,38 +172,22 @@ function atualizarResumoFinanceiroCursoPresencial() {
 }
 
 function anexarValoresFinanceirosPresencialAosDados(dados) {
-  var matEl = document.getElementById("secValorMatricula");
-  var menEl = document.getElementById("secValorMensalidade");
-  dados.valorMatricula =
-    matEl && matEl.value !== "" ? parseNumeroValorCurso(matEl.value) : null;
-  dados.valorMensalidade =
-    menEl && menEl.value !== "" ? parseNumeroValorCurso(menEl.value) : null;
   aplicarValoresModuloPadraoNaMatricula(dados);
   return dados;
 }
 
 function preencherCamposValoresFinanceirosPresencial(matricula) {
+  var modulo =
+    matricula && matricula.modulo
+      ? matricula.modulo
+      : (document.getElementById("secModulo") || {}).value || "";
   var matEl = document.getElementById("secValorMatricula");
   var menEl = document.getElementById("secValorMensalidade");
-  if (matEl) {
-    matEl.dataset.editadoManual = "";
-    matEl.value =
-      matricula && matricula.valorMatricula !== undefined && matricula.valorMatricula !== null
-        ? String(matricula.valorMatricula)
-        : matricula && matricula.modulo
-          ? String(obterTaxaMatriculaModulo(matricula.modulo))
-          : "";
+  if (matEl && modulo) {
+    matEl.value = String(obterTaxaMatriculaModulo(modulo));
   }
-  if (menEl) {
-    menEl.dataset.editadoManual = "";
-    menEl.value =
-      matricula &&
-      matricula.valorMensalidade !== undefined &&
-      matricula.valorMensalidade !== null
-        ? String(matricula.valorMensalidade)
-        : matricula && matricula.modulo
-          ? String(obterMensalidadeModulo(matricula.modulo))
-          : "";
+  if (menEl && modulo) {
+    menEl.value = String(obterMensalidadeModulo(modulo));
   }
   atualizarResumoFinanceiroCursoPresencial();
 }
@@ -233,12 +215,6 @@ function configurarValoresCursoPresencial() {
       }
       atualizarResumoFinanceiroCursoPresencial();
     });
-    if (id === "secValorMatricula" || id === "secValorMensalidade") {
-      el.addEventListener("input", function () {
-        el.dataset.editadoManual = "1";
-        atualizarResumoFinanceiroCursoPresencial();
-      });
-    }
   });
   aplicarValoresPadraoModuloNosCampos("sec");
   atualizarResumoFinanceiroCursoPresencial();
@@ -248,13 +224,8 @@ function atualizarResumoFinanceiroMatriculaPublica() {
   var alvo = document.getElementById("matResumoFinanceiroCurso");
   if (!alvo) return;
   var moduloEl = document.getElementById("matModulo");
-  var matEl = document.getElementById("matValorMatricula");
-  var menEl = document.getElementById("matValorMensalidade");
-  var dados = {
-    modulo: moduloEl ? moduloEl.value : "",
-    valorMatricula: matEl ? matEl.value : "",
-    valorMensalidade: menEl ? menEl.value : ""
-  };
+  var dados = { modulo: moduloEl ? moduloEl.value : "" };
+  aplicarValoresModuloPadraoNaMatricula(dados);
   alvo.innerHTML = montarHtmlResumoFinanceiroCurso(
     calcularResumoFinanceiroCurso(dados),
     { mostrarAvisoPeriodo: false }
@@ -263,30 +234,14 @@ function atualizarResumoFinanceiroMatriculaPublica() {
 
 function configurarValoresCursoMatriculaPublica() {
   var moduloEl = document.getElementById("matModulo");
-  if (!moduloEl) return;
+  var alvo = document.getElementById("matResumoFinanceiroCurso");
+  if (!alvo) return;
 
-  function bindValor(id) {
-    var el = document.getElementById(id);
-    if (!el || el.dataset.valoresCursoBound === "1") return;
-    el.dataset.valoresCursoBound = "1";
-    el.addEventListener("input", function () {
-      el.dataset.editadoManual = "1";
-      atualizarResumoFinanceiroMatriculaPublica();
-    });
-  }
-
-  bindValor("matValorMatricula");
-  bindValor("matValorMensalidade");
-
-  if (moduloEl.dataset.valoresCursoBound !== "1") {
+  if (moduloEl && moduloEl.dataset.valoresCursoBound !== "1") {
     moduloEl.dataset.valoresCursoBound = "1";
-    moduloEl.addEventListener("change", function () {
-      aplicarValoresPadraoModuloNosCampos("mat");
-      atualizarResumoFinanceiroMatriculaPublica();
-    });
+    moduloEl.addEventListener("change", atualizarResumoFinanceiroMatriculaPublica);
   }
 
-  aplicarValoresPadraoModuloNosCampos("mat");
   atualizarResumoFinanceiroMatriculaPublica();
 }
 

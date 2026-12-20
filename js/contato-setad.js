@@ -11,6 +11,8 @@
     }
   }
 
+  if (document.documentElement.classList.contains("setad-app-matricula")) return;
+  if (document.documentElement.classList.contains("setad-app-polos")) return;
   if (document.getElementById("contato")) return;
 
   var script = document.currentScript;

@@ -3,10 +3,16 @@
    Lê automaticamente de POLOS_SETAD em polos.js
    ============================================================ */
 
-const BELEM_COORDS = window.SETADPolosCoord.BELEM_COORDS;
+function obterBelemCoords() {
+  if (window.SETADPolosCoord && window.SETADPolosCoord.BELEM_COORDS) {
+    return window.SETADPolosCoord.BELEM_COORDS;
+  }
+  return { lat: -1.4558, lng: -48.4902 };
+}
 
 const marcadoresPolosPorId = {};
 let mapaPolosInstancia = null;
+const LARGURA_MINIMA_MAPA_PX = 80;
 
 function criarIconePolo() {
   return L.divIcon({
@@ -93,9 +99,54 @@ function vincularHoverCardsAoMapa() {
   });
 }
 
+function configurarCaminhoIconesLeaflet() {
+  if (typeof L === "undefined" || !L.Icon || !L.Icon.Default) return;
+  L.Icon.Default.mergeOptions({
+    imagePath: "/assets/vendor/leaflet/images/"
+  });
+}
+
+function limparContainerMapaPolos(container) {
+  if (!container) return;
+  container.innerHTML = "";
+  container.className = "polos-mapa__container polos-mapa__container--split";
+  container.removeAttribute("style");
+  container.setAttribute("role", "region");
+  container.setAttribute("aria-label", "Mapa interativo dos polos do SETAD em Belém");
+}
+
+function destruirMapaPolos() {
+  if (mapaPolosInstancia) {
+    mapaPolosInstancia.remove();
+    mapaPolosInstancia = null;
+  }
+  Object.keys(marcadoresPolosPorId).forEach(function (chave) {
+    delete marcadoresPolosPorId[chave];
+  });
+  limparContainerMapaPolos(document.getElementById("polosMapa"));
+}
+
+function aguardarLarguraMapa(container, callback) {
+  var tentativas = 0;
+  function checar() {
+    tentativas++;
+    if (!container || !container.isConnected) return;
+    if (container.offsetWidth >= LARGURA_MINIMA_MAPA_PX || tentativas >= 48) {
+      callback();
+      return;
+    }
+    window.requestAnimationFrame(checar);
+  }
+  window.requestAnimationFrame(checar);
+}
+
 function renderizarMapaPolos(containerId) {
   const container = document.getElementById(containerId);
   if (!container || typeof L === "undefined" || !Array.isArray(POLOS_SETAD)) return;
+  if (mapaPolosInstancia) return;
+  if (container.offsetWidth < LARGURA_MINIMA_MAPA_PX) return;
+
+  configurarCaminhoIconesLeaflet();
 
   const polosComCoordenadas = window.SETADPolosCoord.listarPolosComCoordenadas(POLOS_SETAD);
 
@@ -108,7 +159,7 @@ function renderizarMapaPolos(containerId) {
   const mapa = L.map(container, {
     scrollWheelZoom: true,
     zoomControl: true
-  }).setView([BELEM_COORDS.lat, BELEM_COORDS.lng], 12);
+  }).setView([obterBelemCoords().lat, obterBelemCoords().lng], 12);
 
   mapaPolosInstancia = mapa;
 
@@ -144,18 +195,71 @@ function renderizarMapaPolos(containerId) {
   mapa.fitBounds(grupoMarcadores.getBounds().pad(0.12));
   window.SETADPolosCoord.configurarFecharPopupForaDoMapa(mapa);
 
-  window.setTimeout(function () {
-    mapa.invalidateSize();
-    vincularHoverCardsAoMapa();
-  }, 120);
+  agendarInvalidateMapaPolos();
+  vincularHoverCardsAoMapa();
 
   window.addEventListener("resize", function () {
     mapa.invalidateSize();
   });
 }
 
+function agendarInvalidateMapaPolos() {
+  [0, 150, 400, 900, 1600].forEach(function (ms) {
+    window.setTimeout(function () {
+      corrigirTamanhoMapaPolos();
+    }, ms);
+  });
+}
+
+function corrigirTamanhoMapaPolos() {
+  var container = document.getElementById("polosMapa");
+  if (!container) return;
+
+  if (!mapaPolosInstancia) {
+    iniciarMapaPolosPagina();
+    return;
+  }
+
+  if (container.offsetWidth < LARGURA_MINIMA_MAPA_PX) {
+    destruirMapaPolos();
+    iniciarMapaPolosPagina();
+    return;
+  }
+
+  mapaPolosInstancia.invalidateSize({ animate: false });
+}
+
+window.setadPolosMapaInvalidate = function () {
+  corrigirTamanhoMapaPolos();
+};
+
+function iniciarMapaPolosPagina() {
+  var container = document.getElementById("polosMapa");
+  if (!container) return;
+
+  if (mapaPolosInstancia) {
+    agendarInvalidateMapaPolos();
+    return;
+  }
+  if (typeof L === "undefined") {
+    container.innerHTML =
+      '<p class="polos-mapa__vazio">Biblioteca do mapa não carregou. Atualize a página.</p>';
+    return;
+  }
+
+  aguardarLarguraMapa(container, function () {
+    if (mapaPolosInstancia) return;
+    renderizarMapaPolos("polosMapa");
+    agendarInvalidateMapaPolos();
+  });
+}
+
 document.addEventListener("DOMContentLoaded", function () {
-  renderizarMapaPolos("polosMapa");
+  iniciarMapaPolosPagina();
+
+  document.addEventListener("setad-polos-ui-pronto", function () {
+    agendarInvalidateMapaPolos();
+  });
 
   document.addEventListener("click", function (evento) {
     const link = evento.target.closest(".polos-mapa__popup-link--card");

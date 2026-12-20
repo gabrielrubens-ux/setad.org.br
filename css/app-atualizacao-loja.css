@@ -1,0 +1,66 @@
+/* Aviso de nova versão na Google Play — app nativo SETAD */
+.setad-app-update {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background: rgba(15, 23, 42, 0.55);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.setad-app-update__card {
+  width: min(100%, 22rem);
+  padding: 1.25rem 1.25rem 1rem;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.25);
+  color: #0f172a;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.setad-app-update__titulo {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #23406b;
+}
+
+.setad-app-update__texto {
+  margin: 0 0 1.125rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: #334155;
+}
+
+.setad-app-update__acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.setad-app-update__btn {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+}
+
+.setad-app-update__btn--primario {
+  background: #23406b;
+  color: #fff;
+}
+
+.setad-app-update__btn--secundario {
+  background: transparent;
+  color: #64748b;
+}

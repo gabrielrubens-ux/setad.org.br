@@ -19,6 +19,14 @@ A Google Play exige um **Android App Bundle (.aab)** assinado com uma chave de *
 
 Faça **backup** do `.jks` em pendrive ou nuvem criptografada. **Se perder o keystore e não usar Play App Signing com recuperação, não poderá atualizar o app.**
 
+No PC do projeto, você pode gerar um `.7z` com senha na pasta **Downloads** (depois enviar manualmente ao Google Drive):
+
+```powershell
+.\scripts\backup-play-local.ps1
+# opcional: incluir secrets/play-service-account.json
+.\scripts\backup-play-local.ps1 -IncluirJsonContaServico
+```
+
 ---
 
 ## Opção A — Android Studio (mais visual)

@@ -1,0 +1,224 @@
+/**
+ * Matrícula no app nativo — layout mobile alinhado ao portal do app.
+ */
+
+html.setad-app-matricula {
+  --am-azul: #3b82f6;
+  --am-azul-escuro: #2563eb;
+  --am-azul-claro: #e8f0fe;
+  --am-titulo: #1e3a8a;
+  --am-texto: #0d141a;
+  --am-borda: #dbe6f7;
+  --cor-primaria: #3b82f6;
+  --cor-primaria-hover: #2563eb;
+  --cor-fundo: #f5f8ff;
+  --cor-borda: #dbe6f7;
+}
+
+html.setad-app-matricula body.pagina-matricula {
+  margin: 0;
+  min-height: 100dvh;
+  background: linear-gradient(180deg, var(--am-azul-claro) 0, #f5f8ff 14rem) no-repeat, #f5f8ff;
+  color: var(--am-texto);
+  font-family: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+}
+
+html.setad-app-matricula .header,
+html.setad-app-matricula .wpp-float,
+html.setad-app-matricula .midias,
+html.setad-app-matricula .culto-janela,
+html.setad-app-matricula .matricula-hero__breadcrumb,
+html.setad-app-matricula .pagamento-matricula__breadcrumb,
+html.setad-app-matricula #setad-a11y-barra,
+html.setad-app-matricula .setad-a11y-skip,
+html.setad-app-matricula .contato-setad {
+  display: none !important;
+}
+
+html.setad-app-matricula .fade-in {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Topo */
+.app-matricula-topo {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: calc(0.55rem + env(safe-area-inset-top)) 0.75rem 0.55rem;
+  background: #fff;
+  border-bottom: 1px solid var(--am-borda);
+}
+
+.app-matricula-topo__voltar {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 0.8rem;
+  color: var(--am-azul-escuro);
+  text-decoration: none;
+}
+
+.app-matricula-topo__voltar:active {
+  background: var(--am-azul-claro);
+}
+
+.app-matricula-topo__voltar svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
+}
+
+.app-matricula-topo__titulo {
+  flex: 1;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--am-titulo);
+}
+
+.app-matricula-topo__logo {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+
+/* Conteúdo */
+html.setad-app-matricula main,
+html.setad-app-matricula .pagamento-matricula {
+  padding-top: 0.25rem;
+}
+
+html.setad-app-matricula .container,
+html.setad-app-matricula .container--wide {
+  width: 100%;
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  box-sizing: border-box;
+}
+
+html.setad-app-matricula .matricula-hero {
+  min-height: 0;
+  padding: 1rem 0 1.25rem;
+  background: transparent;
+  background-image: none;
+}
+
+html.setad-app-matricula .matricula-hero__inner {
+  flex-direction: column;
+  gap: 1rem;
+}
+
+html.setad-app-matricula .matricula-hero__etiqueta,
+html.setad-app-matricula .matricula-hero__titulo,
+html.setad-app-matricula .matricula-hero__subtitulo,
+html.setad-app-matricula .matricula-hero__card,
+html.setad-app-matricula .matricula-hero__conteudo {
+  color: var(--am-titulo);
+}
+
+html.setad-app-matricula .matricula-hero__subtitulo {
+  color: var(--am-texto);
+  opacity: 0.92;
+}
+
+html.setad-app-matricula .matricula-hero__titulo {
+  font-size: 1.75rem;
+}
+
+html.setad-app-matricula .matricula-hero__card {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+html.setad-app-matricula .matricula-hero__card--bacharelado {
+  border-radius: 1rem;
+}
+
+html.setad-app-matricula .matricula-hero__card--bacharelado .matricula-hero__card-corpo {
+  padding: 1.25rem 1rem 1.5rem;
+}
+
+html.setad-app-matricula .matricula-planos__grid,
+html.setad-app-matricula .matricula-planos__grid--dois {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+html.setad-app-matricula .plano-card {
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(30, 58, 138, 0.08);
+}
+
+/* Landing: só cursos no scroll; mídias ficam no site web */
+html.setad-app-matricula body.pagina-matricula:not(.pagina-matricula-inscricao) .section.midias {
+  display: none !important;
+}
+
+html.setad-app-matricula .matricula-inscricao {
+  padding-top: 0.5rem;
+}
+
+html.setad-app-matricula .matricula-inscricao__curso {
+  font-weight: 600;
+  color: var(--am-titulo);
+}
+
+html.setad-app-matricula .plano-card__btn,
+html.setad-app-matricula .matricula-form__btn,
+html.setad-app-matricula .btn--header-matricula,
+html.setad-app-matricula .matricula-hero__cta {
+  min-height: 2.75rem;
+  font-size: 1rem;
+}
+
+html.setad-app-matricula .matricula-form__grid {
+  grid-template-columns: 1fr;
+}
+
+html.setad-app-matricula .matricula-form .form-group input,
+html.setad-app-matricula .matricula-form .form-group select {
+  font-size: 16px;
+  min-height: 2.75rem;
+}
+
+html.setad-app-matricula .pagamento-matricula__cabecalho {
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+html.setad-app-matricula .section {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+html.setad-app-matricula .section__title {
+  font-size: 1.35rem;
+}
+
+.setad-app-matricula-preview {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  margin: 0;
+  padding: 0.45rem 0.75rem calc(0.45rem + env(safe-area-inset-bottom));
+  font-size: 0.72rem;
+  line-height: 1.35;
+  text-align: center;
+  color: #fff;
+  background: rgba(30, 58, 138, 0.92);
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.12);
+}

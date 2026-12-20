@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="/js/app-matricula.js"></script>
   <script src="/js/setad-viewport-boot.js"></script>
   <meta name="description" content="Matrícula online — SETAD Seminário Teológico. Inscreva-se nos módulos Básico, Médio ou Avançado.">
   <meta name="theme-color" content="#23406b">
@@ -20,6 +21,7 @@
   <title>Matrícula Online — SETAD</title>
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="/css/pwa.css">
+  <link rel="stylesheet" href="/css/app-matricula.css">
 </head>
 
 <body class="pagina-matricula">
@@ -47,7 +49,7 @@
       </nav>
 
       <div class="header__acoes">
-        <a href="#formulario" class="btn btn--header-matricula">Matricule-se</a>
+        <a href="#informacoes" class="btn btn--header-matricula">Matricule-se</a>
         <a href="../index.html#portal" class="btn btn--header-portal">Área do Aluno e Professor</a>
       </div>
 
@@ -75,28 +77,32 @@
         </p>
       </div>
 
+      <!-- Imagem de fundo (Bíblia) apenas neste card; o hero da página usa matricula-hero-estudo.jpg -->
       <aside class="matricula-hero__card matricula-hero__card--bacharelado" aria-label="Bacharelado em Teologia">
-        <h2 class="matricula-hero__card-titulo">Bacharelado em Teologia</h2>
+        <div class="matricula-hero__card-fundo" role="presentation" aria-hidden="true"></div>
+        <div class="matricula-hero__card-corpo">
+          <h2 class="matricula-hero__card-titulo">Bacharelado em Teologia</h2>
 
-        <div class="matricula-hero__campo">
-          <h3 class="matricula-hero__campo-titulo">Duração</h3>
-          <p class="matricula-hero__campo-valor">4 anos</p>
+          <div class="matricula-hero__campo">
+            <h3 class="matricula-hero__campo-titulo">Duração</h3>
+            <p class="matricula-hero__campo-valor">4 anos</p>
+          </div>
+
+          <div class="matricula-hero__campo">
+            <h3 class="matricula-hero__campo-titulo">Modalidade</h3>
+            <span class="matricula-hero__badge">EAD</span>
+            <p class="matricula-hero__campo-valor matricula-hero__campo-valor--ead">Educação a Distância</p>
+          </div>
+
+          <div class="matricula-hero__campo">
+            <h3 class="matricula-hero__campo-titulo">Diploma</h3>
+            <p class="matricula-hero__campo-valor">Reconhecido pelo MEC, garantindo validade nacional.</p>
+          </div>
+
+          <a href="teologia/" class="btn matricula-hero__cta">
+            Bacharelado em Teologia &rarr;
+          </a>
         </div>
-
-        <div class="matricula-hero__campo">
-          <h3 class="matricula-hero__campo-titulo">Modalidade</h3>
-          <span class="matricula-hero__badge">EAD</span>
-          <p class="matricula-hero__campo-valor matricula-hero__campo-valor--ead">Educação a Distância</p>
-        </div>
-
-        <div class="matricula-hero__campo">
-          <h3 class="matricula-hero__campo-titulo">Diploma</h3>
-          <p class="matricula-hero__campo-valor">Reconhecido pelo MEC, garantindo validade nacional.</p>
-        </div>
-
-        <a href="teologia/" class="btn matricula-hero__cta">
-          Bacharelado em Teologia &rarr;
-        </a>
       </aside>
     </div>
   </section>
@@ -160,123 +166,6 @@
     </div>
   </section>
 
-  <section class="section matricula" id="formulario">
-    <div class="container container--wide">
-      <p class="section__label">Inscrição</p>
-      <h2 class="section__title">Preencha sua matrícula</h2>
-      <p class="section__text">
-        Selecione o módulo do curso e preencha seus dados. Após a confirmação, você será
-        direcionado à área de pagamento da taxa de matrícula e, em seguida, poderá criar
-        o acesso ao portal acadêmico com o mesmo e-mail informado aqui.
-      </p>
-
-      <div id="matriculaSucesso" class="matricula-sucesso" role="status"></div>
-
-      <form id="formMatricula" class="matricula-form" novalidate toolname="setad_matricula_inscricao" tooldescription="Pré-matrícula ou interesse nos cursos teológicos do SETAD (nome, e-mail, módulo e polo).">
-        <div class="matricula-form__grid">
-          <div class="form-group form-group--full">
-            <label for="matNome">Nome completo *</label>
-            <input type="text" id="matNome" name="nome" placeholder="Seu nome completo" required autocomplete="name">
-          </div>
-
-          <div class="form-group">
-            <label for="matEmail">E-mail *</label>
-            <input type="email" id="matEmail" name="email" placeholder="seu@email.com" required autocomplete="email">
-          </div>
-
-          <div class="form-group">
-            <label for="matTelefone">Telefone / WhatsApp *</label>
-            <input type="tel" id="matTelefone" name="telefone" placeholder="(91) 99999-9999" required autocomplete="tel">
-          </div>
-
-          <div class="form-group">
-            <label for="matCpf">CPF *</label>
-            <input type="text" id="matCpf" name="cpf" placeholder="000.000.000-00" required inputmode="numeric">
-          </div>
-
-          <div class="form-group">
-            <label for="matNascimento">Data de nascimento *</label>
-            <input type="date" id="matNascimento" name="nascimento" required>
-          </div>
-
-          <div class="form-group">
-            <label for="matModulo">Módulo do curso *</label>
-            <select id="matModulo" name="modulo" required>
-              <option value="">Selecione o módulo...</option>
-              <option value="medio">Médio — Teologia e Ciências Bíblicas</option>
-              <option value="avancado">Avançado — Teologia</option>
-            </select>
-          </div>
-
-          <fieldset class="matricula-valores-curso form-group--full">
-            <legend>Valores do curso</legend>
-            <p class="presencial-bloco__hint section__text">
-              Valores padrão do módulo (taxa de matrícula/inscrição R$ 50; médio R$ 120/mês). Altere aqui apenas se a secretaria combinar valor diferente.
-            </p>
-            <div class="matricula-form__grid">
-              <div class="form-group">
-                <label for="matValorMatricula">Taxa de matrícula (R$)</label>
-                <input type="number" id="matValorMatricula" name="valorMatricula" min="0" step="0.01" inputmode="decimal">
-              </div>
-              <div class="form-group">
-                <label for="matValorMensalidade">Mensalidade (R$)</label>
-                <input type="number" id="matValorMensalidade" name="valorMensalidade" min="0" step="0.01" inputmode="decimal">
-              </div>
-              <div class="form-group form-group--full curso-financeiro-resumo" id="matResumoFinanceiroCurso" aria-live="polite"></div>
-            </div>
-          </fieldset>
-
-          <div class="form-group">
-            <label for="matCidade">Cidade *</label>
-            <input type="text" id="matCidade" name="cidade" placeholder="Belém" required autocomplete="address-level2">
-          </div>
-
-          <div class="form-group">
-            <label for="matEstado">Estado *</label>
-            <select id="matEstado" name="estado" required>
-              <option value="">Selecione...</option>
-              <option value="AC">Acre</option>
-              <option value="AL">Alagoas</option>
-              <option value="AP">Amapá</option>
-              <option value="AM">Amazonas</option>
-              <option value="BA">Bahia</option>
-              <option value="CE">Ceará</option>
-              <option value="DF">Distrito Federal</option>
-              <option value="ES">Espírito Santo</option>
-              <option value="GO">Goiás</option>
-              <option value="MA">Maranhão</option>
-              <option value="MT">Mato Grosso</option>
-              <option value="MS">Mato Grosso do Sul</option>
-              <option value="MG">Minas Gerais</option>
-              <option value="PA" selected>Pará</option>
-              <option value="PB">Paraíba</option>
-              <option value="PR">Paraná</option>
-              <option value="PE">Pernambuco</option>
-              <option value="PI">Piauí</option>
-              <option value="RJ">Rio de Janeiro</option>
-              <option value="RN">Rio Grande do Norte</option>
-              <option value="RS">Rio Grande do Sul</option>
-              <option value="RO">Rondônia</option>
-              <option value="RR">Roraima</option>
-              <option value="SC">Santa Catarina</option>
-              <option value="SP">São Paulo</option>
-              <option value="SE">Sergipe</option>
-              <option value="TO">Tocantins</option>
-            </select>
-          </div>
-
-          <div class="form-group form-group--full">
-            <label for="matIgreja">Igreja / Congregação</label>
-            <input type="text" id="matIgreja" name="igreja" placeholder="Nome da sua igreja (opcional)">
-          </div>
-        </div>
-
-        <button type="submit" class="btn btn--primary matricula-form__btn">Confirmar matrícula</button>
-        <div id="matriculaMensagem" class="form-mensagem" role="alert"></div>
-      </form>
-    </div>
-  </section>
-
   <section class="section midias" id="midias">
     <div class="container">
       <p class="section__label">Conecte-se</p>
@@ -328,13 +217,7 @@
 
   <script src="/js/app-config.js"></script>
   <script src="/js/native-bridge.js"></script>
-  <script src="/js/api-client.js"></script>
-  <script src="/js/setad-sync.js"></script>
-  <script src="../js/dados.js" defer></script>
-  <script src="../js/valores-curso-setad.js" defer></script>
-  <script src="../js/financeiro.js" defer></script>
-  <script src="../js/wpp-secretaria.js" defer></script>
-  <script src="../js/matricula.js" defer></script>
+  <script src="../js/matricula-landing.js" defer></script>
   <script src="../js/script.js" defer></script>
   <script src="../js/contato-setad.js"></script>
   <script src="../js/wpp-float.js" defer></script>

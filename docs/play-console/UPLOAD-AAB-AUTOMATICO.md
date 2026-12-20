@@ -8,7 +8,10 @@ Com a **Google Play Developer API** e uma **conta de serviço**, o agente ou o t
 |--------|------|
 | `npm run play:bundle` | Gera o AAB (`android/.../app-release.aab`) |
 | `npm run play:upload` | Envia o AAB para a faixa configurada (padrão: **teste interno**) |
+| `npm run play:track` | Lista o release ativo na faixa (via API; confere se o upload “pegou”) |
 | `npm run play:publish` | `cap:sync` → bundle → upload |
+
+**Onde ver no Console:** o padrão `SETAD_PLAY_TRACK=internal` publica em **Testar e lançar → Teste interno**, não em **Visão geral da publicação / Envios para publicação** (essa área é focada em **Produção**). Na produção o app pode continuar no `versionCode` antigo até você promover ou enviar com `SETAD_PLAY_TRACK=production`.
 
 Variáveis úteis:
 
@@ -39,6 +42,8 @@ Variáveis úteis:
    npm run play:bundle
    npm run play:upload
    ```
+
+5. **Aviso de atualização no celular:** após `play:upload`, o script atualiza `config/versao-app-android.json`. Faça **deploy no Hostinger** (API em produção) para que apps antigos vejam o aviso ao reabrir. Alinhe também `versionCode` / `versionName` em `android/app/build.gradle` antes do bundle.
 
 ## Pedido ao agente no Cursor
 

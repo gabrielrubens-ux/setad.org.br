@@ -4,10 +4,10 @@
 (function (global) {
   "use strict";
 
-  var CSS_HREF = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
-  var CSS_INTEGRITY = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=";
-  var JS_SRC = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
-  var JS_INTEGRITY = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";
+  var CSS_HREF = "/assets/vendor/leaflet/leaflet.css";
+  var JS_SRC = "/assets/vendor/leaflet/leaflet.js";
+  var CSS_INTEGRITY = "";
+  var JS_INTEGRITY = "";
 
   function loadLeaflet() {
     if (global.L) return Promise.resolve(global.L);
@@ -18,8 +18,10 @@
         var link = document.createElement("link");
         link.rel = "stylesheet";
         link.href = CSS_HREF;
-        link.integrity = CSS_INTEGRITY;
-        link.crossOrigin = "";
+        if (CSS_INTEGRITY) {
+          link.integrity = CSS_INTEGRITY;
+          link.crossOrigin = "";
+        }
         link.setAttribute("data-setad-leaflet-css", "1");
         document.head.appendChild(link);
       }
@@ -32,8 +34,10 @@
 
       var script = document.createElement("script");
       script.src = JS_SRC;
-      script.integrity = JS_INTEGRITY;
-      script.crossOrigin = "";
+      if (JS_INTEGRITY) {
+        script.integrity = JS_INTEGRITY;
+        script.crossOrigin = "";
+      }
       script.setAttribute("data-setad-leaflet-js", "1");
       script.onload = function () {
         resolve(global.L);

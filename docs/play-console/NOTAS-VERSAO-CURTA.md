@@ -1,1 +1,1 @@
-Melhorias no portal do aluno: área Turma, lembretes de mensalidade, layout do perfil e quadro de notas. Sincronização com setad.org.br.
+Aba Assistir com vídeos do YouTube SETAD, compartilhar versículo do dia, versículo sorteado por aparelho, mapa dos polos e visual institucional no app. Sincronização com setad.org.br.

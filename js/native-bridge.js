@@ -50,7 +50,11 @@
 
     if (window.Capacitor && window.Capacitor.Plugins) {
       var raiz = document.documentElement.classList;
-      var interfaceApp = raiz.contains("setad-app-shell") || raiz.contains("setad-app-portal");
+      var interfaceApp =
+        raiz.contains("setad-app-shell") ||
+        raiz.contains("setad-app-portal") ||
+        raiz.contains("setad-app-matricula") ||
+        raiz.contains("setad-app-polos");
       var StatusBar = window.Capacitor.Plugins.StatusBar;
       if (StatusBar && StatusBar.setBackgroundColor) {
         StatusBar.setBackgroundColor({ color: interfaceApp ? "#ffffff" : "#23406b" });
@@ -94,9 +98,22 @@
     initNativeUi: initNativeUi
   };
 
+  function carregarAvisoAtualizacaoLoja() {
+    if (!isNative()) return;
+    if (document.querySelector('script[src*="app-atualizacao-loja.js"]')) return;
+    var script = document.createElement("script");
+    script.src = "/js/app-atualizacao-loja.js";
+    script.defer = true;
+    document.head.appendChild(script);
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initNativeUi);
+    document.addEventListener("DOMContentLoaded", function () {
+      initNativeUi();
+      carregarAvisoAtualizacaoLoja();
+    });
   } else {
     initNativeUi();
+    carregarAvisoAtualizacaoLoja();
   }
 })();
