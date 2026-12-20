@@ -24,5 +24,10 @@ resources/ios/
 keystore.properties
 android/keystore.properties
 
+# Play Console — conta de serviço (upload AAB via API)
+secrets/
+!secrets/play-service-account.json.example
+**/play-service-account.json
+
 # Quadros extraídos de vídeos de referência
 .ref-video-frames/

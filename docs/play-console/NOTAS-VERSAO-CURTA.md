@@ -1,0 +1,1 @@
+Melhorias no portal do aluno: área Turma, lembretes de mensalidade, layout do perfil e quadro de notas. Sincronização com setad.org.br.

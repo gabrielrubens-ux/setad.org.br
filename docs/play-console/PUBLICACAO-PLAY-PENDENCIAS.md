@@ -78,7 +78,7 @@ Use na ordem. Marque na Play Console até o painel do app ficar **sem pendência
 ### 2. Versão do app (Teste interno primeiro)
 
 - [ ] **Testar e lançar** → **Teste interno** → **Criar nova versão**.
-- [ ] **Upload** do `app-release.aab` **novo** (após `cap:sync`).
+- [ ] **Upload** do `app-release.aab` **novo** (após `cap:sync`) — ou `npm run play:publish` após [configurar a API](./UPLOAD-AAB-AUTOMATICO.md).
 - [ ] **Notas da versão** — copiar de [`tradução para a play console`](./tradução%20para%20a%20play%20console/) ou FICHA-LOJA-PT.
 - [ ] **Salvar** → **Revisar versão** → **Iniciar lançamento para testadores internos**.
 - [ ] Instalar no celular a partir do link de teste → login aluno/professor, painéis, logout.

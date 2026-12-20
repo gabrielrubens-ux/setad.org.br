@@ -35,6 +35,9 @@
     "verify:dns-email": "node scripts/verificar-dns-email.mjs",
     "hostinger:vulns": "node scripts/hostinger-list-vulns.mjs",
     "hostinger:redeploy": "node scripts/hostinger-redeploy.mjs",
+    "play:bundle": "node scripts/play-android-bundle.mjs",
+    "play:upload": "node scripts/play-upload-aab.mjs",
+    "play:publish": "npm run cap:sync && npm run play:bundle && npm run play:upload",
     "vendor:sheetjs": "node -e \"const fs=require('fs');const p=require('path');const src=p.join('node_modules','xlsx','dist','xlsx.full.min.js');const dest=p.join('js','vendor','xlsx.full.min.js');fs.mkdirSync(p.dirname(dest),{recursive:true});fs.copyFileSync(src,dest);console.log('Atualizado',dest);\""
   },
   "dependencies": {
@@ -45,6 +48,7 @@
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
     "multer": "^2.5.0",
+    "googleapis": "^144.0.0",
     "nodemailer": "^10.6.8",
     "pdf-parse": "^1.1.1"
   },
