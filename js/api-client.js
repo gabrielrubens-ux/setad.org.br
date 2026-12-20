@@ -154,8 +154,8 @@
       return request("PUT", "/fotos/staff/" + encodeURIComponent(email), { dataUrl: dataUrl });
     },
     salvarToken: function (token) {
-      if (window.SETADNative && token) {
-        SETADNative.setToken(token);
+      if (window.SETADNative && typeof SETADNative.setToken === "function") {
+        SETADNative.setToken(token || null);
       }
     }
   };

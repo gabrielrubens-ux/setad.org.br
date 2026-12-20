@@ -105,6 +105,31 @@ function toSessionUser(user) {
   };
 }
 
+/** Mantém o perfil da área escolhida no login (token JWT), para contas de teste multiárea. */
+function toSessionUserComToken(claims, user) {
+  const session = toSessionUser(user);
+  if (!claims || !claims.perfil) return session;
+
+  const perfilToken = claims.perfil;
+  if (perfilToken === "aluno") {
+    session.perfil = "aluno";
+    session.tipo = "aluno";
+    if (claims.modulo != null) session.modulo = claims.modulo;
+    if (claims.matriculaId != null) session.matriculaId = claims.matriculaId;
+    session.perfisInstitucionais = [];
+    return session;
+  }
+
+  if (perfilToken === "professor" || perfilToken === "autorizado") {
+    session.perfil = perfilToken;
+    session.tipo = "professor";
+    session.perfisInstitucionais = [];
+    return session;
+  }
+
+  return session;
+}
+
 module.exports = {
   JWT_SECRET,
   COOKIE_NAME,
@@ -114,5 +139,6 @@ module.exports = {
   requirePerfis,
   setAuthCookie,
   clearAuthCookie,
-  toSessionUser
+  toSessionUser,
+  toSessionUserComToken
 };

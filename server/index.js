@@ -54,7 +54,9 @@ garantirStaffAcessoTodasAreas();
 garantirStaffContabilidade();
 garantirStaffSecretaria();
 const { garantirContaRevisaoLojas } = require("./conta-revisao-lojas");
+const { garantirContaTesteColaboradores } = require("./conta-teste-colaboradores");
 garantirContaRevisaoLojas();
+garantirContaTesteColaboradores();
 aplicarZeragemAcervoBiblioteca();
 aplicarManutencaoContabPolosMar2026();
 

@@ -53,8 +53,10 @@ function usuarioParaAreaLogin(usuario, areaLogin) {
 
   if (area === "aluno") {
     base.perfil = "aluno";
-    base.modulo = "basico";
-    base.matricula_id = MATRICULA_REVISAO_ID;
+    base.modulo = base.modulo || "basico";
+    if (!base.matricula_id) {
+      base.matricula_id = MATRICULA_REVISAO_ID;
+    }
     base.perfis_institucionais_json = null;
     return base;
   }

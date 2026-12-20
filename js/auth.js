@@ -125,6 +125,16 @@ function authApiAtivo() {
 function aplicarSessaoApi(user) {
   if (!user || !window.SETAD) return;
   window.SETAD.setSession(user);
+  if (user.perfil === "aluno") {
+    salvarSessaoAluno(user);
+  } else if (user.perfil === "professor" || user.perfil === "autorizado") {
+    salvarSessao({
+      storageKey: CREDENCIAIS.professor.storageKey,
+      perfil: user.perfil,
+      nome: user.nome,
+      email: user.email
+    });
+  }
   if (
     sessaoTemPerfilInstitucional(user, "diretor") ||
     sessaoTemPerfilInstitucional(user, "contador")
@@ -137,6 +147,36 @@ function aplicarSessaoApi(user) {
   if (sessaoTemPerfilInstitucional(user, "coordenacao")) {
     salvarSessaoCoordenacao(user);
   }
+}
+
+function correspondeContaDemonstracaoColaboradores(email, senha) {
+  if (window.SETADContaTestePortal && SETADContaTestePortal.correspondeContaColaboradores) {
+    return SETADContaTestePortal.correspondeContaColaboradores(email, senha);
+  }
+  return false;
+}
+
+function finalizarLoginDemonstracaoColaboradores(tipo, email) {
+  var base =
+    window.SETADContaTestePortal && SETADContaTestePortal.colaboradores
+      ? SETADContaTestePortal.colaboradores
+      : { nome: "Colaborador SETAD (teste portal)", email: email };
+  if (tipo === "aluno") {
+    salvarSessaoAluno({
+      nome: base.nome,
+      email: base.email,
+      modulo: "basico"
+    });
+    window.location.href = CREDENCIAIS.aluno.redirect;
+    return;
+  }
+  salvarSessao({
+    storageKey: CREDENCIAIS.professor.storageKey,
+    perfil: "professor",
+    nome: base.nome,
+    email: base.email
+  });
+  window.location.href = CREDENCIAIS.professor.redirect;
 }
 
 function finalizarLoginApi(resposta, redirect) {
@@ -718,6 +758,11 @@ function configurarLogin(tipo) {
         return;
       }
 
+      if (correspondeContaDemonstracaoColaboradores(email, senha)) {
+        finalizarLoginDemonstracaoColaboradores("aluno", email);
+        return;
+      }
+
       const config = CREDENCIAIS.aluno;
       if (email === config.email && senha === config.senha) {
         salvarSessao(config);
@@ -725,6 +770,11 @@ function configurarLogin(tipo) {
         return;
       }
     } else {
+      if (correspondeContaDemonstracaoColaboradores(email, senha)) {
+        finalizarLoginDemonstracaoColaboradores("professor", email);
+        return;
+      }
+
       const conta = CONTAS_STAFF.find(function (c) {
         return email === c.email && senha === c.senha;
       });

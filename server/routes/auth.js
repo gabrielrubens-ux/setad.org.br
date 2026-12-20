@@ -8,7 +8,8 @@ const {
   clearAuthCookie,
   authRequired,
   requirePerfis,
-  toSessionUser
+  toSessionUser,
+  toSessionUserComToken
 } = require("../middleware/auth");
 
 const { criarLimiteLogin, criarLimitePorIp } = require("../middleware/security");
@@ -78,6 +79,10 @@ const {
   usuarioParaAreaLogin,
   findUserByEmail: findUserRevisao
 } = require("../conta-revisao-lojas");
+const {
+  credenciaisTesteColaboradores,
+  findUserByEmail: findUserTesteColaboradores
+} = require("../conta-teste-colaboradores");
 
 const router = express.Router();
 const limitarLogin = criarLimiteLogin();
@@ -111,13 +116,19 @@ router.post("/login", limitarLogin, function (req, res) {
 
   let user = findUserByEmail(email);
   const contaRevisao = credenciaisRevisaoLojas(email, senha);
+  const contaColaboradores = credenciaisTesteColaboradores(email, senha);
+  const loginContaTesteReservada = contaRevisao || contaColaboradores;
 
-  if (contaRevisao) {
-    if (!user) user = findUserRevisao(email);
+  if (loginContaTesteReservada) {
+    if (!user) {
+      user = contaColaboradores
+        ? findUserTesteColaboradores(email)
+        : findUserRevisao(email);
+    }
     if (!user) {
       return res.status(503).json({
         ok: false,
-        erro: "Conta de revisão ainda não provisionada no servidor. Reinicie a API SETAD."
+        erro: "Conta de teste ainda não provisionada no servidor. Reinicie a API SETAD."
       });
     }
     user = usuarioParaAreaLogin(user, areaLogin);
@@ -156,7 +167,7 @@ router.get("/me", authRequired, function (req, res) {
     clearAuthCookie(res);
     return res.status(401).json({ ok: false, erro: "Sessão inválida." });
   }
-  res.json({ ok: true, user: toSessionUser(user) });
+  res.json({ ok: true, user: toSessionUserComToken(req.user, user) });
 });
 
 router.post("/aluno/register", limitarVerificacao, async function (req, res) {

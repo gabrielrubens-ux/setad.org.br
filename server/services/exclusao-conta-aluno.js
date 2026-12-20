@@ -4,6 +4,7 @@
 const bcrypt = require("bcryptjs");
 const { db, listJson, upsertJson, deleteJson } = require("../db");
 const { EMAIL_REVISAO } = require("../conta-revisao-lojas");
+const { EMAIL_COLABORADORES } = require("../conta-teste-colaboradores");
 
 const TABELAS_JSON = {
   matriculas: "matriculas",
@@ -84,10 +85,13 @@ function excluirContaPortalAluno(email, opcoes) {
     return { ok: false, erro: "E-mail inválido." };
   }
 
-  if (emailNorm === normalizarEmail(EMAIL_REVISAO)) {
+  if (
+    emailNorm === normalizarEmail(EMAIL_REVISAO) ||
+    emailNorm === normalizarEmail(EMAIL_COLABORADORES)
+  ) {
     return {
       ok: false,
-      erro: "Esta conta é reservada para testes da loja de aplicativos e não pode ser excluída por aqui."
+      erro: "Esta conta é reservada para testes do portal e não pode ser excluída por aqui."
     };
   }
 
