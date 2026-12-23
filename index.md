@@ -6,7 +6,7 @@
 
 ## O que fazemos
 
-O SETAD oferece formação teológica com base bíblica e ensino acadêmico estruturado. Cursos incluem o **Curso Médio em Teologia**, o **Curso Avançado** e o **Bacharelado em Teologia**, com aulas presenciais em polos e recursos digitais no portal do aluno.
+O SETAD oferece formação teológica com base bíblica e ensino acadêmico estruturado. Cursos incluem o **Curso Médio em Teologia** e o **Curso Avançado**, com aulas presenciais em polos e recursos digitais no portal do aluno. Mensalidade do Médio: R$ 150; taxa de matrícula (inscrição) de R$ 50 em ambos os cursos.
 
 ## Links úteis
 

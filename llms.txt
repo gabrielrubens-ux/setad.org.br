@@ -1,6 +1,6 @@
 # SETAD — Seminário Teológico
 
-> Formação teológica bíblica e acadêmica em Belém/PA e polos: Curso Médio, Curso Avançado e Bacharelado em Teologia, com portal acadêmico integrado. Organização educacional sem fins lucrativos.
+> Formação teológica bíblica e acadêmica em Belém/PA e polos: Curso Médio e Curso Avançado, com portal acadêmico integrado. Organização educacional sem fins lucrativos.
 
 ## Institucional
 
@@ -14,7 +14,6 @@
 - [Página inicial](https://setad.org.br/)
 - [Home em Markdown](https://setad.org.br/index.md)
 - [Matrícula online](https://setad.org.br/matricula/)
-- [Bacharelado em Teologia](https://setad.org.br/matricula/teologia/)
 - [Polos presenciais](https://setad.org.br/polos/)
 - [Culto ao vivo](https://setad.org.br/culto-ao-vivo.html)
 

@@ -291,7 +291,6 @@
                 '<li><a href="' + base + 'matricula/">Matrícula online</a></li>' +
                 '<li><a href="' + base + 'matricula/#informacoes">Curso Médio em Teologia</a></li>' +
                 '<li><a href="' + base + 'matricula/#informacoes">Curso Avançado em Teologia</a></li>' +
-                '<li><a href="' + base + 'matricula/teologia/">Bacharelado em Teologia</a></li>' +
               "</ul>" +
               '<h3 class="contato-setad__titulo">Formação teológica</h3>' +
               '<ul class="contato-setad__lista">' +
